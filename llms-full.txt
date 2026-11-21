@@ -58,6 +58,18 @@ How agents that build, review or fix an interface were set up to check their own
   - Depends on model ability: partly. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong), [studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers).
   - Against: None found; one package's sample of faults, chosen by the worker that pruned the tests, in one project, and run only after the prune, so what the prune itself lost was not measured.
+- **BLD-12** [ours] For a change only a person can judge by looking, show its output beside the alternative before the build; a sample shown alone raised nothing, a side-by-side undid a mechanism.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong), [studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers).
+  - Against: None found; one owner and one mechanism; a style sample alone was seen before the build and did not stop it, and the records do not show whether a side-by-side drawn earlier would have shown the fault.
+- **BLD-13** [ours] A lab or preview that builds its own request can show a person what the product will not make; have it call production's code, with a test that the two requests match.
+  - Depends on model ability: no. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong), [studio-go: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-worked).
+  - Against: None found; three findings in two packages of one project, one already listed by its builder, and whether the owner ever judged a lab picture that production would not draw is not recorded.
+- **BLD-14** [ours] A page an agent makes for a person's choice shows only the options, side by side, each in a line of words, in one file a phone opens; the owner picked from a short page, not one with every prompt.
+  - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-worked), [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong).
+  - Against: None found; one owner who asked for few words, word counts of two pages taken by us, the owner did drop three variants from the long page by eye, and the record does not tie the owner's remark to it.
 
 ## Accessibility (accessibility.md)
 
@@ -316,15 +328,22 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
    a failing test, or one that does not run, by name); its last run against the real backend
    (date, who, result; "simulated only" is a partial gap); and, on a running page, which of four
    moments a page the user is on states (that it started, where it is, that it ended, why it
-   failed), each yes or no with the text and the page, as moments stated of moments.
+   failed), each yes or no with the text and the page, as moments stated of moments; for each
+   preview, lab or sample page that shows what the product will make, whether it goes through
+   production's code (the test that says its request equals production's, by name, or none); and
+   for each time or size a page states about an item (an estimate, a count of its parts), whether
+   it is computed from that item.
    Evidence: in the [Anthropic harness](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md) a solo build looked finished while its core feature
    failed; a grading agent that drove the app against agreed criteria caught specific bugs. A
    build that passed its per-feature tests still kept a workflow the screen never explained (ours:
    walk whole jobs after the grader passes). At [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) every job's walk passed on a demo
    with a simulated engine; a change's first run for real failed twice and the queue called both
    failed jobs finished; the owner's expectations, checked line by line, held in 16 of 52 lines.
+   Later there, labs drew other than a new video would three times, found by model readers and
+   not by the tests, and a new video's page stated a finish about 19 hours away for a run of about
+   5 hours by the repaired estimate, its time borrowed from another, longer video.
    Ask: does each job's test run on every change, who wrote its criteria, and when did each job
-   last run for real?
+   last run for real? Which pages preview the product's output, and which state a time?
    Trade-offs: whole-job tests run slower and break more often than unit tests; a real run may
    cost money, GPU time or the owner's data: run it where the project allows, else ask the owner.
    Provenance: the four moments — standard or vendor guidance (Nielsen's usability heuristics 1
@@ -333,8 +352,12 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
    job that passes on a stand-in and fails for real, or ends or fails with nothing on the page
    saying so. Applied blindly: a paid or destructive real run made only to close the gap, or a
    status message added to every page; propose the run to the owner, and count a moment stated on
-   any page the user is on.
-   Lessons: BLD-1, BLD-8, JOB-1, JOB-8, JOB-9.
+   any page the user is on. A preview through production's code, and times computed from the item
+   — our single case ([studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md): three lab findings in two packages; one borrowed estimate).
+   Prevents: a person judging or planning by something the product will not do. Applied blindly: a
+   preview made to wait for every production step it does not show, or an estimate dropped
+   because it is not exact (an estimate that says it is one is still from the item).
+   Lessons: BLD-1, BLD-8, BLD-13, JOB-1, JOB-8, JOB-9.
 3. **How many accessibility violations does an automated checker find, by page and by rule?**
    Check: a named rule checker's violations by page, rule and impact, on every page and state the
    jobs reach (running page; static route in the note), written to a baseline file.
@@ -369,7 +392,9 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
    [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md), [Agentic audit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md)). There, one browser agent per WCAG criterion found
    more of the expert-reported failures than axe-core and both keyboard traps the batch models
    missed; its extra findings were never settled by a person. The [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md) keeps off
-   high-risk widgets.
+   high-risk widgets. Rule tests leave gaps outside accessibility too: at [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md), with its
+   rule counts falling, a model's look at the rendered pages found a column that scrolled sideways,
+   grey squares with no frame and a button far from its pair, which no rule test caught.
    Ask: which widgets are custom (drag and drop, grids, comboboxes, editors, canvas), and who tests
    them with a keyboard or a screen reader?
    Trade-offs: a scripted keyboard walk finds traps, not whether a screen-reader user understands
@@ -379,13 +404,17 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
    Check: per page, the interactive controls shown and those behind a fold, the style values and
    controls that bypass the design tokens and shared components, and the internal identifiers,
    file paths and raw error chains shown on the pages a job reaches, rendered with real data,
-   written to a baseline file.
+   written to a baseline file; and for each control that offers suggestions (chips, examples,
+   defaults), where its suggestions come from: a fixed list, the user's own recent input, or a model.
    Evidence: at [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) agents told only to fold options kept them and added controls, and a
    walk of the jobs found pages that disagreed where an audit from code and screenshots did not.
    There a check of the build found on its pages a source path, a channel id and a raw error. The
    token and component counts are ours, and so is counting names on rendered pages with real data:
-   such names come from data and error paths, which a template read does not show.
-   Ask: which job does each control serve, and which serve no job the owner listed?
+   such names come from data and error paths, which a template read does not show. Later there the
+   owner asked whether fixed suggestion chips, the same for everyone, helped anyone, and they gave
+   way to the owner's own recent wishes; neither kind was counted in use.
+   Ask: which job does each control serve, and which serve no job the owner listed? Is a fixed
+   suggestion ever picked?
    Trade-offs: fewer controls can cost a job more clicks, and a fold hides a control from
    newcomers. A control that serves no listed job is the owner's to decide, not a cut.
    Lessons: JOB-4, JOB-6.
@@ -417,20 +446,32 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
 9. **How do agents here build, fix and check interface work?**
    Check: which items of the build loop the project has, and which something enforces (the list
    is in the note): checker failures fed back by name, a check apart from the builder, a retry
-   limit, rules that send high-risk work to people, and the cost of a run.
+   limit, rules that send high-risk work to people, and the cost of a run; the pages agents make
+   for a person's decisions (options and words per page, before and after a change, and whether
+   each is a single file, pictures inside, that opens on a phone); and, for each change only a person's eye
+   can judge, whether that person saw its output beside the alternative before the build started.
    Evidence: in [Concordia repair](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md) a retry loop, told only of structural failures, cost more and
    fixed no more; a [UCI code study](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md) loop fed a model-written violation report beat the plain
    prompt on average. [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md) runs one reviewer and one fixer, feeds its own archive
    of fixes, and saw its agent try to work round its stop rule. The [Anthropic harness](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md) criteria
    pulled designs toward one look, its harness cost many times a solo run, and it removed parts one
-   at a time when the model changed.
-   Ask: what does a run cost, and what stops a loop that is not converging?
-   Trade-offs: each added check costs time and tokens on every run.
+   at a time when the model changed. At [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) the owner's picks came from a short page of
+   153 words, not from a page of 15,698 words with every prompt, and a mechanism three packages
+   had built went after a side-by-side with its alternative, though a sample of it alone had been
+   seen first.
+   Ask: what does a run cost, and what stops a loop that is not converging? Which decisions went
+   to a person this month, on what pages, and what did each build cost that a sample would have
+   tested first?
+   Trade-offs: each added check costs time and tokens on every run. A sample costs a session before
+   each such build; fewer words on a choice page can drop what the person needs to choose.
    Provenance: a retry limit as an item — published case ([Concordia repair](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md): more retries cost
    more and fixed no more). Prevents: loops that spend without fixing. Applied blindly: a low
    fixed limit stops a loop that was converging; the question asks whether one exists, not its
-   value.
-   Lessons: BLD-2, BLD-3, BLD-4, BLD-5, BLD-6, BLD-7, ACC-14.
+   value. Output seen beside its alternative before the build, and choice pages counted in words
+   and options — our single case ([studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md)). Prevents: builds undone by the first comparison, and choices the person
+   cannot make from the page. Applied blindly: a sample asked for work a test can judge, or words
+   cut until the options' differences are gone (keep what tells each option apart).
+   Lessons: BLD-2, BLD-3, BLD-4, BLD-5, BLD-6, BLD-7, BLD-12, BLD-14, ACC-14.
 10. **Which counts may not rise, and does anything stop them rising?**
     Check: for each count of questions 1 to 6, whether a test the project reruns on every change
     fails when it rises above a committed baseline, and who may raise that baseline; the job walk
@@ -443,7 +484,7 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
     Ask: who may raise a baseline here, and does anything outside the agent's reach review it?
     Trade-offs: a gate makes needed growth (a new job's control) wait for a review; without one,
     counts drift unseen.
-    Provenance: no count above its baseline — our single case ([studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md): held through one
+    Provenance: no count past its baseline — our single case ([studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md): held through one
     build); gating every count is our guess. Prevents: a fix that lowers one count while another rises
     unseen. Applied blindly: a control, job or check removed or hidden to make the number hold; a
     rise a change needs is listed with the job it serves, for the owner to accept.
@@ -472,7 +513,10 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
 1. Run it in a fresh session on the project, changing nothing there, from the README's step 1
    prompt: `llms.txt` ("Review a project") makes it a first review when the project has no
    `docs/interface-review.md` and a revisit when it has one. The cases are few and most are single
-   studies: read a case's "What went wrong" before relying on it.
+   studies: read a case's "What went wrong" before relying on it. Measure from the repository, the
+   agent files its sessions load (user-level ones included) and the session logs for the project
+   (question 9's note). A long-lived session may send the measuring to fresh subagents; save each
+   one's findings to a file as they arrive, before any choice or compaction.
 2. Measure first: answer each Check with a number, a file or a command's output, never from
    memory or from how the interface looks to you. A count the project already records (a
    committed baseline, a dated report) may be cited with its file, commit and date, marked
@@ -494,12 +538,20 @@ Cases named below, each by its label (all in [index.md](https://raw.githubuserco
    rest depends on: baselines first (questions 1 and 10), then a judge or simulated user checked
    against people before its ratings are used, then the rest.
 7. Report as below, then stop until the owner picks. Proposals are options for the owner; the
-   one-word recommendation is your suggestion. One change per proposal (or parts 3a, 3b).
-8. Apply only what the owner chose, as [Apply](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/applying-lessons.md#apply-step-2) says: the
-   record first, one proposal at a time on a branch, and a stop at the first failing check.
+   one-word recommendation is your suggestion, given by the cost seen: what the change prevents
+   here (a cost the project's history or records show, or a failure of a WCAG criterion or a job,
+   counted or read from the code)
+   and what it costs the owner each week; with no cost seen, later or skip, naming the event that
+   would make it a do
+   ([how](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/applying-lessons.md#how-to-run-it), step 5). One change per proposal (or parts 3a, 3b).
+8. Apply only what the owner chose, as [Apply](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/applying-lessons.md#apply-step-2) says: first
+   drop any "do" you would not defend if the owner pushed back (never for a check you expect to
+   fail), then the record, one proposal at a time on a branch, and a stop at the first failing
+   check.
 9. Revisit as [applying the lessons](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/applying-lessons.md#revisit) says, reading
-   [corrections.md](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/corrections.md) first; share a [field report](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/field-reports.md) once an
-   item has met its problem (optional).
+   [corrections.md](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/corrections.md) first: re-measure only what may have changed, and offer each
+   applied rule nobody followed two ways, retire it or apply it again. Share a
+   [field report](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/field-reports.md) once an item has met its problem (optional).
 
 ### Report format
 
@@ -507,7 +559,8 @@ Report, record and baseline files follow
 [the checklist report](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/docs/applying-lessons.md#the-checklist-report): each answer with its
 measurement, a baseline file per count in `docs/interface-baselines/` (written before anything
 changes), a "Path" line first, numbered proposals with a link, a trade-off, a one-word suggestion
-(do, later or skip), "Check now" and "Event that proves it", and the record in
+(do, later or skip) with what it prevents and what it costs the owner, "Check now" and "Event that
+proves it", and the record in
 `docs/interface-review.md` once the owner picks, where every open or waiting item has an owner and
 a due date. In a read-only run, write no file: the report's Baselines section stands in for them.
 

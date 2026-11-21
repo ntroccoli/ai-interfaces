@@ -18,7 +18,9 @@ Apply what you recommended.
 ```
 
 To choose yourself, write "Apply proposals 1, 3 and 5." instead; to apply nothing yet, "Apply none;
-write the record." The agent follows "[Apply](applying-lessons.md#apply-step-2)": it writes each
+write the record." The agent follows "[Apply](applying-lessons.md#apply-step-2)": on "Apply what
+you recommended" it first drops any "do" whose reason it would not defend if you pushed back (never
+because it expects a check to fail), names them and records them as later; then it writes each
 baseline to `docs/interface-baselines/` and the record to `docs/interface-review.md` (every
 proposal, the later and skipped ones too), then applies one proposal at a time on a branch, stops
 at the first failing check and reports it, and after the interface change reruns every baselined
@@ -29,8 +31,10 @@ count and lists each that rose.
 Paste the step 1 prompt of this route ([README](../README.md#before-an-interface-change)) again, in
 a fresh session, when the collection has grown (`llms.txt` names a newer log entry than your
 record) or after a few weeks of work. Because `docs/interface-review.md` exists, it does the
-revisit: corrections first, then it reruns the baselined counts, re-checks the record and proposes
-only what is new, earlier "later" items and items that stopped holding. Items you skipped or
+revisit: corrections first, then it reruns the baselined counts, re-checks the record, re-measures
+only what may have changed (the rest gets one line, "unchanged since" the record's date) and
+proposes only what is new, earlier "later" items and items that stopped holding. An applied rule
+nobody followed comes back as two options, retire it or apply it again. Items you skipped or
 declined stay closed unless a new lesson, a correction or a changed measurement bears on them, and
 the agent says which; a reworded question or lesson reopens a closed item only when what it asks of
 this item changed, and the agent says what changed, old and new. When nothing is new or due it says so and stops. Then step 2 as above.

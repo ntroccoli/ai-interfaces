@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, posix, dirname } from 'node:path';
 import {
   ROOT, REPO_SLUG, REPO_SLUGS, LESSON_NOTE, LESSON_LEGEND, LESSON_PAGES, listCases, parseCase, loadLessons, lessonMeta, sub, linksIn, refDefs,
-  casesOf, mayBeOutdated, OUTDATED_MONTHS, modelFamily, CHECKLIST, CHANGES_DIR, logEntries, lessonPrints, questionPrints,
+  casesOf, mayBeOutdated, OUTDATED_MONTHS, modelFamily, CHECKLIST, CHANGES_DIR, SIZED_FILES, logEntries, lessonPrints, questionPrints,
   renderChanges, parseChanges, isClaude, isAnthropic, namedModels, META_LABEL, PEOPLE_CHECK, splitModel, AI_ROLES,
 } from './lib.mjs';
 
@@ -150,7 +150,7 @@ const byRole = lessons => {
 for (const f of families.values()) f.row = byRole(f.lessons);
 const familyRows = [...families].sort(([a, x], [b, y]) => (a === 'unstated') - (b === 'unstated') || y.newest.localeCompare(x.newest) || a.localeCompare(b));
 // Families with the same newest case and the same lessons share one row (usually because the same
-// cases name them; the row does not check that), which keeps lessons/index.md under INDEX_MAX_BYTES.
+// cases name them; the row does not check that), which keeps lessons/index.md short.
 const familyGroups = [];
 for (const [fam, f] of familyRows) {
   const g = fam !== 'unstated' && familyGroups.find(x => x.fams[0] !== 'unstated' && x.newest === f.newest && x.row === f.row);
@@ -187,7 +187,7 @@ out[`changes/${NEWEST.slug}.md`] = renderChanges(NEWEST, prevEntry, lessonPrints
     const c = count(p.lessons);
     return `| [${p.title}](${p.slug}.md) | ${prefixOf(p)} | ${c.n} | ${c.stated} | ${c.ours} | ${c.mYes} | ${c.mPartly} | ${c.mNo} | ${c.people.join(' | ')} |`;
   });
-  // One line per page (IDs only; the lesson text is in evidence.md), so the index stays under INDEX_MAX_BYTES.
+  // One line per page (IDs only; the lesson text is in evidence.md), so the index stays short.
   const disagree = pages.map(p => [p, p.lessons.filter(l => /^Disagree:/.test(sub(l, 'Against') || '')).map(l => l.id)])
     .filter(([, ids]) => ids.length).map(([p, ids]) => `- [${p.title}](${p.slug}.md): ${ids.join(', ')}`);
   out['lessons/index.md'] = [
@@ -355,17 +355,24 @@ const REVIEW_STEPS = [
     'the interface looks. Report in the template "The checklist report". Lessons route: read ' +
     `[docs/applying-lessons.md](${APPLY_URL}) and [lessons/evidence.md](${RAW_BASE}/lessons/evidence.md); follow "How to ` +
     'run it" and report in its "Report format" template. Either route: numbered proposals, each with a recommendation of ' +
-    'exactly one word, do, later or skip, and a reason, as options for the user. Change nothing.',
+    'exactly one word, do, later or skip, as options for the user, with its reason by the cost seen: what the change ' +
+    'prevents here (a cost the project\'s history or records show, or a failure of a WCAG criterion or a job, counted or ' +
+    'read from the code) and what it ' +
+    'costs the user each week; with no cost seen, later or skip, naming the event that would make it a do. Change nothing.',
   `4. A record: a revisit. Read [corrections.md](${RAW_BASE}/corrections.md) first, then follow "Revisit" in ` +
     `[docs/applying-lessons.md](${APPLY_URL}): read the changes/ file of each log entry newer than the record's, re-check ` +
-    'each item, measure; propose only the corrections that match, what is new or changed, earlier "later" items and ' +
-    'items that stopped holding. Closed items stay closed: a skipped, declined or proven item comes back only for a reason ' +
+    'each item, and re-measure only what may have changed (every other question gets one line, "unchanged since <record ' +
+    'date>", with the reason); offer each applied rule nobody followed two ways, retire it or apply it again, each with ' +
+    'its trade-off; propose only the corrections that match, what is new or changed, earlier "later" items and items ' +
+    'that stopped holding. Closed items stay closed: a skipped, declined, retired or proven item comes back only for a reason ' +
     'that section names, and you say which. A reworded question or lesson reopens a closed item only when what it asks ' +
     'of this item changed; say what changed, old and new. Report in its "Revisit report" template. Change nothing.',
   '5. Begin your answer with one line: `Path: first review (<route>)` or `Path: revisit (<route>)`, then a dash and why: ' +
     'the record you found, or that none exists.',
   '6. Step 2 comes when the user says what to apply ("Apply what you recommended", "Apply proposals 1, 3 and 5" or ' +
-    `"Apply none; write the record"): follow "Apply" in [docs/applying-lessons.md](${APPLY_URL}).`, '',
+    `"Apply none; write the record"): follow "Apply" in [docs/applying-lessons.md](${APPLY_URL}). On "Apply what you ` +
+    'recommended", first drop each "do" whose reason you would not defend if the user pushed back, never because you ' +
+    'expect its check to fail, and say which.', '',
 ];
 out['llms.txt'] = [
   '# AI interfaces', '',
@@ -467,4 +474,9 @@ if (check && stale.length) {
 }
 console.log(check ? `generated files up to date (${Object.keys(out).length}).`
   : `${stale.length ? 'wrote ' + stale.join(', ') : 'nothing to write'}: ${cases.length} cases, ${all.length} lessons on ${pages.length} pages.`);
+// Sizes, reported and never enforced (2026-11-21, docs/format.md "Generated files"): the files an agent reads
+// whole, with LF line ends, as they stand after this run (the new text where this run wrote or would write it).
+const sizeOf = rel => out[rel] !== undefined ? Buffer.byteLength(out[rel], 'utf8')
+  : existsSync(join(ROOT, rel)) ? Buffer.byteLength(readFileSync(join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n'), 'utf8') : null;
+console.log(`Sizes (bytes, LF): ${SIZED_FILES.filter(r => sizeOf(r) !== null).map(r => `${r} ${sizeOf(r)}`).join(', ')}.`);
 if (!check) for (const f of caseByFile.keys()) if (!caseUse.get(f).length) console.warn(`note: no lesson cites ${f}`);

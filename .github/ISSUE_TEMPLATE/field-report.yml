@@ -112,6 +112,11 @@ body:
       description: IDs applied or checked where nothing has happened yet that they would catch, comma-separated, or "none".
     validations:
       required: true
+  - type: input
+    id: retired
+    attributes:
+      label: IDs retired at a revisit
+      description: IDs whose change, applied at an earlier review, was taken out at this revisit because nobody followed it or it did not fit, comma-separated, or "none". Leave empty after a first review.
   - type: textarea
     id: missed
     attributes:

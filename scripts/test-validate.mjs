@@ -312,8 +312,9 @@ test('without checklist.md the run says its rules are skipped', 0, d => { rmSync
 test('a checklist.md with too few questions fails', 1, d => { base(d); writeFileSync(join(d, 'checklist.md'), checklist(4, FXID(d))); }, null, '4 questions (5 to 12)');
 test('a checklist.md citing an unknown lesson fails', 1, d => { base(d); writeFileSync(join(d, 'checklist.md'), checklist(5, 'ZZZ-1')); }, null, 'cites lesson ZZZ-1, which no lesson page holds');
 test('a valid checklist.md passes and is counted', 0, d => { base(d); writeFileSync(join(d, 'checklist.md'), checklist(5, FXID(d))); }, null, 'checklist.md valid: 5 questions');
-test('checklist over the size cap fails', 1,
-  d => { base(d); writeFileSync(join(d, 'checklist.md'), `${checklist(5, FXID(d))}\n${'Padding words for the size test. '.repeat(700)}\n`); }, null, 'bytes (at most');
+// No byte caps (2026-11-21): a large file passes; the build reports its size instead.
+test('a checklist over the old 20 KB cap passes', 0,
+  d => { base(d); writeFileSync(join(d, 'checklist.md'), `${checklist(5, FXID(d))}\n${'Padding words for the size test. '.repeat(700)}\n`); }, null, 'checklist.md valid');
 
 // Provenance (docs/format.md "Checklist"): a Check holding a threshold or a cut, cap or forbid word needs a
 // "Provenance:" line with a level, "Prevents:" and "Applied blindly:"; a "published case" line links the case.
@@ -395,15 +396,11 @@ test('lesson page without an intro fails', 1, d => {
   let j = h1 + 1; while (!lines[j].trim()) j++; let k = j; while (lines[k].trim()) k++;
   lines.splice(j, k - j + 1); writeFileSync(L(d), lines.join('\n'));
 }, null, 'needs a one-paragraph intro');
-test('lesson page over the size cap fails', 1, d => appendFileSync(L(d), `\n[pad]: ../index.md${' '.repeat(21000)}\n`), null, 'bytes (at most 20480)');
-test('lessons/index.md over its size cap fails', 1, d => appendFileSync(join(d, 'lessons', 'index.md'), `\n${' '.repeat(13000)}\n`), null, 'bytes (at most 12288)');
-test('llms.txt over its size cap fails', 1, d => appendFileSync(join(d, 'llms.txt'), `\n${' '.repeat(21000)}\n`), null, 'bytes (at most 20480)');
-// Every session loads AGENTS.md: it stays at or under 8 KB, the format lives in docs/format.md.
-test('AGENTS.md over its size cap fails', 1, d => appendFileSync(join(d, 'AGENTS.md'), `\n${'x'.repeat(8200)}\n`), null, 'AGENTS.md: ');
-test('AGENTS.md at its size cap passes', 0, d => {
-  const f = join(d, 'AGENTS.md'), t = read(f);
-  writeFileSync(f, t + 'x'.repeat(8192 - Buffer.byteLength(t, 'utf8') - 1) + '\n');
-});
+test('a lesson page over the old 20 KB cap passes', 0, d => appendFileSync(L(d), `\n[pad]: ../index.md${' '.repeat(21000)}\n`));
+test('lessons/index.md over the old 12 KB cap passes the validator', 0, d => appendFileSync(join(d, 'lessons', 'index.md'), `\n${' '.repeat(13000)}\n`));
+test('llms.txt over the old 20 KB cap passes the validator', 0, d => appendFileSync(join(d, 'llms.txt'), `\n${' '.repeat(21000)}\n`));
+test('AGENTS.md over the old 8 KB cap passes', 0, d => appendFileSync(join(d, 'AGENTS.md'), `\n${'x'.repeat(8200)}\n`));
+test('the build reports the size of each file an agent reads whole', 0, () => [], null, 'Sizes (bytes, LF): AGENTS.md ', 'build.mjs');
 test('lesson page not in LESSON_PAGES fails', 1, d => cpSync(L(d), L(d, 'extra')), null, 'lessons/extra.md: not listed in LESSON_PAGES');
 test('lesson page in LESSON_PAGES but missing fails', 1, d => rmSync(L(d)), null, `lessons/${PAGE}.md: listed in LESSON_PAGES but missing`);
 test('a case that no lesson cites fails', 1, d => addCases(d, ['shown']), null, `${fxFile('shown')}: no lesson and no checklist question cites this case`);

@@ -54,6 +54,18 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Depends on model ability: partly. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what went wrong][sg-wrong], [studio-go: numbers][sg-numbers].
   - Against: None found; one package's sample of faults, chosen by the worker that pruned the tests, in one project, and run only after the prune, so what the prune itself lost was not measured.
+- **BLD-12** [ours] For a change only a person can judge by looking, show its output beside the alternative before the build; a sample shown alone raised nothing, a side-by-side undid a mechanism.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what went wrong][sg-wrong], [studio-go: numbers][sg-numbers].
+  - Against: None found; one owner and one mechanism; a style sample alone was seen before the build and did not stop it, and the records do not show whether a side-by-side drawn earlier would have shown the fault.
+- **BLD-13** [ours] A lab or preview that builds its own request can show a person what the product will not make; have it call production's code, with a test that the two requests match.
+  - Depends on model ability: no. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what went wrong][sg-wrong], [studio-go: what worked][sg-worked].
+  - Against: None found; three findings in two packages of one project, one already listed by its builder, and whether the owner ever judged a lab picture that production would not draw is not recorded.
+- **BLD-14** [ours] A page an agent makes for a person's choice shows only the options, side by side, each in a line of words, in one file a phone opens; the owner picked from a short page, not one with every prompt.
+  - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what worked][sg-worked], [studio-go: what went wrong][sg-wrong].
+  - Against: None found; one owner who asked for few words, word counts of two pages taken by us, the owner did drop three variants from the long page by eye, and the record does not tie the owner's remark to it.
 
 [car-worked]: ../cases/2026-05-26-concordia-llm-accessibility-repair.md#what-worked
 [car-wrong]: ../cases/2026-05-26-concordia-llm-accessibility-repair.md#what-went-wrong

@@ -2,7 +2,7 @@
 
 ## About this file
 
-studio-go is the maintainer's own project, kept in a private repository. This file is our summary of its
+studio-go belongs to the maintainer and lives in a private repository. This file is our summary of its
 records: the coordinator's event log, the audit and walkthrough reports, the job-walk test and its baseline, the
 reports of the mock walks, the owner's dated decisions, the session status files, and a review of the work
 measured with the published ai-migrations lessons as a yardstick (a self-review: the coordinator ran it itself,
@@ -19,9 +19,13 @@ A third update, written on the afternoon of 2026-11-15, draws on the records lef
 files, the plan, the status files of the packages that deleted the old pages, pruned the tests, rewrote one form,
 drew sketch cards and fixed the first real run, the coordinator's handoff and decision log, and its written test of
 the finished studio against the owner's expectations, all named by the suggestions that the studio-go coordinator sent
-us. Every project record behind it, apart from the owner's words it reports, was written by model sessions (the
-coordinator on Fable 5.2, the workers on Opus 5.5 with Sonnet helpers). Nobody outside the project has checked it, so
-it is never independent evidence. Numbers appear as the records
+us. A fourth update, of 2026-11-21, adds the week after the build ("After the build"), from the eight things the
+studio-go coordinator sent this collection that day in a private note and from the records the note names, archived at
+the project's commit of that day (the two choice pages at the commits that made them): the coordinator's record of the look, the packages' status files and their briefs
+involved, the decision log, the handoff, the rule-test file and the pages put to the owner (one helper script, not in
+the history, copied from disk). Every project record behind it, apart from the owner's words it reports, was
+written by model sessions (the coordinator on Fable 5.2, the workers on Opus 5.5 with Sonnet helpers). Nobody outside
+the project has checked it, so it is never independent evidence. Numbers appear as the records
 give them; where two records disagree, both are shown. The owner's words are paraphrased.
 
 ## The product and why it was redesigned
@@ -373,8 +377,8 @@ on internal names did exist. The misses went to small packages, to the queue's n
 
 **The first real runs.** Up to then every job walk had used the demo, whose engine is simulated. The coordinator made
 a three-shot test production on a test channel (36 minutes; its checks passed; its pane counted 87 shots for a run of
-three), then had an agent change a shot and a line of its narration. A new take of the shot arrived within about 4
-minutes, and keeping it worked. After that, putting the final video together failed, since a change run began without
+three), then had an agent redo one shot and one spoken line. A new take of the shot arrived within about 4
+minutes, and keeping it worked. After that, assembling the final video failed, since a change run began without
 the unit limit a test video needs (it holds only its first three units); voicing the line again failed too, because
 the request asked for a mode the video's voice model lacks, as it would have on the owner's older videos made with
 that model; and the queue listed both failed jobs as finished, since a status rule made for productions marked a
@@ -419,6 +423,90 @@ numbers its brief named came out the same, or almost, on every card, so the work
 already visited), on which the cards differed. A model reviewer's strongest point against the first set was that it
 tested moving around, not whether wide content fits. No one had viewed the page before the owner did; the owner chose
 one card within the hour, one of the two with the most clicks on the added count.
+
+## After the build: pages for the owner, labs and estimates (2026-11-16 to 21)
+
+On 2026-11-21 the studio-go coordinator sent this collection eight things it had learned on the interface in the week
+after the build. Each is told here from the record it names, as archived at the project's commit of that day; where only
+the coordinator's note says something, we say so.
+
+**A look at the rendered pages.** Starting with 2026-11-16, the coordinator (a Fable 5.2 session, by its note) was allowed by the owner to view
+the studio's pages in a browser, at the owner's window sizes, and judge the look itself; workers still opened no
+browser. The coordinator's record of the look lists, after each rebuild, what it saw, the rules of look it drew from
+that (in round 1, for example, that no column scrolls sideways and that no box stays dark and empty) and which package
+repairs what; once, when taking a screenshot failed, a round was checked by measuring the page, with the look owed.
+Over the same rounds the rule tests kept running: 13 rules, 12 of them in one test file, each allowing only the
+violators already marked and growing stricter as packages removed the marks; one rule's count of boxes drawn with a
+border fell from 34 boxes in 9 templates to 3 templates in round 5. The look after the rebuild of 2026-11-18 found what
+no rule test caught, some of it against the coordinator's own rules of look: with a lab open, the channel's column held
+content 502 px wide in 449 px and so scrolled sideways by about 50 px, though round 2 had measured no column scrolling;
+94 motion graphics in the queue's wall showed as grey squares marked only with a play sign, no first frame; within one
+shot, picture and clip stood about 230 px apart; and the compare panel's "Try again" sat about 2,400 px from the two
+buttons it belongs with. The coordinator also noted what the look could not judge: lettering, since the tool's capture
+of the widest window is reduced to 1,512 px.
+
+**A choice page, then a short one.** For a choice of how the people in a video are drawn, a worker's page of
+2026-11-18 set four subjects in rows, each with eleven columns: today's picture, one by the channel's model, and nine
+variants, each picture with its prompt behind a fold (15,698 words and 149 images by our count of the page's text at
+its commit, folds included; most of the words are prompts inside 68 folds [ours]). The owner dropped three of its
+variants by eye, as the decision log records. In the night to 2026-11-20 the coordinator wrote a new, short page for
+the choices still open: two choices, three options in the first and two in the second, one line of words per option
+and a viewer that steps through a row with arrows (153 words and 19 images by the same count [ours]). The record of the
+owner's pick was committed about five minutes after the page, and a later version that added a fourth option was
+chosen from too. The decision entry of that pick records the owner asking to be told things in very short words, since
+too much text was put to them; the coordinator's note ties that remark to the long page, the record does not say which
+page it answered. The rule drawn, that a page for a choice holds nothing but the options the owner picks among, went
+into the coordinator's handoff, and three later briefs that day asked for pages built like the short one, without
+prompts or settings, each with a phone copy (one only if it stayed under 25 MB). An entry of 2026-11-15 records a
+related rule: when the owner could not tell options apart by clicking through a mock, a worker drew them as 16 still
+pictures with what differs outlined and the coordinator sent them to the owner's phone in one file; options have since
+been shown as stills next to each other. The helper that makes such a phone copy (each picture embedded as a JPEG at
+most 900 px wide) is not committed; we read it from disk. That a one-file copy worked every time is the coordinator's
+note, not a record.
+
+**Built, then removed after a side-by-side.** On 2026-11-20 three packages in a row (about 13:55 to 18:35 by their
+status files) moved all of a new video's pictures to one image model that takes reference pictures, and as part of that
+work drew a style picture for each channel: a picture made from the words of the channel's style, handed over first
+to each reference of a person or place and to each shot with no cast (a shot with people got only their references).
+The owner had seen a style sample before the build: the short choice page showed one, drawn from words alone, which
+every reference of the option the owner picked had been given, and the first of the three packages pointed the owner to
+a page with the style picture and pictures made from it. That evening the owner questioned spending one of the picture
+slots on the style, stopped a production and asked to try the style in words alone; a fourth package drew each subject
+both ways on one page. On it the owner chose words alone: objects from the style picture showed up in the new pictures,
+which the owner said they had seen before. A fifth package removed the style picture everywhere and kept the rest of the
+three packages' work. By the decision log, a picture took 74 s from words and 142 s when given the style picture.
+
+**A lab that drew something else.** Labs (pages where the owner tries a setting before it is used) were found three
+times in two packages to draw in another way than a new video would: after the first package, the labs still built their
+own requests (a request of the other model's kind, two painters where production had one), which that package's own
+status file had already listed as left for the next one before the fresh model reader (Opus, by the status files)
+raised it; after the second, a reader found that the thumbnail lab and the cast lab's scene try drew with an episode's
+frozen older setting beside a picture at the new one, while the test of that lab passed because its episode was never
+frozen, and that the render lab took the channel's newer style picture where production would take the episode's own.
+None of the three was caught by a test. Whether the owner judged any lab picture that production would not have drawn
+is not recorded. The repairs made most of the labs call production's own functions (the render lab's plain shot now
+sends, byte for byte, the request production sends, as a test checks), and the repair of the second package's findings
+cites a rule that labs run production's code, so that what the owner tries is what a new video will get; the cast lab's
+scene try kept the made video's own setting, and its page now says so.
+
+**A shot is one thing.** Looking at a finished video, the owner asked how to see a shot's picture alone, whether a
+picture could be made again before its clip, and whether several shots could be marked and queued while reviewing
+others. The design agreed with the owner keeps a shot as one column holding the shot's picture beside its clip, either one opening
+at full size, with no part kept for pictures apart from clips; a redo draws the picture first and sets the new one beside
+the old, and only a kept picture gets a new clip; a filter for what waits on review and a count in the rail lead back,
+and one button puts the video together once.
+
+**Suggestions from the owner's own words.** The form for asking a change of a shot offered three fixed wishes as
+chips. The owner asked whether such chips, the same for everyone, help anyone. The package replaced them with the
+owner's latest wishes for the same channel, kept apart for pictures and clips, one click queuing a wish again; when
+empty, the box shows a single example in grey. No count of how often either kind was used was taken.
+
+**A time that came from another video.** When a new vertical video (some 32 shots) started at 19:10, its page said
+its shots would be ready on the next afternoon (about 14:09) and the video about 14:59. The cause, by the package that
+repaired it: while a run had no plan yet, its estimator fell back on the shots of the newest finished video, whatever its
+channel or format: a 16:9 video, 203 shots long. On a copy the package measured the time left: 19 h 33 min before the repair and
+4 h 55 min after it, against 4 h 36 min by the queue's own estimate; a test now fails without the repair. That the owner
+noticed it at once is the coordinator's note.
 
 ## Who did what
 
@@ -658,7 +746,7 @@ and building in waves with their use in between. Liked but not chosen: the parts
   missed.
 - Arguing against the plan before the build, and a common brief that kept every package's own brief short.
 - Code reviews by the workers themselves, which stopped real defects before they reached main.
-- Taking measurements on a copy of the real data rather than on fixtures, and trying an idea before building it.
+- Taking measurements on copied live data rather than on fixtures, and trying an idea before building it.
 - The newcomer walk, which measured job costs (page height, clicks to set up a channel, conflicting status) that
   no rule test looked at, and half of whose ranked changes the 40-finding audit had missed.
 - The job walk, which gives each job a count no merge may raise, and a target once a mock is chosen; writing it
@@ -703,11 +791,12 @@ before code is written.
 ## Still open
 
 As the repository stood on 2026-11-14 at 21:40, with some items from the evening handoff and the review record,
-the first two items brought up to date with the records left when the build closed (2026-11-15, afternoon):
+the first two items brought up to date with the records left when the build closed (2026-11-15, afternoon), and the
+last two added on 2026-11-21:
 
 - The plan's 42 items are built and every job walks at the mock's count. The owner has tried it once, and what that
   showed went to small packages; the expectations check's gaps are being fixed, the failed change round is to be run
-  again for real after a rebuild, a channel draft has not run for real, and the owner's own test is still to come.
+  again for real after a rebuild, no channel draft has yet run for real, and the owner's own test is still to come.
   The owner picked a sketch card for columns that go deeper; it is to be drawn on real content before the product's
   frame changes.
 - Round 2 was built in one piece; the waves planned earlier did not run. A newcomer walked the built demo once,
@@ -721,6 +810,10 @@ the first two items brought up to date with the records left when the build clos
   redesign.
 - By the evening handoff, the rebuilt research button had not had its first real run.
 - No newcomer has walked any mock; the mock counts are the shortest route.
+- By the coordinator's record of the look, its next look waits for the next rebuild; left from round 5 are the
+  real-size pictures on some walls and bordered boxes in 3 templates.
+- The video stopped for the words-only style test will be remade from the start once the change is in
+  the studio; whether the repaired estimate holds on a real run is not yet recorded.
 
 ## Limits of this record
 
@@ -746,3 +839,10 @@ the first two items brought up to date with the records left when the build clos
 - The planted faults were chosen by the worker that pruned the tests, 20 faults in one package's tests, run only after
   the prune, so what the prune itself lost was not measured; the sketch cards' click counts are a script's on static
   pages.
+- In the week after the build, the look at the rendered pages was a model's (the coordinator's), at the owner's
+  window sizes, and once replaced by measuring the page when taking a screenshot failed; the owner's own view shows only through the choices and remarks the records keep. The word and image
+  counts of the two choice pages are ours: a script counted the text of each page outside tags, scripts and styles at
+  its commit, folds included. Which page the owner's
+  remark on too much text answered, and when the owner chose, come from the coordinator's note and commit
+  times, not from the owner. The repaired estimate was measured on a copy at the start of a run; no real run has
+  shown it yet. No use count was taken for the suggestion chips, before or after.

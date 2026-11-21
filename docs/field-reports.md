@@ -35,7 +35,10 @@ One report per review or revisit. Use the
    (independent, the maintainer's own project, or other), the IDs used, the interface as a
    category, the models the agents ran on (as their makers name them, or "unstated"), the screens
    in scope, the stage, what was predicted, what happened, which IDs foresaw a problem, which did
-   not hold, which are not yet tested by a real event, and what nothing foresaw.
+   not hold, which are not yet tested by a real event, which were retired at a revisit (an
+   applied change taken out because nobody followed it or it did not fit; the record's "retired"
+   rows), and what nothing foresaw. On a revisit, what was predicted and what happened may
+   describe a change applied at an earlier review: give that review's date.
 3. Remove everything listed under "Never include" below. Write numbers as counts, sizes or
    shares; name a screen by its role ("the settings page"), not its path.
 4. Show the user the exact text and what you removed. Post it only after their yes. Either hand
@@ -62,7 +65,7 @@ its code, its paths and anything private.
 - Reports from independent projects are counted apart from the rest: the maintainer's own
   projects are not independent evidence.
 - Reports are counted by question and lesson ID: how often each foresaw a problem, how often it
-  is not yet tested, how often its prediction did not hold. The counts lead to changes in the
+  is not yet tested, how often its prediction did not hold, how often it was retired. The counts lead to changes in the
   checklist (a question reworded, merged, added or dropped, a Check that could not run) and to
   lessons being re-checked against their cases. They are also
   counted per model family: reports from a model the cases do not cover may point to lessons

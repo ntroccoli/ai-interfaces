@@ -25,7 +25,12 @@ applied without the owner's yes.
 1. Run it in a fresh session on the project, changing nothing there. If the session that did the
    interface work is still running, first ask it to write an events file with counts of what went
    wrong (builds that looked done but failed, fixes that broke other pages, reviews it
-   overruled), each figure labelled "recorded"; measure everything else from the repository.
+   overruled), each figure labelled "recorded"; measure everything else from the repository, the
+   agent files the project's sessions load (user-level ones included) and the session logs for the
+   project (Q9's note says where). A long-lived session may send the measuring to fresh
+   subagents instead; it saves each subagent's findings to a file as they arrive, before any
+   choice or compaction, because findings held only in a session's context are lost at its next
+   compaction (our guess, from the sibling collection karpathy-ideas, 2026-11-16).
 2. Choose lessons from [lessons/evidence.md](../lessons/evidence.md), one line each: the lesson,
    its model-ability tag, its "Checked against people" tag and strength, "may be outdated" on a
    lesson about model limits whose cases are over a year old (re-check those against recent
@@ -51,7 +56,21 @@ applied without the owner's yes.
    it, write the assumption in the record, and go on (the owner can overturn it later).
 5. Report in the template below, starting with its "Path" line, then stop until the owner picks.
    One change per proposal: split a proposal with several parts, or number its parts 3a, 3b, each
-   with its own checks.
+   with its own checks. Recommend by the cost seen: the Recommendation gives what the change
+   prevents in this project (a cost its own history, logs or records already show) and what it
+   costs the owner each week. With no cost seen, recommend later or skip, even for a risk that
+   looks large, and name the event that would make it a do. A failure of a WCAG success criterion
+   at the level the project targets (AA by default), or a job that cannot finish, is a cost seen,
+   whether a checker counted it or you read it from the code (a field with no label, a pair below
+   the contrast target): the people who meet it bear it whether or not the records show it, so its
+   fix is a do even before a checker runs (two behaviour-check agents deferred an unlabelled field
+   until a checker could count it). A heuristic or a guideline that is not such a criterion
+   (Nielsen's, a design system's) is no cost by itself. A baseline is a do when a change is
+   planned or under way, and later when none is. Provenance:
+   our guess, adapted from karpathy-ideas (2026-11-16), where a real revisit wrote "do" on every
+   gap and four applied rules did not fit the project. Prevents: weekly cost for a problem the
+   project never had. Applied blindly: a real risk with no history waits until its event, and a
+   measured failure read as "no cost seen" (it is one).
 6. Record: after the owner picks, write `docs/interface-lessons-review.md` in the project
    (format below), and each baseline the record cites, as [Apply](#apply-step-2) says. In a
    read-only run, write no file; show the record after the report.
@@ -81,11 +100,31 @@ nothing until the owner chooses, and reports in the [revisit report](#revisit-re
   compare with its baseline. Mark each exactly proven, still waiting, stopped holding or not
   shown (its event cannot be seen yet), with the numbers; in the record, still waiting and not
   shown stay "waiting for first use". Date each change.
-- Closed items stay closed: a proven, skipped or declined item, and an owner's choice recorded
+- Rules nobody followed: for each applied item that added a rule (a line in the agent files, a
+  step, a check someone must run), count the times since its date that it applied and the times
+  it was followed, from the history and the session logs. One that nobody followed is offered two
+  ways, each with its trade-off: retire it (take the rule out, and say which lines leave; the
+  problem it was meant for can come back unseen) or apply it again (make it hold, for example by a
+  check that enforces it; it costs what the check costs each run). Neither is applied without the
+  owner's choice. Provenance: our guess, adapted from karpathy-ideas (2026-11-16): a rule nobody
+  follows may not fit the project and still costs every session that loads it. Prevents: rules
+  kept only because removing one had no outcome to record. Applied blindly: a rule whose event
+  has not come yet read as unfollowed (count only the times it applied), or a retirement that
+  removes a check other work relies on (name what uses it).
+- Re-measure only what may have changed: what a matching correction or a newer log entry's
+  changes file names, the waiting, open and stopped-holding items, and the questions or lessons
+  whose measurement may have moved (a file they measure changed since the record's date, or the
+  logs hold sessions since then; name the command, for example `git log --since=<record date>
+  -- <paths>`). Every other question or lesson gets one line, "unchanged since <record date>",
+  with the reason; a question whose measured files changed since then is re-measured, however
+  small the change looks (a behaviour-check agent listed a question as unchanged after naming the
+  two controls a commit had added). A closed item stays closed either way (below).
+- Closed items stay closed: a proven, skipped, declined or retired item, and an owner's choice recorded
   under the table, is not proposed again unless one of these holds, and the proposal names which:
   its check now fails (a proven item), a new or changed lesson or question bears on it (from the
-  changes files), a correction matches it, or its measurement changed since the record (give both
-  values). A reworded question or lesson reopens a closed item only when what it asks of this item
+  changes files), a correction matches it, or its own measurement (the count its row's baseline
+  holds) changed since the record (give both values; a change in another question's count does
+  not reopen it). A reworded question or lesson reopens a closed item only when what it asks of this item
   changed; say what changed, old and new. It changed when the item would now be measured
   differently: a new or changed Check, measuring step or threshold. Compare the Check and its
   measuring note, old and new: a clause new to the Check that the old note already asked is no
@@ -102,8 +141,9 @@ nothing until the owner chooses, and reports in the [revisit report](#revisit-re
 - Lint: list the applied lessons that a newer lesson now contradicts or supersedes, and the
   record's items whose lesson or question changed.
 - Propose only the corrections that matched, the new or changed lessons and questions, earlier
-  "later" items, applied items that stopped holding and what the lint found, each with exactly one
-  word, do, later or skip (a suggestion), and a reason.
+  "later" items, applied items that stopped holding, rules nobody followed (retire or apply
+  again) and what the lint found, each with exactly one word, do, later or skip (a suggestion),
+  and its reason by the cost seen, as in step 5 of "How to run it".
 - Record: once the owner has chosen ([Apply](#apply-step-2)), update the record in its existing
   layout, give each open or waiting row an owner and a new due date, and name in it the newest log
   entry read, by date and title, and every corrections.md entry checked. A revisit prompt published
@@ -142,7 +182,9 @@ rate screens, walk jobs as a user>.
    Evidence: the lesson's strength and people tag, its "Against" line, and links to case sections you read.
    Depends on: <proposal numbers, or none>.
    Cost: S | M | L (S under a day of agent work, M a few days, L a week or more).
-   Recommendation: do | later | skip (exactly one word, a suggestion for the owner), with a one-line reason.
+   Recommendation: do | later | skip (exactly one word, a suggestion for the owner), because:
+     Prevents: <the cost this gap already caused here (rework, a failed job, a fix that broke another page, the owner's time) with its evidence, a WCAG failure or a job that cannot finish (counted or read from the code), or "no cost seen; a do when <the event that would make it one>">.
+     Costs the owner: <what the change adds each week: reviews, clicks, waiting, tokens; or "nothing once it lands">.
    Baseline: <how often the problem happened so far, with the evidence; for a count, its baseline file>.
    Check now: <a command or count that passes once the change is applied>.
    Event that proves it: <what later work must show for the change to have held>.
@@ -182,6 +224,11 @@ Newest log entry now: "<date — title>". Changes files read: <names, or none>.
 ## Re-check
 - Row <n> (<ID or Q<n>>): proven | still waiting | stopped holding | not shown — <check now and its
   value, beside the baseline>.
+- Row <n> (<ID or Q<n>>): nobody followed — applied <n> times since <date>, followed <n>; retire
+  (<lines that leave; trade-off>) or apply again (<how; trade-off>).
+
+## Unchanged since <record date>
+- <question or lesson whose measured files did not change>: <why its measurement cannot have moved, with the command>.
 
 ## Closed items
 - Row <n> (<ID or Q<n>>): stays closed | reopened — <for a reopened one: the new lesson, what a
@@ -237,7 +284,9 @@ notes rather than a fresh count. A count gets a baseline file,
 versions and the values, so a revisit reruns the same command and compares.
 
 Status words: open, proven, waiting for first use, stopped holding,
-skipped. A proposal marked "later" is open; one the owner declined is skipped; an applied change
+skipped, retired. A retired row (an applied rule nobody followed, taken out on the owner's choice
+at a revisit) names the date, why, and the lines that left; it is closed like a skipped one.
+A proposal marked "later" is open; one the owner declined is skipped; an applied change
 whose check failed stays open, and its event names the failed check. A "do" that waits on an owner
 action, or on work outside this session, stays open, and its event says what it waits on. An
 applied change whose "Check now" passes is waiting for first use; once later work shows its
@@ -248,6 +297,17 @@ applied change whose "Check now" passes is waiting for first use; once later wor
 The owner answers the report in the same session with one line: "Apply what you recommended" (the
 proposals marked do), "Apply proposals 1, 3 and 5", or "Apply none; write the record". Do the work
 the way the project normally runs work (yourself, or by briefing workers).
+
+On "Apply what you recommended", first drop each "do" whose reason you would not defend if the
+owner pushed back (its Prevents line names no cost seen here, or what it costs the owner each week
+outweighs what it prevents), never because you expect its check to fail: a failing check is what
+step 5 is for. Name each one dropped, with why, at the top of your answer, and record it as later
+(yours, not an "Owner's choice" line).
+Proposals the owner names ("Apply proposals 1 and 3") are applied as named. Provenance: our guess,
+adapted from karpathy-ideas (2026-11-16), where a review wrote "do" on every gap and one applied
+rule was removed the same day. Prevents: changes made because the report said do, not because they
+pay here. Applied blindly: a do dropped to avoid a hard check (never a reason), or every do dropped
+(keep each whose Prevents line names a cost seen).
 
 1. Record first, once the owner has chosen and before changing anything: write each baseline the
    report gives to `docs/interface-baselines/`, then the route's record (`docs/interface-review.md`
@@ -267,7 +327,11 @@ the way the project normally runs work (yourself, or by briefing workers).
    shows (a behaviour check's agent did so, then had to revert it). Commit each proposal on the
    branch once its checks pass.
 5. Stop at the first failing check. Do not start the next proposal, and never weaken, skip or
-   remove the check, a test, a job or a control to make it pass. Leave the proposal open in the
+   remove the check, a test, a job or a control to make it pass. Keep each change inside what its
+   proposal names: a check that fails on something the proposal does not name (another field,
+   page or job, even one a fresh baseline count now shows) is a failing check, never leave to widen
+   the change, and an "Assumed" line does not make it one (two behaviour-check agents labelled a
+   field outside their proposal to pass its check). Leave the proposal open in the
    record with the failed check as its event, and report: which proposal stopped, the check and its
    output, what was applied before it, and which proposals were not started. The owner decides what
    comes next.
@@ -318,7 +382,14 @@ template file, leave out included partials and loop repeats, and say so.
   drive the job to queued or started, in progress, finished, and a failure you can force (a demo
   switch, a missing input, a stopped service); per moment, yes or no with the page's address and
   the words it shows. A moment shown only on a page the user must go looking for is a no; a raw
-  error with no reason in words counts for "why" as a partial. Provenance: the four moments follow
+  error with no reason in words counts for "why" as a partial. Previews: list each page that shows
+  what the product will make before it makes it (a lab, a preview, a sample, a "try it" control)
+  and read its code path: it goes through production's code when it calls the same functions with
+  the same settings, and a test says so when one compares the preview's request with production's;
+  name that test, or write "none". Stated times and sizes: for each estimate, remaining time or
+  count of parts a page shows about an item, read where it is computed and whether that reads the
+  item itself (its own length, shots, settings) or something else (the last item made, a typical
+  value). Read only: start no paid run to see a preview. Provenance: the four moments follow
   Nielsen's usability heuristics 1 and 9 (standard guidance); counting them per job is ours, from
   [studio-go](../cases/2026-11-14-studio-go-interface-redesign.md), where both kinds of gap were
   found only after the build.
@@ -373,7 +444,11 @@ template file, leave out included partials and loop repeats, and say so.
   behind a fold counts apart). Count them on rendered pages with real data or a copy of it, where
   rules allow; such names come from the data and from error paths, so a template read or a demo
   fixture shows only some: from templates, mark the count "static, floor". A name the owner uses
-  (a product or model name) is not internal; ask when unsure.
+  (a product or model name) is not internal; ask when unsure. Suggestions: for each control that
+  offers text or values to pick (chips, example lines, defaults, autocomplete), read where the list
+  comes from: fixed in the code (the same for everyone), the user's own recent input, or a model;
+  where the project logs picks, count how often each kind is picked. A fixed list is no gap by
+  itself; the count, or the owner's word, says whether it helps.
 - **Q7 judges.** Look in scripts, CI steps, prompts, agent instructions and past audit or review
   reports written by models; leave out models that rate the content the product makes. Note
   whether the shared items were held out from tuning, the judge version (changed since: not
@@ -385,7 +460,20 @@ template file, leave out included partials and loop repeats, and say so.
   newcomer, a think-aloud, a cognitive walkthrough); a scripted walk belongs to Q1 and Q2. Note
   whether it rates confusion screen by screen with its walk's history. Never compared with people:
   a gap; report its counts as an agent's, not as people's cost. No agent walks: not applicable.
-- **Q9 build loop.** Look in agent instructions, skills, CI and review bots. Items: each checker's
+- **Q9 build loop.** Look in agent instructions, skills, CI and review bots, the agent files the
+  project's sessions load, user-level ones included (for Claude Code, `~/.claude/CLAUDE.md` and the
+  skills and settings under `~/.claude/`), and the session logs for the project (for Claude Code,
+  `~/.claude/projects/<folder named after the start directory>/*.jsonl`, subagents in their own
+  files): count the tool calls that ran the tests or the checker after an interface edit, the
+  retries, and the tokens per run. A reply written as several log lines repeats one message id
+  with the same usage: count one call per id. Quote nothing secret or personal from these files.
+  Pages for a person's decisions: find the pages agents made for the owner to choose from (design
+  folders, status files, messages that link a page) and count per page the options and the words
+  of visible text, before and after any rewrite, and whether it is a single file (its
+  pictures embedded) that opens on a phone. Seen before built: for each change whose worth only a
+  person's eye can judge (a look, a drawn or generated output), find from the history whether that
+  person saw a sample of the output before the first commit of the build, and what was undone
+  after the first look. Items: each checker's
   remaining failures go back to the agent by name (tests, linters, accessibility checker); the
   whole page, and every page sharing the component, is checked again after each fix; a retry
   limit; a reviewer or grader apart from the builder; grading criteria in the builder's prompt;
@@ -454,7 +542,9 @@ Change planned: <what, or none yet>. Running page: used | not used (<why>).
    Evidence: Q<n>, its lesson IDs, and links to case sections you read.
    Depends on: <proposal numbers, or none>.
    Cost: S | M | L (S under a day of agent work, M a few days, L a week or more).
-   Recommendation: do | later | skip (exactly one word), with a one-line reason.
+   Recommendation: do | later | skip (exactly one word), because:
+     Prevents: <the cost this gap already caused here, with its evidence, a WCAG failure or a job that cannot finish (counted or read from the code), or "no cost seen; a do when <the event that would make it one>">.
+     Costs the owner: <what the change adds each week, or "nothing once it lands">.
    Check now: <the count or command, and the value that passes once applied>.
    Event that proves it: <what later work must show>.
 2. ...

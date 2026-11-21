@@ -2,7 +2,7 @@
 
 # Lesson evidence in one line each
 
-54 lessons. This is the one file that lists every lesson (besides llms-full.txt, which holds everything). To choose lessons: scan this file, then open the aspect page (the heading link) only for the lessons you use; it holds the full "Against" line, the Era (years and newest model family) and the legend. Each line: ID, tag (stated by a source, or ours), the lesson, then model (does it depend on model ability), people (what checked its evidence: people, people in part, a checker, a model, or none but the author), strength, "may be outdated" where it applies, the cases it cites ("(own)" marks the maintainer's own project, never counted toward strength), and the cases its "Against" line cites.
+57 lessons. This is the one file that lists every lesson (besides llms-full.txt, which holds everything). To choose lessons: scan this file, then open the aspect page (the heading link) only for the lessons you use; it holds the full "Against" line, the Era (years and newest model family) and the legend. Each line: ID, tag (stated by a source, or ours), the lesson, then model (does it depend on model ability), people (what checked its evidence: people, people in part, a checker, a model, or none but the author), strength, "may be outdated" where it applies, the cases it cites ("(own)" marks the maintainer's own project, never counted toward strength), and the cases its "Against" line cites.
 
 ## [Build loops](build-loops.md)
 
@@ -17,6 +17,9 @@
 - **BLD-9** [stated] When parallel lanes rebuild an interface, keep each old page answering inside the new frame until its replacement lands, so the product keeps working after each merge. Model no; people checker; weak. Cases: studio-go (own). Against: none found.
 - **BLD-10** [stated] Lanes that own a fixed list of files stop to ask for one-line edits in shared lists and tests; let them make and name such edits, and turn shared lists into registrations. Model partly; people none; weak. Cases: studio-go (own). Against: none found.
 - **BLD-11** [ours] After a model prunes model-written page tests, plant a sample of faults and run the suite on each; there, the faults it missed pointed to fixtures a case short. Model partly; people checker; weak. Cases: studio-go (own). Against: none found.
+- **BLD-12** [ours] For a change only a person can judge by looking, show its output beside the alternative before the build; a sample shown alone raised nothing, a side-by-side undid a mechanism. Model no; people none; weak. Cases: studio-go (own). Against: none found.
+- **BLD-13** [ours] A lab or preview that builds its own request can show a person what the product will not make; have it call production's code, with a test that the two requests match. Model no; people model; weak. Cases: studio-go (own). Against: none found.
+- **BLD-14** [ours] A page an agent makes for a person's choice shows only the options, side by side, each in a line of words, in one file a phone opens; the owner picked from a short page, not one with every prompt. Model partly; people none; weak. Cases: studio-go (own). Against: none found.
 
 ## [Accessibility](accessibility.md)
 

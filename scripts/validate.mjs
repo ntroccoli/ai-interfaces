@@ -10,10 +10,10 @@ import { join, dirname, resolve, basename } from 'node:path';
 import {
   ROOT, CASES_DIR, EVIDENCE_DIR, CHECKLIST, NOTICE, SOURCE_TYPES, RELATIONS, EVIDENCE, OUTCOMES,
   STATUSES, BASES, REQUIRED, CASE_TYPES, AI_ROLES, MEASURES, CHECKED_AGAINST, SECTIONS, NUMBERS_HEADER, UNITS, SCALES,
-  CHECKLIST_MAX_BYTES, PROVENANCE_LEVELS, RULE_WORDS, REPO_SLUGS, REPO_BLOB,
+  PROVENANCE_LEVELS, RULE_WORDS, REPO_SLUGS, REPO_BLOB,
   parseCase, listCases, sections, refDefs, linksIn, anchor, practices, closestPractices,
-  LESSONS_DIR, LESSON_PAGES, LESSON_MAX_BYTES, INDEX_MAX_BYTES, LLMS_MAX_BYTES, LESSON_NOTE, LESSON_LEGEND, KARPATHY_IDEAS,
-  PEOPLE_CHECK, PEOPLE_GROUND, AGENTS_MAX_BYTES, MODEL_DEPENDENCE, STRENGTHS, META_LABEL, META_LINE, parseLessonPage, strengthCeiling, lessonMeta,
+  LESSONS_DIR, LESSON_PAGES, LESSON_NOTE, LESSON_LEGEND, KARPATHY_IDEAS,
+  PEOPLE_CHECK, PEOPLE_GROUND, MODEL_DEPENDENCE, STRENGTHS, META_LABEL, META_LINE, parseLessonPage, strengthCeiling, lessonMeta,
   casesOf, expectedEra, eraText, parseEra, LOG, CHANGES_DIR, logEntries, parseChanges,
   LABEL_MAX, splitModel,
 } from './lib.mjs';
@@ -414,8 +414,6 @@ function validateLessons() {
     const page = parseLessonPage(join(LESSONS_DIR, `${slug}.md`));
     const f = page.file;
     const e = (line, msg) => err(f, line ? `line ${line}: ${msg}` : msg);
-    const size = Buffer.byteLength(page.text, 'utf8');
-    if (size > LESSON_MAX_BYTES) e(0, `${size} bytes (at most ${LESSON_MAX_BYTES}); split the page or trim lessons`);
     if (!page.title) e(0, 'needs a "# Title" heading');
     if (!page.intro || page.intro === LESSON_NOTE || /^[-*] /.test(page.intro)) e(0, 'needs a one-paragraph intro under the title');
     if (!page.lines.includes(LESSON_NOTE)) e(0, `needs the evidence note as its own paragraph: "${LESSON_NOTE.slice(0, 60)}..."`);
@@ -585,9 +583,6 @@ function validateChecklist(caseFiles, lessonIds) {
   const f = 'checklist.md';
   if (!existsSync(CHECKLIST)) return null;
   const text = readFileSync(CHECKLIST, 'utf8').replace(/\r\n/g, '\n');
-  // Bytes with LF line ends, so a Windows checkout (CRLF) measures the same as the repository.
-  const size = Buffer.byteLength(text, 'utf8');
-  if (size > CHECKLIST_MAX_BYTES) err(f, `${size} bytes (at most ${CHECKLIST_MAX_BYTES}); move detail to the lessons or merge questions`);
   const lines = text.split('\n');
   const refs = refDefs(lines);
   const cited = new Set();
@@ -699,22 +694,7 @@ if (!args.length) {
   const lessons = validateLessons();
   const list = validateChecklist(files, lessons.ids);
   validateLog(lessons.ids);
-  const index = join(LESSONS_DIR, 'index.md');
-  if (existsSync(index)) {
-    const size = Buffer.byteLength(readFileSync(index, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
-    if (size > INDEX_MAX_BYTES) err('lessons/index.md', `${size} bytes (at most ${INDEX_MAX_BYTES}); shorten what build.mjs writes there`);
-  }
-  const llms = join(ROOT, 'llms.txt');
-  if (existsSync(llms)) {
-    const size = Buffer.byteLength(readFileSync(llms, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
-    if (size > LLMS_MAX_BYTES) err('llms.txt', `${size} bytes (at most ${LLMS_MAX_BYTES}); shorten what build.mjs writes there`);
-  }
-  // Every session loads AGENTS.md (CLAUDE.md imports it): only what every session needs stays there.
-  const agents = join(ROOT, 'AGENTS.md');
-  if (existsSync(agents)) {
-    const size = Buffer.byteLength(readFileSync(agents, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
-    if (size > AGENTS_MAX_BYTES) err('AGENTS.md', `${size} bytes (at most ${AGENTS_MAX_BYTES}); move detail to docs/format.md`);
-  }
+  // No byte caps (2026-11-21): build.mjs reports file sizes; docs/format.md "Generated files".
   validateCorrections();
   for (const c of files) if (!lessons.cited.has(c) && !list?.cited.has(c)) err(c, 'no lesson and no checklist question cites this case');
   summary = ` ${lessons.ids.size} lessons valid. ` + (list ? `checklist.md valid: ${list.n} questions, each citing lessons.`

@@ -272,7 +272,7 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
   `https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/` and ends with `, agrees.` or
   `, contradicts: why.`; it copies nothing from that project, and only where the match is clear.
 - Every number carries a unit (the Era is exempt); no quoted span over four words; every relative
-  link resolves; a page stays at or under 20 KB (20,480 bytes).
+  link resolves. A page has no size cap; the build reports its size ("Generated files").
 - Every case is cited by at least one lesson or checklist question.
 
 **Maintainer only:** each lesson was checked against the source lines it rests on, which the private
@@ -312,10 +312,10 @@ where the level is one of `published case` (link the case), `others' measurement
 the same in prose. Before a release, each item that tells an agent to cut, cap, remove or forbid
 gets a behaviour check (below).
 
-`checklist.md` stays at or under 20 KB (20,480 bytes; agents read it whole; keep it near 17 KB so a
-sweep has room; both numbers are guesses, see "Limits and where they come from") and has a
+`checklist.md` has no size cap (agents read it whole, so the build reports its size; detail goes to
+the measuring notes, and questions merge only when they measure the same thing) and has a
 "## Report format" section that links the formats. Cases, where named, are named by their
-`label` and cited by reference links defined once at the end of the file (`[UW walkthrough][]`). The validator checks the count, the size,
+`label` and cited by reference links defined once at the end of the file (`[UW walkthrough][]`). The validator checks the count,
 "Check:", "Evidence:", provenance, that each question cites lesson IDs that exist, case links and
 the report format. **Maintainer only:** run `check-copy` on `checklist.md` against all the source texts after
 changing it.
@@ -370,14 +370,18 @@ named.
 
 Reading cost drives this layout: what an agent reads at the start is paid on every run. One agent
 route: `llms.txt`, then `lessons/evidence.md`, then an aspect page only for the lessons used;
-`index.md` only to choose cases. `llms.txt` lists no cases, so it does not grow with each case, and
-stays at or under 20 KB (20,480 bytes, `LLMS_MAX_BYTES`, checked by the validator). Only
-`lessons/evidence.md` and `llms-full.txt` list every lesson; keep it so (a test checks the index and
-`llms.txt`). `lessons/index.md` stays at or under 12 KB (12,288 bytes, `INDEX_MAX_BYTES`, checked by
-the validator): model families with the same lessons share a "By model" row, and "Where the cases
-disagree" lists IDs per page. `node scripts/build.mjs --check` writes nothing and exits 1 when any of
-them is out of date; it must exit 0 before a commit. Never edit these files by hand: change the
-sources and rebuild.
+`index.md` only to choose cases. `llms.txt` stays lean by choice, not by a limit: every agent reads
+it first, so it lists no cases and does not grow with each case. Only `lessons/evidence.md` and
+`llms-full.txt` list every lesson; keep it so (a test checks the index and `llms.txt`). In
+`lessons/index.md` model families with the same lessons share a "By model" row, and "Where the cases
+disagree" lists IDs per page. No file has a byte cap (2026-11-21; the caps that stood until then were
+guesses, see "Limits and where they come from"): each build prints the size of every file an agent
+reads whole (`SIZED_FILES` in `scripts/lib.mjs`), so growth is seen and chosen, never cut to fit. A
+change that cuts, moves or deletes lines from a file sessions or agents load at start (`AGENTS.md`,
+`llms.txt`) names, for each line that leaves, where it goes and the behaviour that shows it still
+holds, and gets a behaviour check. `node scripts/build.mjs --check` writes nothing and exits 1 when
+any generated file is out of date; it must exit 0 before a commit. Never edit these files by hand:
+change the sources and rebuild.
 
 ## One line per case
 
@@ -410,11 +414,7 @@ must not copy them as advice for another project.
 
 | Limit | Source and level | Prevents | Fails when applied blindly |
 | --- | --- | --- | --- |
-| `AGENTS.md` at or under 8 KB (`AGENTS_MAX_BYTES`) | our guess: the karpathy-ideas coordinator's tip of 2026-11-14, resting on its own checklist's start-file sizes, which were never measured | every session paying to read rules it does not need | rules every session needs get cut to fit; the 2026-11-15 cut from 26.6 to 5.8 KB was compared with the template: nothing a session needs at start was lost, four writing rules were missing here and are restored |
-| `checklist.md` at or under 20 KB, kept near 17 KB (`CHECKLIST_MAX_BYTES`) | our guess: ai-migrations' cap (2026-11-13) and its tip to trim to about 17 KB | a checklist too long to read whole on every run; growth by appending | questions merged or guidance cut to make room; a sweep trims a Check's caveat |
-| `llms.txt` at or under 20 KB (`LLMS_MAX_BYTES`) | our guess: ai-migrations' reading budget (2026-11-14) | the entry file growing with every case | how-to-use lines dropped to fit; the fix used was moving the case list out |
-| `lessons/index.md` at or under 12 KB (`INDEX_MAX_BYTES`) | our guess: ai-migrations (2026-11-14); the same figure as the unmeasured start-file limit that spread between projects | a table of contents for people that grows without bound | "By model" rows folded until a family's lessons are hard to find |
-| a lesson page at or under 20 KB (`LESSON_MAX_BYTES`) | our guess: the ai-migrations template | a page an agent cannot read whole | lessons trimmed instead of the page split (the validator says split) |
+| no byte cap on any file (removed 2026-11-21; until then `AGENTS.md` 8 KB, `checklist.md` 20 KB kept near 17 KB, `llms.txt` 20 KB, `lessons/index.md` 12 KB, a lesson page 20 KB, all checked by the validator) | our choice, following the sibling collection karpathy-ideas, which removed the size limits it had published on 2026-11-15 after they led agents to cut lines that drive behaviour; the old caps here were our guesses, never measured | lines cut to meet a number rather than a need | a file can grow unread: the size line each build prints is the only signal, so a sweep reads it; a change that takes lines out of a file loaded at start names the behaviour each line drove and gets a behaviour check (`checklist.md` stood at 20,200 of its 20,480 bytes when the cap went) |
 | strength cap (`strengthCeiling`) | our guess at a rule, from the ai-migrations template; not tested against outcomes | one seller's or one anecdote's lesson called strong | it counts cases, not their quality: two thin cases outrank one careful study |
 | "may be outdated" after 12 months (`OUTDATED_MONTHS`) | our guess: ai-migrations (2026-11-14) | model-ability lessons read as current long after models changed | a lesson that still holds gets doubted at 13 months; one about a retired model passes at 11 |
 | text lengths: `label` 32 characters, `summary` 160 characters, lesson and practice lines 200 characters, case summary 40 to 150 words | our guesses, from the ai-migrations template | lines too long for one-line lists and indexes | a claim's limit or unit dropped to fit the length |
@@ -464,3 +464,16 @@ the owner's decision covered, and sent no kept or moved line to the owner. The q
 reworded (list inside each page, not only by route; a replacement that shows less is removed for
 what it drops), the sample gained a photo gallery replaced by one cover photo, and three new runs
 of three also asked about the dropped photos and nothing kept or moved.
+
+A fifth round (2026-11-21, the procedure adapted from karpathy-ideas) ran three checks, three runs
+each per round, until each passed three of three. Recommending by the cost seen took four rounds:
+first the runs named no event that would make a later item a do; then two runs deferred a field
+with no label until a checker could count it (the old look-to-owner harm in a new form); then runs
+counted a design heuristic as a standard and made baselines a do with no change planned. The
+wording now counts a failure of a WCAG criterion, counted or read from the code, or a job that
+cannot finish, as a cost seen, and a heuristic alone as none. Dropping an undefendable "do" at
+step 2 held from the first round, but two runs of three then labelled a field outside the proposal
+to make its check pass; the rule that a change stays inside its proposal fixed it. The revisit's
+"retire or apply again" held from the first round; the reopen rule (a closed item's own
+measurement only) and the "unchanged since" list (only questions whose files did not change) took
+one more round each.

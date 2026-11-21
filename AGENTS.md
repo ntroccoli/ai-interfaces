@@ -48,8 +48,9 @@ archive. Steps marked **maintainer only** need it; an outside contributor skips 
   `node scripts/validate.mjs --cases-dir cases <staged case>`.
 - After a change to the validator or the build, add a broken-copy test for each new rule in
   `scripts/test-validate.mjs`.
-- This file stays at or under 8 KB (8,192 bytes; checked by the validator): add detail to
-  `docs/format.md`, not here.
+- Add detail to `docs/format.md`, not here: every session loads this file. No byte cap; the build
+  prints each start file's size. A change that cuts, moves or deletes lines here (or in `llms.txt`)
+  names, for each line that leaves, the behaviour that shows it still holds, and gets a behaviour check.
 - Generated files are never edited by hand: change the sources and run `node scripts/build.mjs`.
 - **Maintainer only:** `node scripts/check-copy.mjs <file> <source text files>` on each new or
   changed case, evidence file, lesson page and `checklist.md`; the private gate runs it.
@@ -81,7 +82,7 @@ archive. Steps marked **maintainer only** need it; an outside contributor skips 
   section and carries no quote.
 - Reading cost drives the layout: what an agent reads first is paid on every run. One agent route:
   `llms.txt`, then `lessons/evidence.md`, then an aspect page only for the lessons used. Only
-  `lessons/evidence.md` and `llms-full.txt` list every lesson; size caps are in
+  `lessons/evidence.md` and `llms-full.txt` list every lesson; why there are no size caps:
   [docs/format.md](docs/format.md#generated-files).
 - Licences: CC BY 4.0 for text, MIT for scripts.
 

@@ -3,6 +3,58 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-11-21 — karpathy sync and studio-go items
+
+- **Why:** two inputs. The sibling collection karpathy-ideas, whose way of working this one follows,
+  changed its procedure on 2026-11-15 and 16 after real revisits: it removed size limits that led
+  agents to cut lines that drive behaviour, graded gaps by the cost seen in the project, and
+  added a way to take out an applied rule nobody followed. We adapt those procedure changes here;
+  none of its ideas becomes content. And studio-go's coordinator sent eight things learned on its
+  interface in the week after the build: the maintainer's own project, a single case, never
+  independent evidence.
+- **Cases:** studio-go updated from its records of 2026-11-16 to 21 (a new evidence section,
+  "After the build").
+- **Rules:** no byte cap on any file of this repository any more (`AGENTS.md`, `checklist.md`,
+  `llms.txt`, `lessons/index.md`, lesson pages); each build prints the sizes instead, `llms.txt`
+  stays lean by choice, and a change that takes lines out of a file loaded at start names the
+  behaviour each line drove and gets a behaviour check. No correction entry: the caps limited this
+  repository's own files, and no question, measuring note or prompt of release 2026.11 told a
+  project to cut a file by size (the job cap of question 1, the one cut a project could take from
+  us, is already corrected).
+- **Procedure:** a recommendation gives what the change prevents in the project (a cost its own
+  history or records show, or a measured failure against a standard) and what it costs the owner
+  each week; with no cost seen, later or skip. On "Apply what you recommended" the agent first
+  drops any "do" it would not defend if the owner pushed back, never because a check may fail. A
+  revisit re-measures only what may have changed and gives the rest one line, "unchanged since",
+  and offers an applied rule nobody followed two ways, retire it or apply it again; the record
+  and the field-report form gain `retired`. Step 1 also reads the agent files the sessions load,
+  user-level ones included, and the session logs; measuring subagents' findings go to a file
+  before any choice or compaction.
+- **Before release:** fresh agents ran the new procedure on prepared samples, three runs each, until
+  each check passed three of three (four rounds for recommending by the cost seen; details in
+  `docs/format.md`, "Behaviour checks"). Two harms were found in unreleased wording and fixed: an
+  agent deferred a field with no label because no checker had counted it, and an agent labelled a
+  field outside its proposal to make the proposal's check pass. A fresh fact-check of the case
+  update found that the owner had seen a style sample alone before the build, so the new lessons
+  and question 9 ask for the output beside its alternative, not a sample alone.
+- **Kept:** every question's existing Check; the new parts are added beside them.
+
+### Checklist and lessons impact
+
+- **Checklist:** questions 2, 6 and 9 change what they measure: question 2 adds whether each preview or
+  lab goes through production's code (and the test that says so) and whether each time or size a
+  page states comes from the item; question 6 adds where suggestion controls get their suggestions; question 9
+  adds the pages agents make for a person's decisions (options and words, one file for a phone)
+  and whether the person saw a sample before a build only their eye can judge, read from the
+  agent files and session logs too. Question 5 changes only in its Evidence (what a look at rendered pages
+  found that no rule test stated) and question 10 only in a Provenance word, which keeps a closed item
+  closed. The procedure changes above apply to every route.
+- **New lessons:** BLD-12, BLD-13, BLD-14, from the studio-go records, each `[ours]` and weak.
+  Declined as lessons (kept as checklist wording and in the case): fixed suggestion chips (one
+  remark of the owner's, no use counted), the borrowed estimate (one fault), and one job in one
+  flow (already foreseen by question 1 and two job lessons).
+- **Changed lessons:** none.
+
 ## 2026-11-15 — studio-go suggestions
 
 - **Why:** studio-go's coordinator read the checklist as someone starting a redesign and sent
