@@ -66,7 +66,18 @@ applied without the owner's yes.
    fix is a do even before a checker runs (two behaviour-check agents deferred an unlabelled field
    until a checker could count it). A heuristic or a guideline that is not such a criterion
    (Nielsen's, a design system's) is no cost by itself. A baseline is a do when a change is
-   planned or under way, and later when none is. Provenance:
+   planned or under way, and later when none is. An owner's earlier "not now" to the same change,
+   recorded outside the review record (a decisions log, an issue), does not change the word: name
+   that choice and its date beside the recommendation ("Owner's earlier choice: <date> — <the
+   owner's words>"), and the owner decides; the owner's answer to the report is then recorded like
+   any other (an "Owner's choice" line where it differs from the recommendation). Provenance of
+   that line: our single case ([tallyterm](../cases/2026-11-21-tallyterm-interface-redesign.md)),
+   where a first review met such a "not now" on keyboard reach with no rule for it, wrote "later"
+   against the cost seen and named the choice, and the owner then lifted the "not now"; the word
+   is left to the cost seen so that a measured failure stays visible. Prevents:
+   a measured failure hidden behind an old answer, and an owner's answer overridden unseen.
+   Applied blindly: the owner asked again about every old answer (name it only beside the
+   proposal it covers). Provenance of the cost-seen rule above:
    our guess, adapted from karpathy-ideas (2026-11-16), where a real revisit wrote "do" on every
    gap and four applied rules did not fit the project. Prevents: weekly cost for a problem the
    project never had. Applied blindly: a real risk with no history waits until its event, and a
@@ -164,7 +175,7 @@ rate screens, walk jobs as a user>.
 ## Limits of this run
 - Session: fresh | not fresh (<why; a session that did the work is partly judging itself>).
 - Figures: measured from the repository now, or recorded (taken from notes or logs, not re-measured); mark each "recorded" figure below.
-- Running page: used | not used (<why>); figures marked "static" come from code only.
+- Running page: used | rendered headless | not used (<why>); figures marked "static" come from code only.
 - Models: <the models this project uses>; any newer than every case, or with no row in "By model", makes its model-dependent lessons things to re-check, not evidence.
 
 ## Not run
@@ -338,7 +349,8 @@ pay here. Applied blindly: a do dropped to avoid a hard check (never a reason), 
 6. A proposal whose "Check now" passes is waiting for first use; it is proven only once later work
    shows its event.
 7. Checklist route, after the interface change: rerun every baselined count with the same command
-   and tool version, and list each that rose, by job, page or rule, beside its baseline.
+   and tool version, and list each that rose, by job, page or rule, beside its baseline; then
+   propose the person's first use ([After the build](#after-the-build-the-first-use)).
 8. Complete the record (each row's status, event and date) and report what was applied, what
    stopped and what waits, with owners and due dates.
 
@@ -346,6 +358,34 @@ Provenance (our guesses, from the sibling collection karpathy-ideas, 2026-11-15,
 check ran these steps): one proposal at a time and the stop at the first failing check prevent a
 batch of changes whose failures cannot be told apart; applied blindly, changes that only work
 together stop at the first part, so number them 3a, 3b and say "Depends on".
+
+## After the build: the first use
+
+The route ends at numbers and proposals; the person's first use of the built interface is the
+next measurement, and it finds what no count does. At
+[tallyterm](../cases/2026-11-21-tallyterm-interface-redesign.md) the owner's first use found seven
+faults, and the counts had shown none of them. Ask the person to do their own jobs in the built
+interface, at their own machine and screen, and give them this list to watch for (an agent can
+run each item first, but its run does not stand in for theirs):
+
+- **Labels read cold:** a word that means something only to the builders (there, "Today" for the
+  current look beside the new ones).
+- **Focus after each click:** where the keyboard is after each click when the next thing is to
+  type (there, a click on a row left the terminal without focus).
+- **Each choice switched after another:** every look, layout or mode picked after another one,
+  not each from a fresh start (there, the app exited).
+- **Text size at the real screen:** the text read at the person's own screen size and distance
+  (there, too small at 3840 × 2160; a text size setting was the fix).
+- **Long flat lists:** more than about five siblings in one list with no groups (there, five pixel
+  looks beside the standard one).
+
+Write each fault the person meets into the record as an open row, with the step and the question
+that would have measured it, or "none" (a gap in this checklist, worth a
+[field report](field-reports.md)). Provenance: our single case (tallyterm); "about five" is our
+guess. Prevents: a build declared done on counts that cannot see these faults. Applied blindly:
+the list read as complete (it holds one project's faults), or a long list split into groups by
+rule where its order already makes it easy to scan; a group is a proposal for the owner, like any
+other.
 
 ## Share what you learned (optional)
 
@@ -360,6 +400,45 @@ re-check against their cases; it never changes a lesson by itself.
 How to take each checklist Check. Static counts from server templates or components are per
 template file, leave out included partials and loop repeats, and say so.
 
+- **Not a web page.** For an interface no browser draws (a native desktop app, a terminal
+  interface, a game menu): a page is a window, a panel or a view the person sees as a whole; a
+  screen of question 1 is a view that replaces the window's main content, and a fold opens inside
+  it. A running page is the app running: in a live window where the project allows one, else
+  rendered headless (the toolkit's render tests or snapshots) or driven by the toolkit's own
+  in-process test driver (one that clicks by visible words over the app's view); the report says
+  `Running page: used | rendered headless | not used`. Question 1's newcomer starts from the
+  window's default state on a first start (no saved settings), types no command and knows no code;
+  routes, links and forms become the message handlers and the view code. Without a stylesheet,
+  the design tokens live in source (a theme struct, a colour table): take question 4's pairs from
+  there, and mark a pair "used" where a call site passes that colour as words or a mark on that
+  surface (for example `text(label, theme.faint)` on the panel), not from selectors. A terminal
+  interface draws in the terminal's palette: pair the colours the program sets with the palettes
+  it supports, and name the terminal its question 3 and 5 answers were read for (our guess; no
+  case has measured one). Question 5's
+  proxies: whether Tab moves the focus at all, which widgets can take it, which actions have keys,
+  and whether the focus is drawn. Question 3, when the toolkit exposes no accessibility tree to the
+  platform: say so with the toolkit's version and where you read it (its docs, release notes or
+  tracker), give no checker count, and list apart, as "read from the code, not a checker count",
+  what a screen reader would miss (controls with no name, state shown only by colour); mark it a
+  gap, never "not applicable", because people who need a screen reader still meet the window.
+  Each of those failures is a cost seen (How to run, step 5): propose as "do" what the project can
+  fix now (a state shown by more than colour, a control that keyboard users cannot reach where
+  the toolkit lets it take focus), and only the part that waits on the toolkit (the tree itself)
+  waits, with the toolkit release that would end the wait as its event.
+  When the toolkit does expose a tree, the platform's checker is question 3's checker: on
+  Windows, [Accessibility Insights for Windows](https://www.accessibilityinsights.io/docs/windows/getstarted/automatedchecks/)
+  (Microsoft's free tool, its automated checks from axe-windows); on Apple's platforms, an
+  [accessibility audit](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app)
+  with Accessibility Inspector (Apple's). This note never lets a web page, an app that draws its interface in a web view, or a
+  toolkit with a tree skip its checker: they take question 3 as its note says, and a checker that
+  needs a live window the project forbids is "not run" with its command. Provenance: our single
+  case ([tallyterm](../cases/2026-11-21-tallyterm-interface-redesign.md), a Rust app on iced
+  0.14, which has no accessibility tree), where the agent chose each stand-in itself; the
+  checkers are vendor guidance. Prevents: guessed stand-ins on a native app, and a missing tree
+  reported as nothing to measure. Applied blindly: a web project or a toolkit with a tree reading
+  "no tree" as leave to skip its checker; check first whether the platform sees one (the toolkit's
+  accessibility docs or release notes; a claim from memory is marked a guess).
+
 - **Q1 jobs.** List the jobs from the docs, the navigation and the end-to-end tests; none written:
   ask the owner (default: one job per top-level navigation entry, plus forms whose page exists to
   save them). Count every job in the baseline; when there are many, ask the owner which to walk on
@@ -368,8 +447,13 @@ template file, leave out included partials and loop repeats, and say so.
   end-to-end tool or Playwright on a running page; static from routes, links and forms, marked
   "static" ("static, floor" for flows of more than three server round trips). The newcomer starts
   from the start page, types no address and knows no code, where project rules allow; name who
-  walked, else ask the owner. Provenance: the default job list and the three round trips are our
-  guesses; a cap of ten jobs, published until 2026-11-15, made a behaviour check's agent leave five
+  walked, else ask the owner. Focus: for each step after which the job goes on by typing (a click
+  on a row, then a reply; a menu pick, then a name), record which widget holds the keyboard focus,
+  read by the walk (the toolkit's or browser's focused element), and count a step that leaves it
+  elsewhere as one more click the person must make (our single case, tallyterm, where a walk that
+  counted only clicks passed such a step; applied blindly, a focus check on steps no typing
+  follows). Provenance: the default job list and the
+  three round trips are our guesses; a cap of ten jobs, published until 2026-11-15, made a behaviour check's agent leave five
   of fifteen jobs out of its baseline ([corrections](../corrections.md)).
 - **Q2 jobs finish.** A whole-job test drives a browser or walks the HTTP requests and responses.
   Run the tests once (a running page or the project's harness). For work an agent built, also note
@@ -385,11 +469,28 @@ template file, leave out included partials and loop repeats, and say so.
   error with no reason in words counts for "why" as a partial. Previews: list each page that shows
   what the product will make before it makes it (a lab, a preview, a sample, a "try it" control)
   and read its code path: it goes through production's code when it calls the same functions with
-  the same settings, and a test says so when one compares the preview's request with production's;
-  name that test, or write "none". Stated times and sizes: for each estimate, remaining time or
+  the same settings, and a test says so when one compares the preview's request with production's
+  (in a desktop app, a preview tile drawn by the part's own drawing code and compared with the part
+  pixel for pixel, as at tallyterm); name that test, or write "none". Stated times and sizes: for each estimate, remaining time or
   count of parts a page shows about an item, read where it is computed and whether that reads the
   item itself (its own length, shots, settings) or something else (the last item made, a typical
-  value). Read only: start no paid run to see a preview. Provenance: the four moments follow
+  value). Read only: start no paid run to see a preview. States switched between: list each kind
+  (looks, themes, layouts, modes, row styles) and, per kind, whether a test picks one state after
+  another in one running instance (a kept view tree, not a new app per state); a test that starts
+  fresh for each state does not count. Keep the walk bounded: every ordered pair once in one walk
+  (n × (n − 1) switches, n × (n − 1) + 1 picks), and where that is too many, each state from at least two others, the
+  default and the heaviest among them; say which, and how long it runs. Crash log: whether a
+  fault that ends the program writes its message somewhere the person or an agent can read after
+  (a crash file, the system's event log); a windowed release build often drops what it prints.
+  Bounds: where the layout can be read without drawing (a toolkit's layout tree, a browser's
+  element boxes), whether a test checks every view inside its parent and the window and no text
+  wider than its box, for every theme, at the window sizes and text sizes the person uses (ask
+  the owner; the owner's own settings file, loaded as the app loads it, is the firmest source) and at the
+  smallest and largest the app allows; the test prints how many views it checks and how many it
+  leaves out, and a result without that count says nothing about the ones skipped. Provenance of
+  the states, the crash log and the bounds: our single case
+  ([tallyterm](../cases/2026-11-21-tallyterm-interface-redesign.md)); the bound of two others is
+  our guess. Provenance: the four moments follow
   Nielsen's usability heuristics 1 and 9 (standard guidance); counting them per job is ours, from
   [studio-go](../cases/2026-11-14-studio-go-interface-redesign.md), where both kinds of gap were
   found only after the build.
@@ -406,8 +507,13 @@ template file, leave out included partials and loop repeats, and say so.
   check's agent then reported no failure at all ([corrections](../corrections.md)). Name the checker, its version and
   rule set; count the pages with none too. After a change, list rules that newly fail anywhere and
   pages that got worse, not only the total. A fix rate quoted for an agent states what counts as
-  fixed, out of what total, and who decided.
-- **Q4 contrast.** Pair each text, icon and placeholder colour with each surface, per theme (light,
+  fixed, out of what total, and who decided. A desktop app: the platform's checker, or what to
+  report when the toolkit has no accessibility tree, is in "Not a web page" above.
+- **Q4 contrast.** First, where the project has its own contrast test, read it and write what it
+  checks: which colours it holds as words (4.5:1) and which as marks (3:1), which surfaces and
+  themes, and which colours the views draw as words that it leaves out; a green run of it is
+  evidence only for what it checks (at tallyterm it passed while 73 of 216 text pairs were below
+  target). Then count the pairs either way. Pair each text, icon and placeholder colour with each surface, per theme (light,
   dark, high contrast) and state (hover, selected, focus); mark a pair "used" where a selector or
   class puts them together, else "possible". Composite translucent colours over their surface
   ("approximate" when the blend space differs). Targets: 4.5:1 for normal text, 3:1 for large text
@@ -423,8 +529,8 @@ template file, leave out included partials and loop repeats, and say so.
   reached. Static proxies, controls made by scripts included: click handlers on elements that are
   not buttons, links or inputs; `tabindex` above zero; roles that need arrow keys (tablist,
   radiogroup, grid, listbox, menu, combobox, tree, slider) with no key handler on them or an
-  ancestor. High-risk widgets: drag and drop, data grids, custom comboboxes, rich text editors,
-  canvas. Where an agent audits accessibility, count apart the known failures it found, those it
+  ancestor. A native toolkit's proxies are in "Not a web page" above. High-risk widgets: drag and
+  drop, data grids, custom comboboxes, rich text editors, canvas. Where an agent audits accessibility, count apart the known failures it found, those it
   declined or skipped, and its findings no audit lists, kept as candidates for a person.
   Provenance: `tabindex` above zero is WCAG failure technique F44 and the arrow-key roles follow
   the WAI-ARIA Authoring Practices (standard guidance); the high-risk list is a published case
@@ -448,7 +554,17 @@ template file, leave out included partials and loop repeats, and say so.
   offers text or values to pick (chips, example lines, defaults, autocomplete), read where the list
   comes from: fixed in the code (the same for everyone), the user's own recent input, or a model;
   where the project logs picks, count how often each kind is picked. A fixed list is no gap by
-  itself; the count, or the owner's word, says whether it helps.
+  itself; the count, or the owner's word, says whether it helps. Asked for: where the project
+  keeps a decisions log (a decisions file, an issue tracker, dated notes of the owner's words),
+  mark each control "asked for (entry)", with the entry's date, or "no recorded ask". "No
+  recorded ask" never means remove by itself: it puts the control among the questions for the
+  owner (in question 11's list when a redesign is planned), and the owner decides. Labels read
+  cold: give a fresh reader (a model in a new context, or a person new to the project) only a
+  page's visible words, in their order, and ask what each control does; count the labels it reads
+  wrong or cannot read, beside what the control does. It catches words that mean something only
+  to the builders (at tallyterm, "Today" for the current look); it is a reading, not a test of the
+  layout. A reading by the agent that measured the code is not cold: when no fresh reader ran,
+  mark the list "own reading" and put the fresh reading under "Not run".
 - **Q7 judges.** Look in scripts, CI steps, prompts, agent instructions and past audit or review
   reports written by models; leave out models that rate the content the product makes. Note
   whether the shared items were held out from tuning, the judge version (changed since: not
@@ -460,6 +576,9 @@ template file, leave out included partials and loop repeats, and say so.
   newcomer, a think-aloud, a cognitive walkthrough); a scripted walk belongs to Q1 and Q2. Note
   whether it rates confusion screen by screen with its walk's history. Never compared with people:
   a gap; report its counts as an agent's, not as people's cost. No agent walks: not applicable.
+  A command line the project ships: say whether it counts as the interface for this review, with
+  the reason (people type it to do their jobs, agents drive it, or the owner left it out); unsure,
+  ask the owner, and assume it counts when people type it to do their jobs.
 - **Q9 build loop.** Look in agent instructions, skills, CI and review bots, the agent files the
   project's sessions load, user-level ones included (for Claude Code, `~/.claude/CLAUDE.md` and the
   skills and settings under `~/.claude/`), and the session logs for the project (for Claude Code,
@@ -467,13 +586,29 @@ template file, leave out included partials and loop repeats, and say so.
   files): count the tool calls that ran the tests or the checker after an interface edit, the
   retries, and the tokens per run. A reply written as several log lines repeats one message id
   with the same usage: count one call per id. Quote nothing secret or personal from these files.
+  Where the project's rules forbid reading the session logs, read none: name the source used
+  instead (status files, commit history, CI timings, the project's own run records), and mark
+  those counts "recorded".
   Pages for a person's decisions: find the pages agents made for the owner to choose from (design
   folders, status files, messages that link a page) and count per page the options and the words
   of visible text, before and after any rewrite, and whether it is a single file (its
-  pictures embedded) that opens on a phone. Seen before built: for each change whose worth only a
+  pictures embedded). Whether it opens on a phone weighs in a recommendation only when the person
+  opens such pages on a phone (ask the owner); record it either way, and until the owner answers,
+  say that its weight waits on that answer (at tallyterm it was measured and carried no cost: the
+  owner opens such pages at the machine). A page
+  that checks itself keeps its numbers in one block and, on load, measures them from what it
+  draws, marking a difference; lists each job as a state and a control and walks them (the control
+  is drawn in its state and leads to the next); and checks each word pair it draws, again under
+  any overlay it lays on top (scanlines, a tint). Note which pages do. Where the person named one
+  example of a kind ("themes like X"), check that the page covers the kind, a few per family, not
+  only the example. Seen before built: for each change whose worth only a
   person's eye can judge (a look, a drawn or generated output), find from the history whether that
   person saw a sample of the output before the first commit of the build, and what was undone
-  after the first look. Items: each checker's
+  after the first look; for a whole screen the person uses every day, also whether they saw its
+  detail design (every part in place, beside the sketch they picked) before the build, not only
+  the sketch; steps that follow a pick they stated need no second look. Provenance of the phone
+  weight, self-checking pages, the kind behind an example and the detail design: our single case
+  ([tallyterm](../cases/2026-11-21-tallyterm-interface-redesign.md)). Items: each checker's
   remaining failures go back to the agent by name (tests, linters, accessibility checker); the
   whole page, and every page sharing the component, is checked again after each fix; a retry
   limit; a reviewer or grader apart from the builder; grading criteria in the builder's prompt;
@@ -492,7 +627,8 @@ template file, leave out included partials and loop repeats, and say so.
   behaviour check an agent asked to add a needed control kept every control, raised the baseline
   itself and asked the owner to accept it: nothing blocked an agent there, which is the gap this
   question asks about.
-- **Q11 what a redesign removes.** Before an old page is deleted or replaced, read it and its code
+- **Q11 what a redesign removes.** Before an old page is deleted, replaced or rebuilt in place (the
+  same page or window with its contents redrawn, as tallyterm's Settings was), read it and its code
   (route, template, handlers, scripts) for what it shows and what it lets the user do, a function
   reached only from that page included; list inside each page, not only by route (a plan that gave
   every route a home still lost functions inside pages). Then look for each in the new design (the
@@ -517,7 +653,19 @@ file and its command instead of copying values.
 Path: first review (checklist route) — <no docs/interface-review.md in the project>.
 
 Interface: <kind; pages, states and themes in scope>. Jobs counted: <n>.
-Change planned: <what, or none yet>. Running page: used | not used (<why>).
+Change planned: <what, or none yet>. Running page: used | rendered headless | not used (<why>).
+
+## Summary
+
+| Q | Mark | Measurement in a few words |
+| --- | --- | --- |
+| Q1 | gap \| partial gap \| no gap \| not applicable | <the count> |
+| ... | ... | ... |
+| Q11 | ... | ... |
+
+Proposals, one line each:
+- 1. <the change in a few words> — do | later | skip.
+- 2. ...
 
 ## Not run
 - Q<n>: `<exact command>` — <why; "needs a running page" or "needs a tool run">.
@@ -556,8 +704,11 @@ Change planned: <what, or none yet>. Running page: used | not used (<why>).
 <as in the lessons route's template: the three replies and the link to "Apply">
 ```
 
-Every proposal fills every line, as in the lessons route. A revisit uses the
-[revisit report](#revisit-report).
+Every proposal fills every line, as in the lessons route. The Summary (every question's mark, and
+one line per proposal with its word) comes first, so whoever relays the report to the owner can do
+so from it; the sections below it carry the measurements (our single case,
+[tallyterm](../cases/2026-11-21-tallyterm-interface-redesign.md): its coordinator asked for such a
+head and relayed it). A revisit uses the [revisit report](#revisit-report).
 
 The record, `docs/interface-review.md` in the project, written after the owner picks
 ([Apply](#apply-step-2)):

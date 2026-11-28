@@ -3,6 +3,55 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-11-28 — native apps and the first use
+
+- **Why:** the checklist route ran on tallyterm, a native desktop app (Rust, iced 0.14: no web
+  page, no stylesheet, no accessibility tree), and its coordinator sent four notes: before the
+  run, after it, after the owner's first use of the built app, and after a night of looks reworked
+  from reference photos. The maintainer's own project: a single case, never independent evidence.
+  The agent that ran the route had to choose a stand-in at almost every Check, and the owner's
+  first use found seven faults that no count had caught.
+- **Cases:** none; tallyterm came in the entry below (the first desktop case; the others study
+  web pages, two of them mobile app screens).
+- **Measuring notes:** a "Not a web page" note says what a page and a running page are in a
+  desktop app (a window, panel or view; a headless render or the toolkit's own test driver), where
+  the colour pairs come from without a stylesheet, the keyboard proxies of a native toolkit, and
+  what question 3 reports when the toolkit exposes no accessibility tree; it never lets a web page
+  or a toolkit with a tree skip its checker. The report's "Running page" line gains "rendered
+  headless".
+- **Procedure:** a first review that meets an owner's earlier "not now" in a decisions log names it
+  beside the recommendation, which still follows the cost seen. The checklist report gives, after
+  its Path and interface lines, one table of the eleven marks and one line per proposal. A new last
+  step after the build lists what to watch for in the person's first use. The step 1 prompt and `llms.txt` allow a local
+  checkout at the same commit.
+- **README:** its first lines say what the collection is not, and what to use for the design
+  itself; "Known gaps" says the only desktop case is the maintainer's own.
+- **Before release:** fresh agents ran the new items that could make an agent skip a checker,
+  remove a control or defer a fix, and the cost-seen check again, on prepared samples, three runs
+  each, until each passed three of three (details in `docs/format.md`, "Behaviour checks"). One harm was found in unreleased wording and fixed: on an
+  app whose toolkit exposes no accessibility tree, an agent deferred every fix the project could
+  make until the toolkit gained one. No correction entry: no released wording did harm. New items that only bound a new
+  measurement (pairs of states, a command line in scope, a phone's weight, steps after a stated pick, session
+  logs a project forbids) remove nothing a project has; they wait for the next round.
+
+### Checklist and lessons impact
+
+- **Checklist:** questions 1, 2, 3, 4, 5, 6, 8, 9 and 11 change what they measure. Question 1's walk
+  records where the keyboard focus is after each step when the job goes on by typing. Question 2
+  adds states reached from another state, a crash log, and bounds read from the layout at the
+  person's sizes and the extremes. Question 4 first reads the project's own contrast test.
+  Question 6 adds, where a decisions log exists, whether each control was asked for, and labels
+  read cold by a fresh reader. Question 8 says whether a command line counts as the interface.
+  Question 9 adds a detail design of a whole daily screen before the build, choice pages that
+  check themselves, weighs "opens on a phone" only where the person uses one, and names the
+  source it used where the project forbids reading session logs. Question 11 also triggers on a
+  page rebuilt in place. Questions 3 and 5 change for interfaces no browser draws
+  only: question 3 reports a toolkit with no accessibility tree as a gap with failures read from
+  the code, and question 5 takes the native keyboard proxies; on a web project both measure as
+  before.
+- **New lessons:** none.
+- **Changed lessons:** none.
+
 ## 2026-11-28 — tallyterm, the first non-web case
 
 - **Why:** the coordinator of tallyterm, the maintainer's own desktop app for agent sessions (Rust, a toolkit that

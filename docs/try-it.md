@@ -24,7 +24,9 @@ because it expects a check to fail), names them and records them as later; then 
 baseline to `docs/interface-baselines/` and the record to `docs/interface-review.md` (every
 proposal, the later and skipped ones too), then applies one proposal at a time on a branch, stops
 at the first failing check and reports it, and after the interface change reruns every baselined
-count and lists each that rose.
+count and lists each that rose. Then your own first use of the built interface is the next
+measurement: [After the build](applying-lessons.md#after-the-build-the-first-use) lists what to
+watch for.
 
 ### Step 3: revisit later
 

@@ -3,6 +3,11 @@
 > Case studies and measurements on user interfaces designed, built, changed or checked with AI:
 > what was measured, against whom, what worked and what failed.
 
+**What it is not: a design guide.** It measures an interface before and after a change; it never
+says which look is better. For the design itself, use the design method you trust (the
+maintainer's own projects put drawn samples beside the current look and let the person pick);
+then measure the build with the checklist.
+
 **Unofficial. No company named here endorses or is affiliated with this project.** Company and
 product names describe the subject of each case only. Summaries are in our own words and link to
 their primary sources.
@@ -42,10 +47,12 @@ The collection measures; it never says which look is better: taste stays with a 
   judges and heuristic reviews compared with experts, simulated users compared with people, counting
   what jobs cost in screens and clicks, and the loops agents build and check interfaces in.
 - **Not yet:** visual design, layout and component consistency. The checklist counts consistency,
-  but only the maintainer's own project reports such counts.
+  but only the maintainer's own projects report such counts.
 - **Known gaps:** no measured study of how alike AI-made designs are (sameness), no benchmark that
   compares model generations on the same interface tasks, and no real redesign reported with
-  numbers apart from the maintainer's own.
+  numbers apart from the maintainer's own. The cases study web pages, and two of them mobile app
+  screens; the only desktop case is tallyterm, a native app and the maintainer's own: what the
+  checklist says for desktop or terminal interfaces rests on that single case.
 
 ## Try it
 
@@ -76,7 +83,7 @@ an agent can measure and how your agents check their work, with a baseline for e
 same counts can be taken after the change. Paste:
 
 ```text
-Download https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/llms.txt into a temporary folder outside this project, read it whole from disk and follow its "Review a project" for the checklist route (before an interface change) on this project. Change nothing until I choose.
+Download https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/llms.txt into a temporary folder outside this project (or read it from a local checkout at the same commit), read it whole from disk and follow its "Review a project" for the checklist route (before an interface change) on this project. Change nothing until I choose.
 ```
 
 ### Learning from the lessons
@@ -86,7 +93,7 @@ taught. Lessons whose evidence people confirmed ("Checked against people: yes") 
 each is still judged by its own words. Paste:
 
 ```text
-Download https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/llms.txt into a temporary folder outside this project, read it whole from disk and follow its "Review a project" for the lessons route (learning from the lessons) on this project. Change nothing until I choose.
+Download https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/llms.txt into a temporary folder outside this project (or read it from a local checkout at the same commit), read it whole from disk and follow its "Review a project" for the lessons route (learning from the lessons) on this project. Change nothing until I choose.
 ```
 
 ## Status

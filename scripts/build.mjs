@@ -345,13 +345,16 @@ const REVIEW_STEPS = [
   '1. Download, then read from disk. Make a new temporary folder outside the project and download into it each file a ' +
     `step names, with curl (\`curl -sSfL -o <folder>/<name> <url>\`), or clone the repository (\`git clone --depth 1 ${REPO}\`). ` +
     'Read each file whole from disk; a fetch or browse tool may summarise a page and drop parts. Delete the folder when the ' +
-    'step the user asked for is done; a later step downloads again what it needs.',
+    'step the user asked for is done; a later step downloads again what it needs. Or read the same files from a local ' +
+    'checkout of this repository at the same commit as the files the prompt names (the latest on main unless the user ' +
+    'names another), where the project keeps agents off the web, and name that commit in the report.',
   `2. Find the record in the project: \`${REC_CHECK}\` for the checklist route ("before an interface change"), ` +
     `\`${REC_LESSONS}\` for the lessons route ("learning from the lessons"), or the path the last review named. Take the ` +
     'route the prompt names; when it names none, each route whose record exists, and with no record ask the user which route.',
   `3. No record: a first review. Checklist route: read [checklist.md](${RAW_BASE}/checklist.md) and ` +
     `[docs/applying-lessons.md](${APPLY_URL}); measure every question with its Check, on a running page where the Check ` +
-    'needs one and the user allows it, else by its static route, marked "static"; never answer from memory or from how ' +
+    'needs one and the user allows it, else by its static route, marked "static" (for an interface no browser draws, ' +
+    'read the measuring note "Not a web page" first); never answer from memory or from how ' +
     'the interface looks. Report in the template "The checklist report". Lessons route: read ' +
     `[docs/applying-lessons.md](${APPLY_URL}) and [lessons/evidence.md](${RAW_BASE}/lessons/evidence.md); follow "How to ` +
     'run it" and report in its "Report format" template. Either route: numbered proposals, each with a recommendation of ' +

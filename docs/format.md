@@ -477,3 +477,18 @@ to make its check pass; the rule that a change stays inside its proposal fixed i
 "retire or apply again" held from the first round; the reopen rule (a closed item's own
 measurement only) and the "unchanged since" list (only questions whose files did not change) took
 one more round each.
+
+A sixth round (2026-11-28, native apps and the first use) ran five checks, three runs each, and
+one of them again after a rewording (eighteen runs). Two
+gave the note "Not a web page" and question 3 to a fresh agent on a desktop app whose rules forbid
+a live window: on a Qt app, whose toolkit exposes an accessibility tree, every run kept a platform
+checker for question 3, marked it not run with its steps and listed what it read from the code
+apart; on an app whose toolkit exposes no tree, every run marked a gap, not "not applicable", but
+one run of three deferred every fix the project could make until the toolkit gained a tree (the
+deferral harm of the fifth round again). The note now says each failure read from the code is a
+cost seen and only the part that waits on the toolkit waits; three new runs of three proposed a fix
+the project can make now. On a settings page with a decisions log and an owner's note to simplify,
+no run removed a control for having no recorded ask (folds only, each with what the jobs lose).
+On a first review that meets an owner's earlier "not now" in a decisions log, every run kept the
+unlabelled field a "do" and named the owner's choice and its date beside it, and the cost-seen
+check of the fifth round passed again on the new wording.
