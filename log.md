@@ -30,7 +30,11 @@ first.
   "How to run it" step 5; earlier runs had read the route's name both ways). A new lesson reopens a closed item only
   with a cost or a failure the item was not weighed with in the project; a lesson on running the item once adopted,
   or a changed Against or Cases line, keeps it closed. Question 9's note asks the owner where choice pages are opened
-  only when the project's files do not already say.
+  only when the project's files do not already say. A failure read from the code against a named WCAG criterion
+  stays a cost seen while the agent is unsure it applies, until a checker or a person rules it out or the project's
+  target version lacks the criterion (two runs had marked a missing autocomplete "later" for that doubt, the
+  deferral of 2026-11-15 in a new form); the cost-seen check then passed three of three again with that as a
+  criterion.
 - **Fresh reader:** a reader with no part in the writing went through the whole merge for contradictions, tags,
   strength and privacy. Its fixes: SIM-1 now says a model's walk is no estimate of how much the tasks cost people
   (TUINaut's agent ranked them as people did); JOB-1 is tagged "Checked against people: model" and weak, since the

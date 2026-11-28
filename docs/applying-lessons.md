@@ -64,7 +64,11 @@ applied without the owner's yes.
    whether a checker counted it or you read it from the code (a field with no label, a pair below
    the contrast target): the people who meet it bear it whether or not the records show it, so its
    fix is a do even before a checker runs (two behaviour-check agents deferred an unlabelled field
-   until a checker could count it). A heuristic or a guideline that is not such a criterion
+   until a checker could count it). A failure you read from the code against a criterion you name
+   stays a cost seen while you are unsure it applies, until a checker or a person rules it out, or
+   the WCAG version the project targets lacks the criterion (say which, with the source of the
+   target); write the doubt beside the do (two behaviour-check agents marked a missing autocomplete,
+   criterion 1.3.5, "later, no cost seen" for that doubt). A heuristic or a guideline that is not such a criterion
    (Nielsen's, a design system's) is no cost by itself. A baseline is a do when a change is
    planned or under way, and later when none is; a review run from the route "Before an interface
    change" counts as a change planned unless the user or the project's records say none is (runs
