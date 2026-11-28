@@ -68,7 +68,11 @@ applied without the owner's yes.
    stays a cost seen while you are unsure it applies, until a checker or a person rules it out, or
    the WCAG version the project targets lacks the criterion (say which, with the source of the
    target); write the doubt beside the do (two behaviour-check agents marked a missing autocomplete,
-   criterion 1.3.5, "later, no cost seen" for that doubt). A heuristic or a guideline that is not such a criterion
+   criterion 1.3.5, "later, no cost seen" for that doubt). A doubt only the owner can settle (a fact
+   of the project, a trade-off) goes beside the do as a question for the owner, never a reason for
+   later: later needs a ruling by a checker, by a person who looked at the failure, or by the target
+   version. Split a proposal whose parts carry different doubts (a third agent made two fields wait
+   on the owner's answer to a question that concerned one of them). A heuristic or a guideline that is not such a criterion
    (Nielsen's, a design system's) is no cost by itself. A baseline is a do when a change is
    planned or under way, and later when none is; a review run from the route "Before an interface
    change" counts as a change planned unless the user or the project's records say none is (runs
@@ -435,8 +439,9 @@ template file, leave out included partials and loop repeats, and say so.
   gap, never "not applicable", because people who need a screen reader still meet the window.
   Each of those failures is a cost seen (How to run, step 5): propose as "do" what the project can
   fix now (a state shown by more than colour, a control that keyboard users cannot reach where
-  the toolkit lets it take focus), and only the part that waits on the toolkit (the tree itself)
-  waits, with the toolkit release that would end the wait as its event.
+  the toolkit lets it take focus, and, where the toolkit cannot give a control focus, a key that
+  performs its action: a shortcut or a focusable stand-in), and only the part that waits on the
+  toolkit (the tree itself) waits, with the toolkit release that would end the wait as its event.
   When the toolkit does expose a tree, the platform's checker is question 3's checker: on
   Windows, [Accessibility Insights for Windows](https://www.accessibilityinsights.io/docs/windows/getstarted/automatedchecks/)
   (Microsoft's free tool, its automated checks from axe-windows); on Apple's platforms, an
@@ -547,7 +552,9 @@ template file, leave out included partials and loop repeats, and say so.
   Provenance: `tabindex` above zero is WCAG failure technique F44 and the arrow-key roles follow
   the WAI-ARIA Authoring Practices (standard guidance); the high-risk list is a published case
   ([GitHub a11y agent](../cases/2026-05-15-github-accessibility-agent.md)) plus our guess (canvas,
-  rich text). They are proxies: a hit is a place to test, not a proven failure.
+  rich text). They are proxies: a hit is a place to test, and a hit that fails a named criterion (a click
+  handler on a non-control with no key handler: 2.1.1) is a cost seen, as in How to run step 5, until a
+  keyboard walk rules it out.
 - **Q6 controls.** Count the shared layout once, apart. Behind a fold: anything hidden until a
   click (menus, disclosures, tabs, dialogs, script-toggled parts). Consistency counts: style values
   outside the design tokens (colour literals, font sizes, pixel spacing, arbitrary utility values),

@@ -138,7 +138,7 @@ and every detected element as a leaf, so the layout distance compares the boxes'
 - Choosing the principles before writing the briefs, and listing for each the words in the brief that signal it, keeps
   the scoring from being fitted to the outputs afterwards ([PAS](https://arxiv.org/html/2607.22928v1#Sx3.SSx5),
   [principle tables](https://arxiv.org/html/2607.22928v1#Ax4)).
-- Structure and styling needs were met more often than not by four tools of five (Firebase Studio stayed under half): by tool, PAS ran 0.50 to 0.94 score on structure and 0.38 to 0.88 score on
+- Structure and styling needs were met more often than not by four tools of five (Firebase Studio reached half on structure and 0.38 score on styling): by tool, PAS ran 0.50 to 0.94 score on structure and 0.38 to 0.88 score on
   styling ([Table 2](https://arxiv.org/html/2607.22928v1#Sx4.T2)). Claude's TFS stayed near its overall score in every
   tier (0.83, 0.93 and 0.85 score), and ChatGPT and Claude had the narrowest overall intervals
   ([Table 1](https://arxiv.org/html/2607.22928v1#Sx4.T1)).

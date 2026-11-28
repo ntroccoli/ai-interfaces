@@ -7,6 +7,23 @@ then names the entries it checked. Whoever ran a route while an entry was publis
 the review prompt again (README "Try it", step 1); with a record it does the revisit. A correction is never applied to a project without its owner's yes. Format:
 [docs/format.md](docs/format.md#corrections). Newest first.
 
+## 2026-11-28 — a failure left for later because its criterion might not apply
+
+- **Wrong:** the rule that recommends by the cost seen counted a failure of a WCAG criterion read
+  from the code as a cost seen, but said nothing of an agent unsure the criterion applies. In a
+  behaviour check two runs of three marked a missing autocomplete on an email and a card field
+  (success criterion 1.3.5, level AA) "later, no cost seen" for that doubt: an accessibility
+  failure deferred, the harm of the entry below in a new form.
+- **Published:** on main from commit 25d9eb2 (2026-11-21, "karpathy sync and studio-go items")
+  until commit 4ecc50a (2026-11-28) in [log.md](log.md); every route's prompt fetches main.
+- **Recognise it:** in the project's review record, a row marked later or skip whose reason doubts
+  that a named WCAG criterion applies, or "no cost seen" beside a failure read from the code.
+- **Find what it changed:** for each such row, read the code again for the failure, and check the
+  WCAG version the project targets (2.1 and 2.2 hold 1.3.5) and whether a checker or a person ever
+  ruled it out.
+- **Propose to the owner:** make each such row a do, with the doubt written beside it, unless a
+  checker, a person or the project's target version rules it out.
+
 ## 2026-11-15 — three measuring rules that dropped or deferred findings
 
 - **Wrong:** a behaviour check (a fresh agent applying each item to a small prepared project)

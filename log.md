@@ -49,8 +49,26 @@ first.
   the "change planned" wording, the corrections route on a damaged and an undamaged record, and the reopen rule on a
   record from before this update. One run of three reopened a skipped gate for a new lesson; the reopen rule was
   reworded and the check, with the closed-items check, passed three of three again. Every other check passed three of
-  three on the first round. No correction entry: the released wording made a run propose a skipped item again as
-  "later", which removes nothing from the project.
+  three on the first round, though two runs that passed marked a missing autocomplete "later" (above). No correction
+  entry for the reopen rule: the released wording made a run propose a skipped item again as "later", which removes
+  nothing from the project.
+- **Corrections:** one entry, "a failure left for later because its criterion might not apply", for the cost-seen
+  wording on main from 2026-11-21. "Released" now has one meaning, written in `docs/format.md` ("Corrections"):
+  published on main, since every route's prompt fetches main.
+- **Outside review:** a reviewer with no private notes read the collection as a stranger and as an agent, and
+  spot-checked every arXiv number of the new cases (all matched). Its fixes: question 5's note now says a static
+  keyboard hit that fails a named criterion (a click handler on a non-control with no key handler, 2.1.1) is a cost
+  seen until a keyboard walk rules it out, not only a place to test; the note for interfaces no browser draws says
+  that where the toolkit cannot give a control focus, a key that performs its action is what the project can fix
+  now; question 3's false-alarm line names the crawler, adds ScreenAudit's checkers flagging fewer clean elements
+  than a model, and keeps a checker's violation a cost seen unless a person or a second check rules it out; README
+  says what step 1 reads outside the project and that a WCAG failure or a job that cannot finish is a cost seen; the
+  legend counts learned models that are not language models, run by public code, as a checker; and smaller fixes in
+  the SeoulTech and Design Theater cases and ACC-14. Fresh agents ran the cost-seen check with a static keyboard hit
+  and the no-tree desktop check with controls that cannot take focus, three runs each (`docs/format.md`). Every run
+  made the keyboard fix a do, but one made two autocomplete fields wait on the owner's answer to a question that
+  concerned one of them; the cost-seen rule now puts a doubt only the owner can settle beside the do as a question,
+  never as a reason for later, and splits a proposal whose parts carry different doubts, and three new runs passed.
 
 ### Checklist and lessons impact
 
@@ -150,7 +168,7 @@ first.
   `llms.txt`, `lessons/index.md`, lesson pages); each build prints the sizes instead, `llms.txt`
   stays lean by choice, and a change that takes lines out of a file loaded at start names the
   behaviour each line drove and gets a behaviour check. No correction entry: the caps limited this
-  repository's own files, and no question, measuring note or prompt of release 2026.11 told a
+  repository's own files, and no question, measuring note or prompt released by then told a
   project to cut a file by size (the job cap of question 1, the one cut a project could take from
   us, is already corrected).
 - **Procedure:** a recommendation gives what the change prevents in the project (a cost its own

@@ -30,8 +30,8 @@ Researchers from SeoulTech (a national technical university in Seoul) and Hyunda
 six screens to a company design system three ways: the whole style guide in the system prompt, only the guides the
 task needs added to its context, or a registry of ready-made components it fetched through an MCP server
 ([paper](https://doi.org/10.1145/3772363.3798616)). Scored rule by rule, the registry runs met 95.08% of the rules,
-the trimmed guides 84.55%, the full guide 70.98%, at the price of more tokens (0.38 million tokens against 0.19 and 0.13
-million tokens) and slightly longer runs. The judge was GPT-5 itself, reading the code against a checklist; no person
+the trimmed guides 84.55%, the full guide 70.98%, at the price of more tokens (0.38 million tokens for the registry, 0.13 million tokens for the trimmed
+guides, 0.19 million tokens for the full guide) and slightly longer runs. The judge was GPT-5 itself, reading the code against a checklist; no person
 checked its verdicts, which the authors name as a limit. A pilot with 9 participants reported lower felt difficulty
 after using a prototype, with no control group ([paper](https://doi.org/10.1145/3772363.3798616)).
 
@@ -40,7 +40,7 @@ after using a prototype, with no control group ([paper](https://doi.org/10.1145/
 A four-author extended abstract at CHI 2026 (Barcelona, April 2026): Seungeon Cha first, then Sunghyun Jo,
 Jongho Shin, then Kyoungwon Seo; Cha and Seo are at SeoulTech, Jo and Shin at Hyundai Motor
 Group ([paper](https://doi.org/10.1145/3772363.3798616)). The ACM PDF was read on 2026-11-28 (10 pages),
-saved by hand in the owner's browser because ACM's terms forbid automated download. The PDF gives the conference
+saved by hand by the maintainer because ACM's terms forbid automated download. The PDF gives the conference
 dates only; the case dates it to the conference's first day. Licence: CC BY 4.0. Funded by a Korean government
 research grant. The authors sell no model or tool; the design system belongs to an industrial organization whose name is blinded; that it is
 Hyundai, two authors' employer, is our guess. Its rules stay undisclosed for security reasons. The paper shows its prompts, a sample checklist, the
@@ -183,4 +183,4 @@ only ([paper](https://doi.org/10.1145/3772363.3798616), section 3).
 - The prototype's screenshots show the agent installing components with the shadcn command line from a registry with
   its own name, so the registry setup seems to rest on the open shadcn registry format rather than on a tool the
   authors built (our reading) ([paper](https://doi.org/10.1145/3772363.3798616), Figures 1 and 5).
-- Our sources list notes a Korean-language precursor by the same group (HCI Korea 2026), not read for this case.
+- A Korean-language precursor by the same group (HCI Korea 2026) exists; not read for this case.

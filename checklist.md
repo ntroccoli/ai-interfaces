@@ -131,10 +131,12 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
    Ask: which checker and version does the project already run, and on which pages and states?
    Trade-offs: a checker sees only part of what fails (question 5), and a total can fall while one
    rule rises. Failures read from code without a checker run are listed apart, as candidates; each
-   is still a cost seen for the recommendation (How to run, step 7). A count holds false alarms
-   too: on live Android apps a rule-based crawler raised far more than agents running the tasks
-   ([TaskAudit][]).
-   Lessons: ACC-2, ACC-3, ACC-4, ACC-13, ACC-19.
+   is still a cost seen for the recommendation (How to run, step 7). A count can hold false alarms:
+   on live Android apps Groundhog, a crawler that tests focus and activation, raised far more than
+   agents running the tasks ([TaskAudit][]), while on Android screens axe and the platform's Scanner
+   flagged fewer of the elements experts found clean than a model did ([ScreenAudit][]). A
+   checker's violation stays a cost seen unless a person or a second check rules it out.
+   Lessons: ACC-2, ACC-3, ACC-4, ACC-13, ACC-17, ACC-19.
 4. **How many text and control colour pairs fall below the contrast target, in each theme?**
    Check: first, what any contrast test the project runs checks (which colours as words and which as
    marks, at which ratio, in which themes); then the colour pairs below the WCAG contrast target,

@@ -235,7 +235,8 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
   lessons barely; newer models still fail in old ways, so the cases decide the tag, not assumptions.
 - "Checked against people": what told right from wrong in the lesson's evidence. `yes`: people's
   results (users or experts measured); `partly`: people's results for part of the claim, the rest
-  from checkers, models or the author's account; `checker`: only deterministic checks (axe, contrast maths, tests, a
+  from checkers, models or the author's account; `checker`: only deterministic checks (axe, contrast maths, tests, learned models that are not
+  language models when public code runs them, a
   scripted walk), which anyone can rerun; `model`: only model judges or simulated users, which the
   model-judges page questions; `none`: only the author's account (one engineer's judgement, a
   team's stated practice). Authors count as people when they code items to a stated protocol (a
@@ -403,7 +404,9 @@ revisit reads it first. An entry is `## YYYY-MM-DD — title` with five bullets 
 record, baselines, tests or files), **Find what it changed:** (where to look and what to compare),
 **Propose to the owner:** (the repair, never applied without the owner's yes). The project's record
 names the entries it checked. An item a behaviour check finds harmful after it was released gets
-an entry.
+an entry. Released means published on main, here, in `log.md` and in the private archive's rules:
+every route's prompt fetches main, so wording reaches projects when it lands there, not at the
+monthly tag; "unreleased" wording is wording not yet on main.
 
 ## Limits and where they come from
 
@@ -506,4 +509,18 @@ from the project's status files where its rules forbid reading session logs. The
 corrections route on a damaged and an undamaged record, and the reopen rule on a record from before
 the update (question 8 reopened, questions 2 and 6 kept closed) held; one run reopened a skipped gate
 for a new lesson on how a gate reads its pages, so the reopen rule now names what a new lesson must
-bring, and the undamaged record's check and the closed-items check passed three of three again.
+bring, and the undamaged record's check and the closed-items check passed three of three again. Two
+runs that passed on their rubric had marked a missing autocomplete (criterion 1.3.5) "later, no cost
+seen" because they were unsure the criterion applied: the deferral of the first round in a new form,
+on wording live on main since 2026-11-21 (`corrections.md` has its entry). The cost-seen rule now
+keeps such a failure a cost seen until a checker or a person rules it out, and the cost-seen check,
+with that as a criterion, passed three of three again.
+
+An eighth round (2026-11-28, after an outside review) ran two checks. On the library site with book
+cards that only a mouse can open (a click handler on a non-control, criterion 2.1.1, read from the
+code), every run of two rounds made the keyboard fix a do; in the first round one run of three made
+two autocomplete fields wait on the owner's answer to a question that concerned one of them, so the
+cost-seen rule now writes such a doubt beside the do as a question for the owner and splits a
+proposal whose parts carry different doubts, and three new runs passed. On the desktop app whose
+toolkit gives buttons no focus, every run of three proposed keys that perform the unreachable
+actions as fixes the project can make now, with only the accessibility tree waiting on the toolkit.

@@ -69,10 +69,15 @@ step 1 prompt in a fresh session. The same prompt serves the first review and ev
 no review record in your project it reviews; with one (`docs/interface-review.md` or
 `docs/interface-lessons-review.md`) it revisits, reading [corrections.md](corrections.md) first (what
 this collection published wrong, and how to find and repair what it changed in your project), then
-only what is new since your record. The agent says in its first line which it did and why. Step 1
+only what is new since your record. The agent says in its first line which it did and why. Outside
+your project, step 1 also reads the agent files your sessions load (for Claude Code, `~/.claude/CLAUDE.md`,
+its skills and settings) and the project's session logs (`~/.claude/projects/`), to count how your
+agents build and check; it quotes nothing secret or personal from them, and where your project's rules
+forbid reading the logs it uses other records instead. Step 1
 changes nothing: you get measurements and numbered proposals, each with a one-word recommendation
 (do, later or skip) and its reason: what the change prevents in your project and what it costs you
-each week (with no cost seen, later or skip), and you choose. No proposal says which look is better.
+each week (with no cost seen, later or skip; a WCAG failure or a job that cannot finish counts as
+a cost seen), and you choose. No proposal says which look is better.
 
 Step 2, in the same session, is one line: "Apply what you recommended.", "Apply proposals 1, 3 and
 5." or "Apply none; write the record." The agent first drops any "do" it would not defend if you
@@ -102,8 +107,8 @@ Download https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/llms.txt
 
 ## Status
 
-Live: the first ten cases, the lessons they support and the checklist, with two routes to apply
-them ("Try it" above), `llms.txt` for agents and the field-report form. The update log says what
+Live: the cases, the lessons they support (counts in [index.md](index.md)) and the checklist, with two
+routes to apply them ("Try it" above), `llms.txt` for agents and the field-report form. The update log says what
 each update changed; a release is tagged monthly.
 
 ## Contributing
