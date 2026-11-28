@@ -63,6 +63,10 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2024; newest: GPT-4o.
   - Cases: [Brazil heuristic review: what went wrong][g4o-wrong].
   - Against: None found; one study, where the gap is our reading of what it leaves out, not a measured error.
+- **JDG-14** [ours] Give a model reviewer in a person's place the reference text beside the pictures and one question; send its points of taste, or that would change the person's picks, to the person unbuilt.
+  - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked].
+  - Against: None found; one project's reviewers, whose points were not compared with any person's, whose exact question the records do not keep, and whose results the owner judged once from pictures.
 
 [ab-checked]: ../cases/2025-07-07-tencent-artifactsbench.md#how-it-was-checked
 [ab-worked]: ../cases/2025-07-07-tencent-artifactsbench.md#what-worked
@@ -78,5 +82,6 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 [she-numbers]: ../cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#numbers
 [she-worked]: ../cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#what-worked
 [she-wrong]: ../cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#what-went-wrong
+[tt-worked]: ../cases/2026-11-21-tallyterm-interface-redesign.md#what-worked
 [k-private-evals]: https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2025-11-18-go-talk-to-the-model-private-evals.md
 [k-llm-council]: https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2025-11-22-llm-council-anonymous-peer-review.md

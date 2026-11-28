@@ -12,12 +12,12 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 
 | Aspect | Prefix | Lessons | stated | ours | model yes | partly | no | people yes | partly | checker | model | none |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Build loops](build-loops.md) | BLD | 14 | 9 | 5 | 3 | 8 | 3 | 0 | 0 | 3 | 1 | 10 |
-| [Accessibility](accessibility.md) | ACC | 15 | 13 | 2 | 8 | 3 | 4 | 4 | 2 | 6 | 0 | 3 |
-| [Model judges](model-judges.md) | JDG | 13 | 10 | 3 | 9 | 4 | 0 | 9 | 1 | 0 | 1 | 2 |
+| [Build loops](build-loops.md) | BLD | 23 | 18 | 5 | 3 | 10 | 10 | 0 | 0 | 8 | 3 | 12 |
+| [Accessibility](accessibility.md) | ACC | 16 | 14 | 2 | 8 | 3 | 5 | 4 | 2 | 7 | 0 | 3 |
+| [Model judges](model-judges.md) | JDG | 14 | 10 | 4 | 9 | 5 | 0 | 9 | 1 | 0 | 1 | 3 |
 | [Simulated users](simulated-users.md) | SIM | 4 | 3 | 1 | 2 | 2 | 0 | 3 | 1 | 0 | 0 | 0 |
-| [Measuring jobs](measuring-jobs.md) | JOB | 11 | 6 | 5 | 1 | 4 | 6 | 0 | 1 | 4 | 2 | 4 |
-| **All** | | 57 | 41 | 16 | 23 | 21 | 13 | 16 | 5 | 13 | 4 | 19 |
+| [Measuring jobs](measuring-jobs.md) | JOB | 13 | 6 | 7 | 1 | 4 | 8 | 0 | 1 | 4 | 2 | 6 |
+| **All** | | 70 | 51 | 19 | 23 | 24 | 23 | 16 | 5 | 19 | 6 | 24 |
 
 "Model" counts the "Depends on model ability" tag; "people" the "Checked against people" tag.
 
@@ -37,14 +37,15 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 
 ## By model
 
-With a specific or a new model: process lessons (model ability: no) apply as they are. Start with the lessons tagged yes or partly whose cases name your model or its family in the role you use it for ("By model" in lessons/index.md lists each lesson under the roles the family played in its cases); treat those from other models or roles as things to re-check on yours, not tips. A model released after the newest case (published 2026-11-14) has no evidence here yet. The lessons hold only what the cases show: no prompting advice, and no judgement of which look is better.
+With a specific or a new model: process lessons (model ability: no) apply as they are. Start with the lessons tagged yes or partly whose cases name your model or its family in the role you use it for ("By model" in lessons/index.md lists each lesson under the roles the family played in its cases); treat those from other models or roles as things to re-check on yours, not tips. A model released after the newest case (published 2026-11-21) has no evidence here yet. The lessons hold only what the cases show: no prompting advice, and no judgement of which look is better.
 
 Families group the model names the cases give by maker, line and major version ("Claude Opus 4.6" and "Opus 4.8" are Claude Opus 4.x; "GPT-5.4" and "gpt-5.5" are GPT-5.x); a name with a line but no version, and an internal model, stay apart; unstated covers the cases that name no model. Lessons: those tagged yes or partly for model ability whose cited cases name a model of the family (a lesson's Era names only the newest), grouped by the role the family's models played in those cases (design, build, change, check, judge, simulate-user, as each case's front matter gives it; for unstated, the case's roles): a family listed only under build there was a model under test, not a judge. Newest case: the latest publication date among the cases that name it. Families with the same newest case and lessons share a row.
 
 | Model family | Names in the cases | Newest case | Lessons (model ability yes or partly), by the family's role |
 | --- | --- | --- | --- |
+| Claude Opus 5.x | Opus 5.5; Claude Opus 5 | 2026-11-21 | 15: design/build/change/check: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; design/build/change/check/judge: BLD-19, BLD-21, JDG-14; check: ACC-7, ACC-8, ACC-9, ACC-10 |
+| Claude Sonnet (version unstated) | Sonnet | 2026-11-21 | 3: check: BLD-19, BLD-21, JDG-14 |
 | Claude Fable 5.x | Fable 5.2 | 2026-11-14 | 8: design/check/simulate-user: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10 |
-| Claude Opus 5.x | Opus 5.5; Claude Opus 5 | 2026-11-14 | 12: design/build/change/check: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; check: ACC-7, ACC-8, ACC-9, ACC-10 |
 | Claude Sonnet 5.x | Sonnet 5.5; Claude Sonnet 5 | 2026-11-14 | 12: build/change/check: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; check: ACC-7, ACC-8, ACC-9, ACC-10 |
 | Gemini 3.x; Gemma 4.x; GLM 5.x | Gemini 3.1 Pro; Gemini 3.5 Flash; Gemma 4 (31B); GLM-5.2 | 2026-09-08 | 4: check: ACC-7, ACC-8, ACC-9, ACC-10 |
 | GPT-5.x | GPT-5.5; GPT-5 | 2026-09-08 | 8: check: ACC-7, ACC-8, ACC-9, ACC-10; build: JDG-1, JDG-2, JDG-3, JDG-4 |

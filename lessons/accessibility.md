@@ -68,6 +68,10 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: unstated.
   - Cases: [GitHub a11y agent: what went wrong][gha-wrong].
   - Against: None found; the high-risk list and the complexity threshold are the team's judgement, and the post does not say how often either fired.
+- **ACC-16** [stated] Before counting contrast, read the contrast test the project already has: a passing one held coloured words to the ratio for marks while many word pairs failed the text ratio.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked], [tallyterm: numbers][tt-numbers].
+  - Against: None found; one project's test in one toolkit, where the gap was found by reading code and computing ratios, not by a checker or a person with low vision.
 
 [car-numbers]: ../cases/2026-05-26-concordia-llm-accessibility-repair.md#numbers
 [car-wrong]: ../cases/2026-05-26-concordia-llm-accessibility-repair.md#what-went-wrong
@@ -81,3 +85,5 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 [maa-practices]: ../cases/2026-09-08-mishra-agentic-a11y-audit.md#practices-to-copy
 [maa-worked]: ../cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked
 [maa-wrong]: ../cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong
+[tt-numbers]: ../cases/2026-11-21-tallyterm-interface-redesign.md#numbers
+[tt-worked]: ../cases/2026-11-21-tallyterm-interface-redesign.md#what-worked

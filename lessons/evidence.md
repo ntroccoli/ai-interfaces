@@ -2,7 +2,7 @@
 
 # Lesson evidence in one line each
 
-57 lessons. This is the one file that lists every lesson (besides llms-full.txt, which holds everything). To choose lessons: scan this file, then open the aspect page (the heading link) only for the lessons you use; it holds the full "Against" line, the Era (years and newest model family) and the legend. Each line: ID, tag (stated by a source, or ours), the lesson, then model (does it depend on model ability), people (what checked its evidence: people, people in part, a checker, a model, or none but the author), strength, "may be outdated" where it applies, the cases it cites ("(own)" marks the maintainer's own project, never counted toward strength), and the cases its "Against" line cites.
+70 lessons. This is the one file that lists every lesson (besides llms-full.txt, which holds everything). To choose lessons: scan this file, then open the aspect page (the heading link) only for the lessons you use; it holds the full "Against" line, the Era (years and newest model family) and the legend. Each line: ID, tag (stated by a source, or ours), the lesson, then model (does it depend on model ability), people (what checked its evidence: people, people in part, a checker, a model, or none but the author), strength, "may be outdated" where it applies, the cases it cites ("(own)" marks the maintainer's own project, never counted toward strength), and the cases its "Against" line cites.
 
 ## [Build loops](build-loops.md)
 
@@ -19,7 +19,16 @@
 - **BLD-11** [ours] After a model prunes model-written page tests, plant a sample of faults and run the suite on each; there, the faults it missed pointed to fixtures a case short. Model partly; people checker; weak. Cases: studio-go (own). Against: none found.
 - **BLD-12** [ours] For a change only a person can judge by looking, show its output beside the alternative before the build; a sample shown alone raised nothing, a side-by-side undid a mechanism. Model no; people none; weak. Cases: studio-go (own). Against: none found.
 - **BLD-13** [ours] A lab or preview that builds its own request can show a person what the product will not make; have it call production's code, with a test that the two requests match. Model no; people model; weak. Cases: studio-go (own). Against: none found.
-- **BLD-14** [ours] A page an agent makes for a person's choice shows only the options, side by side, each in a line of words, in one file a phone opens; the owner picked from a short page, not one with every prompt. Model partly; people none; weak. Cases: studio-go (own). Against: none found.
+- **BLD-14** [ours] A page an agent makes for a person's choice shows only the options, side by side, each in a line of words, in one file a phone opens; the owner picked from a short page, not one with every prompt. Model partly; people none; weak. Cases: studio-go (own). Against: none found; a limit from tallyterm (own).
+- **BLD-15** [stated] Every count of a rebuilt screen can improve while its user rejects it; show the detailed design of a whole screen used daily to that person before building it. Model no; people none; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-16** [stated] Tests that draw each state once from a clean start miss faults of moving between states; where a person switches looks, layouts or modes, test each after each other on one kept view. Model no; people checker; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-17** [stated] Test bounds from the toolkit's own layout for every look at the person's sizes and the extremes, not from pictures at one size, and report how many views the test leaves out. Model no; people checker; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-18** [stated] Before calling a look done, draw the whole window with the person's own settings at the person's window sizes; faults showed there that no committed picture held. Model no; people model; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-19** [stated] Give builders values from reference photos (ratios, offsets, colours marked seen, stated or estimated), not adjectives or the photos; research agents may first say they cannot view images. Model partly; people model; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-20** [stated] Read from the toolkit's source what it can draw and at what cost on each renderer before building or promising an effect, and tell the person what cannot be drawn. Model no; people none; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-21** [stated] Keep a choice page's numbers in one data block, have the page measure what it draws against them on load, and change one number to see the check fail. Model partly; people checker; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-22** [stated] Make each look one entry of data that views read only through tokens, plus a test failing on any style literal in a view; new looks then become entries, not view code. Model no; people checker; weak. Cases: tallyterm (own). Against: none found.
+- **BLD-23** [stated] Measure each look's frame rate on every renderer against a stated limit before accepting it; drawn effects that look alike differed many times over in cost. Model no; people checker; weak. Cases: tallyterm (own). Against: none found.
 
 ## [Accessibility](accessibility.md)
 
@@ -38,6 +47,7 @@
 - **ACC-13** [ours] Before quoting or comparing an accessibility agent's fix rate, find out what counts as fixed, out of what total, and who decided; a seller's headline rate may define none of them. Model no; people none; weak. Cases: GitHub a11y agent. Against: none found.
 - **ACC-14** [stated] Give an accessibility agent your own archive of logged issues and the changes that fixed them; the author holds generic best-practice prompts fall short, as models lean toward inaccessible code. Model partly; people none; weak. Cases: GitHub a11y agent, UCI code study. Against: none found.
 - **ACC-15** [stated] Keep an accessibility agent off complex code and off widgets experts mark high-risk, such as drag and drop or data grids, and send them to people. Model partly; people none; weak. Cases: GitHub a11y agent. Against: none found.
+- **ACC-16** [stated] Before counting contrast, read the contrast test the project already has: a passing one held coloured words to the ratio for marks while many word pairs failed the text ratio. Model no; people checker; weak. Cases: tallyterm (own). Against: none found.
 
 ## [Model judges](model-judges.md)
 
@@ -54,6 +64,7 @@
 - **JDG-11** [stated] A model's heuristic review adds issues experts did not list, with more on wording and visual design than the experts found; use it beside experts, not in place of them. Model yes; people yes; medium; may be outdated. Cases: Brazil heuristic review, UW heuristic review. Against: none found.
 - **JDG-12** [stated] Across a review of several tasks a model reviewer kept its coverage from task to task while experts found less as they went, and repeat runs returned most of its first list. Model yes; people partly; medium; may be outdated. Cases: UW heuristic review. Against: none found.
 - **JDG-13** [ours] Before quoting a model reviewer's overlap with an expert list, merge its repeats across screens and mark which expert issues could be seen in what the model was shown. Model partly; people yes; medium. Cases: Brazil heuristic review. Against: none found.
+- **JDG-14** [ours] Give a model reviewer in a person's place the reference text beside the pictures and one question; send its points of taste, or that would change the person's picks, to the person unbuilt. Model partly; people none; weak. Cases: tallyterm (own). Against: none found.
 
 ## [Simulated users](simulated-users.md)
 
@@ -65,7 +76,7 @@
 ## [Measuring jobs](measuring-jobs.md)
 
 - **JOB-1** [stated] Tests that every page follows the interface rules can all pass while the user's jobs stay long; count what each job costs in screens and clicks as well. Model no; people none; weak. Cases: studio-go (own). Against: none found.
-- **JOB-2** [stated] Turn a scripted walk of each job into a test with a committed baseline, so a change that adds screens or clicks fails before it merges. Model no; people checker; weak. Cases: studio-go (own). Against: none found.
+- **JOB-2** [stated] Turn a scripted walk of each job into a test whose baseline is committed, so a change that adds screens or clicks fails before it merges. Model no; people checker; weak. Cases: studio-go (own). Against: none found; a limit from tallyterm (own).
 - **JOB-3** [ours] Count each job twice, by its shortest route and as a newcomer walks it; the two differ, and an agent standing in for the newcomer takes fewer steps than people do. Model yes; people partly; medium. Cases: studio-go (own), UW walkthrough. Against: none found.
 - **JOB-4** [stated] An audit read from code and screenshots can miss what walking the jobs finds: the screens and clicks each job needs, in what order, and whether pages agree; walk the jobs as well. Model partly; people model; weak. Cases: studio-go (own). Against: none found.
 - **JOB-5** [stated] Count the jobs before the first change lands; a baseline taken afterwards cannot show what the change did to them. Model no; people none; weak. Cases: studio-go (own). Against: none found.
@@ -75,3 +86,5 @@
 - **JOB-9** [ours] A job walk on a demo with a simulated backend can pass while the job fails on the real one; record when each job last ran for real, and run it where the project allows. Model no; people none; weak. Cases: studio-go (own). Against: none found.
 - **JOB-10** [ours] Before a redesign deletes a page, list what it shows or lets the user do that the new design lacks, and put each such line to the owner; a note of a known limit is not the owner's yes. Model partly; people none; weak. Cases: studio-go (own). Against: none found.
 - **JOB-11** [ours] Click counts can stay level across a rewritten form or across layouts that differ; add a measure that tells them apart, such as the settings a form shows that need no choice. Model no; people checker; weak. Cases: studio-go (own). Against: none found.
+- **JOB-12** [ours] A job walk that counts clicks can pass a job the person cannot go on with by keyboard; after each step that leads to typing, record where the keyboard focus is. Model no; people none; weak. Cases: tallyterm (own). Against: none found.
+- **JOB-13** [ours] After a build every count passes, have the person use it and watch for what counts miss: words that make sense only to the builders, long flat lists, text size on the person's screen. Model no; people none; weak. Cases: tallyterm (own). Against: none found.

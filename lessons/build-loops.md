@@ -57,7 +57,7 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 - **BLD-12** [ours] For a change only a person can judge by looking, show its output beside the alternative before the build; a sample shown alone raised nothing, a side-by-side undid a mechanism.
   - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what went wrong][sg-wrong], [studio-go: numbers][sg-numbers].
-  - Against: None found; one owner and one mechanism; a style sample alone was seen before the build and did not stop it, and the records do not show whether a side-by-side drawn earlier would have shown the fault.
+  - Against: None found; one owner and one mechanism; a style sample alone was seen before the build and did not stop it, and nothing in the records shows whether a side-by-side drawn earlier would have shown the fault.
 - **BLD-13** [ours] A lab or preview that builds its own request can show a person what the product will not make; have it call production's code, with a test that the two requests match.
   - Depends on model ability: no. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what went wrong][sg-wrong], [studio-go: what worked][sg-worked].
@@ -65,7 +65,43 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 - **BLD-14** [ours] A page an agent makes for a person's choice shows only the options, side by side, each in a line of words, in one file a phone opens; the owner picked from a short page, not one with every prompt.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what worked][sg-worked], [studio-go: what went wrong][sg-wrong].
-  - Against: None found; one owner who asked for few words, word counts of two pages taken by us, the owner did drop three variants from the long page by eye, and the record does not tie the owner's remark to it.
+  - Against: None found; one owner who asked for few words, word counts of two pages taken by us, the owner did drop three variants from the long page by eye, and the record does not tie the owner's remark to it; at tallyterm (maintainer-own), whose owner opens such pages at the machine, the single-file part cost nothing and was skipped ([tallyterm: context][tt-context]).
+- **BLD-15** [stated] Every count of a rebuilt screen can improve while its user rejects it; show the detailed design of a whole screen used daily to that person before building it.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what went wrong][tt-wrong], [tallyterm: numbers][tt-numbers].
+  - Against: None found; one owner and one screen, judged by the owner's use, not measured; the rejected design was the coordinator's pick, so the case does not show a person's own sketch pick failing to carry through.
+- **BLD-16** [stated] Tests that draw each state once from a clean start miss faults of moving between states; where a person switches looks, layouts or modes, test each after each other on one kept view.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what went wrong][tt-wrong], [tallyterm: numbers][tt-numbers].
+  - Against: None found; one fault in one app, met by its owner first; the walk that catches it now was written after, from the cause.
+- **BLD-17** [stated] Test bounds from the toolkit's own layout for every look at the person's sizes and the extremes, not from pictures at one size, and report how many views the test leaves out.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked], [tallyterm: what went wrong][tt-wrong].
+  - Against: None found; one app on one toolkit, whose test cannot see drawn marks, tooltips or pixels outside a widget, and which left out about a third of its views until its worker said so.
+- **BLD-18** [stated] Before calling a look done, draw the whole window with the person's own settings at the person's window sizes; faults showed there that no committed picture held.
+  - Depends on model ability: no. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked].
+  - Against: None found; the faults were seen by the worker and fresh model reviewers in pictures, not by the owner, and a later pass that loaded the owner's actual settings file found nothing more.
+- **BLD-19** [stated] Give builders values from reference photos (ratios, offsets, colours marked seen, stated or estimated), not adjectives or the photos; research agents may first say they cannot view images.
+  - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked], [tallyterm: numbers][tt-numbers].
+  - Against: None found; the values were read by eye by models, the result was judged by model reviewers and one look of the owner's at pictures, no build from adjectives was tried beside it, several values stayed estimates, and the reviewers' last rounds said the looks did not yet read as the real objects.
+- **BLD-20** [stated] Read from the toolkit's source what it can draw and at what cost on each renderer before building or promising an effect, and tell the person what cannot be drawn.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked], [tallyterm: what went wrong][tt-wrong].
+  - Against: None found; one toolkit and one study, whose effect on later builds is the project's own account; a choice page drawn earlier still showed effects the toolkit cannot draw.
+- **BLD-21** [stated] Keep a choice page's numbers in one data block, have the page measure what it draws against them on load, and change one number to see the check fail.
+  - Depends on model ability: partly. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked], [tallyterm: numbers][tt-numbers].
+  - Against: None found; one project's pages, checked by stand-in documents rather than a browser; every recorded self-check matched its data, so none is shown catching a wrong count, a page's contrast gaps under its scanlines were found by a reviewer and only then checked by the page, and one page's walk of its jobs checked only that controls were drawn until a review added where each click leads.
+- **BLD-22** [stated] Make each look one entry of data that views read only through tokens, plus a test failing on any style literal in a view; new looks then become entries, not view code.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked].
+  - Against: None found; one app, where the literal test misses a value split over several lines, and each new kind of ingredient still needed its own drawing package first.
+- **BLD-23** [stated] Measure each look's frame rate on every renderer against a stated limit before accepting it; drawn effects that look alike differed many times over in cost.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what worked][tt-worked], [tallyterm: numbers][tt-numbers].
+  - Against: None found; one run per look and renderer, with noise near the limit, some runs on a busy machine, one set of GPU runs not comparable with the rest, and one look that fell past the limit and was reported, not chased.
 
 [car-worked]: ../cases/2026-05-26-concordia-llm-accessibility-repair.md#what-worked
 [car-wrong]: ../cases/2026-05-26-concordia-llm-accessibility-repair.md#what-went-wrong
@@ -79,4 +115,8 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 [sg-numbers]: ../cases/2026-11-14-studio-go-interface-redesign.md#numbers
 [sg-worked]: ../cases/2026-11-14-studio-go-interface-redesign.md#what-worked
 [sg-wrong]: ../cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong
+[tt-context]: ../cases/2026-11-21-tallyterm-interface-redesign.md#context
+[tt-numbers]: ../cases/2026-11-21-tallyterm-interface-redesign.md#numbers
+[tt-worked]: ../cases/2026-11-21-tallyterm-interface-redesign.md#what-worked
+[tt-wrong]: ../cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong
 [k-success-criteria-not-steps]: https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2026-01-26-success-criteria-not-steps.md

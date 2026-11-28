@@ -11,10 +11,10 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what went wrong][sg-wrong].
   - Against: None found; the maintainer's own project, with one owner who is its only user, so it is not independent evidence.
-- **JOB-2** [stated] Turn a scripted walk of each job into a test with a committed baseline, so a change that adds screens or clicks fails before it merges.
+- **JOB-2** [stated] Turn a scripted walk of each job into a test whose baseline is committed, so a change that adds screens or clicks fails before it merges.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what worked][sg-worked].
-  - Against: None found; the walk follows the shortest route on a demo, its baseline was taken only after the first round of changes, and in the redesign's build, where packages brought every job down to the mock's numbers under its ceilings, the lower counts are a script's, and the owner's first use of the build found misses no walk asked about.
+  - Against: None found; the walk follows the shortest route on a demo, its baseline was taken only after the first round of changes, and in the redesign's build, where packages brought every job down to the mock's numbers under its ceilings, the lower counts are a script's, and the owner's first use of the build found misses no walk asked about; at tallyterm (maintainer-own) a walk built on the toolkit's test driver held through two rebuilds, yet passed a job whose keyboard focus was lost ([tallyterm: what went wrong][tt-wrong]).
 - **JOB-3** [ours] Count each job twice, by its shortest route and as a newcomer walks it; the two differ, and an agent standing in for the newcomer takes fewer steps than people do.
   - Depends on model ability: yes. Checked against people: partly. Strength: medium. Era: 2025–2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: numbers][sg-numbers], [UW walkthrough: what went wrong][scw-wrong].
@@ -51,9 +51,19 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: numbers][sg-numbers], [studio-go: what went wrong][sg-wrong].
   - Against: None found; one project, where the gain claimed for the rewritten form is the package's own account, and the owner picked by eye one of the two cards with the most clicks on the added measure [ours: the counts measured moving around, not whether content fits].
+- **JOB-12** [ours] A job walk that counts clicks can pass a job the person cannot go on with by keyboard; after each step that leads to typing, record where the keyboard focus is.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what went wrong][tt-wrong].
+  - Against: None found; one fault, met by the owner, in a test driver that builds a new widget tree for each view, so the focus check also needed one kept view.
+- **JOB-13** [ours] After a build every count passes, have the person use it and watch for what counts miss: words that make sense only to the builders, long flat lists, text size on the person's screen.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [tallyterm: what went wrong][tt-wrong], [tallyterm: numbers][tt-numbers].
+  - Against: None found; one owner's first use of one app, the faults grouped and counted by its coordinator and by us, and no count was designed for the faults found.
 
 [sg-checked]: ../cases/2026-11-14-studio-go-interface-redesign.md#how-it-was-checked
 [sg-wrong]: ../cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong
 [sg-worked]: ../cases/2026-11-14-studio-go-interface-redesign.md#what-worked
 [sg-numbers]: ../cases/2026-11-14-studio-go-interface-redesign.md#numbers
 [scw-wrong]: ../cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-went-wrong
+[tt-numbers]: ../cases/2026-11-21-tallyterm-interface-redesign.md#numbers
+[tt-wrong]: ../cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong

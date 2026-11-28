@@ -3,6 +3,27 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-11-28 — tallyterm, the first non-web case
+
+- **Why:** the coordinator of tallyterm, the maintainer's own desktop app for agent sessions (Rust, a toolkit that
+  draws its own pixels), sent four notes over a week: first impressions of the checklist before running it, what held
+  after the route ran, what the owner's first use of the redesign broke, and a night of looks rebuilt from photo
+  references. The maintainer's own project, a single case, never independent evidence; every number comes from the
+  project's records, archived privately, and where a note and a record differed the record was followed.
+- **Cases:** tallyterm, new, with its evidence file: the first case here that is not a web page; its Context maps,
+  question by question, what the route met.
+- **Kept:** every other case and lesson as it stood.
+
+### Checklist and lessons impact
+
+- **Checklist:** no question changed by this entry; the checklist's wording for apps that are not web pages comes
+  in its own update.
+- **New lessons:** BLD-15, BLD-16, BLD-17, BLD-18, BLD-19, BLD-20, BLD-21, BLD-22, BLD-23, ACC-16,
+  JOB-12, JOB-13 and JDG-14, from the tallyterm records, each weak and
+  never counted toward strength.
+- **Changed lessons:** BLD-14 and JOB-2 (an Against limit from tallyterm); BLD-12 and JOB-2 reworded where new
+  records matched their text, with no change of meaning.
+
 ## 2026-11-21 — karpathy sync and studio-go items
 
 - **Why:** two inputs. The sibling collection karpathy-ideas, whose way of working this one follows,
