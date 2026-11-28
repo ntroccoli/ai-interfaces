@@ -18,8 +18,8 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Against: None found; one benchmark by a lab that ranks its own models, measured on a subset of its queries and the answers of a few models, with no held-out check.
 - **JDG-3** [ours] Quote a judge's agreement with people only from items it was not tuned on, with the size of that set, and measure it again whenever the judge model changes.
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2024–2025; newest: GPT-5.x.
-  - Cases: [ArtifactsBench: what went wrong][ab-wrong], [UW heuristic review: what went wrong][she-wrong].
-  - Against: None found; ArtifactsBench shows the gap (one subset, the best of many setups, a replaced judge never re-measured), not a judge that failed on new items; in the heuristic review the same prompt lost coverage on two other models, measured on the same apps, one of them the app it was tuned on.
+  - Cases: [ArtifactsBench: what went wrong][ab-wrong], [UW heuristic review: what went wrong][she-wrong], [ScreenAudit: what went wrong][sa-wrong].
+  - Against: None found; ArtifactsBench shows the gap (one subset, the best of many setups, a replaced judge never re-measured), not a judge that failed on new items; in the heuristic review the same prompt lost coverage on two other models, measured on the same apps, one of them the app it was tuned on; a screen reader checker's prompt was chosen and scored on the same elements, and its gain did not carry over to two of four other models.
   - Related view (karpathy-ideas): [public benchmarks are gameable, so keep your own evals][k-private-evals], agrees.
 - **JDG-4** [ours] When a judge ranks models that include its own maker's, check the top ranks with a judge from another maker before trusting the order.
   - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2025; newest: GPT-5.x.
@@ -63,6 +63,10 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2024; newest: GPT-4o.
   - Cases: [Brazil heuristic review: what went wrong][g4o-wrong].
   - Against: None found; one study, where the gap is our reading of what it leaves out, not a measured error.
+- **JDG-15** [ours] When the model that built an interface also judges its rule compliance, check a sample of verdicts against people or a script; rules such as sizes and colours can be measured on the page.
+  - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2026; newest: GPT-5.x.
+  - Cases: [SeoulTech design system: what went wrong][sds-wrong], [SeoulTech design system: how it was checked][sds-checked], [SeoulTech design system: practices][sds-practices].
+  - Against: None found; the authors name the risk of a lenient judge but measured none, so the case shows an unchecked judge, not a wrong verdict.
 - **JDG-14** [ours] Give a model reviewer in a person's place the reference text beside the pictures and one question; send its points of taste, or that would change the person's picks, to the person unbuilt.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what worked][tt-worked].
@@ -77,7 +81,11 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 [g4o-wrong]: ../cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md#what-went-wrong
 [hd-who]: ../cases/2026-03-24-anthropic-harness-design.md#who-did-what
 [hd-wrong]: ../cases/2026-03-24-anthropic-harness-design.md#what-went-wrong
+[sa-wrong]: ../cases/2025-04-02-uw-screenaudit.md#what-went-wrong
 [scw-checked]: ../cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#how-it-was-checked
+[sds-checked]: ../cases/2026-04-13-seoultech-design-system-compliance.md#how-it-was-checked
+[sds-practices]: ../cases/2026-04-13-seoultech-design-system-compliance.md#practices-to-copy
+[sds-wrong]: ../cases/2026-04-13-seoultech-design-system-compliance.md#what-went-wrong
 [she-checked]: ../cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#how-it-was-checked
 [she-numbers]: ../cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#numbers
 [she-worked]: ../cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#what-worked

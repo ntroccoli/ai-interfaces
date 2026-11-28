@@ -25,33 +25,49 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
   - Cases: [Concordia repair: what went wrong][car-wrong], [UCI code study: what went wrong][hol-wrong].
   - Against: None found; the repair examples come from three pages and neither study counts how many pages gained violations; the second study's fix loop raised a few rules' failures, while its prompted rewrites broke rules by adding accessibility attributes.
 - **ACC-5** [stated] A falling checker rate, or code that passes the checks, is no proof a page works for disabled users: such rates count all violations alike, and checkers miss ARIA meaning and keyboard use.
-  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2025–2026; newest: GPT-5.x.
-  - Cases: [UCI code study: what went wrong][hol-wrong], [GitHub a11y agent: what went wrong][gha-wrong], [Agentic audit: numbers][maa-numbers].
-  - Against: None found; two sources state it as a limit (one a seller's account without figures), the third measures a checker against expert audits, and no case here tests checker-clean pages with disabled users themselves.
+  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2024–2026; newest: GPT-5.x.
+  - Cases: [UCI code study: what went wrong][hol-wrong], [GitHub a11y agent: what went wrong][gha-wrong], [Agentic audit: numbers][maa-numbers], [ScreenAudit: numbers][sa-numbers].
+  - Against: None found; two sources state it as a limit (one a seller's account without figures), two measure checkers against expert audits (web pages, Android screens), and no case here tests checker-clean pages with disabled users themselves.
 - **ACC-6** [stated] As a detector, a model matched a rule checker on whole pages and agreed with it most on roles and labels, but flagged far more markup problems and diverged on layout.
   - Depends on model ability: yes. Checked against people: checker. Strength: medium. Era: 2026; newest: Kimi K2.x.
   - Cases: [Concordia repair: numbers][car-numbers], [Concordia repair: what went wrong][car-wrong].
-  - Against: None found; the model was scored against axe, not experts, and most pages labelled clean were not clean by axe; against expert audits in another benchmark, a single-pass model found more of the reported failures than axe-core, at lower precision ([Agentic audit: numbers][maa-numbers]).
+  - Against: None found; the model was scored against axe, not experts, and most pages labelled clean were not clean by axe; against expert audits in another benchmark, a single-pass model found more of the reported failures than axe-core, at lower precision ([Agentic audit: numbers][maa-numbers]); on Android screens a model reading screen reader output found about twice the platform checker's share of expert-listed errors but flagged more clean elements ([ScreenAudit: numbers][sa-numbers]).
 - **ACC-7** [stated] An agent per WCAG criterion that operates the page found more of the failures expert audits reported than axe-core or a single-pass model, and raised more findings the audits never listed.
   - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: numbers][maa-numbers], [Agentic audit: what worked][maa-worked].
   - Against: None found; one benchmark on saved scholarly pages, recall known for a minority of the criteria, no pages held out from development, and the extra findings never settled by a person; scored against axe and a dataset's labels instead, a single model call only matched axe on whole pages ([Concordia repair: numbers][car-numbers]); a batch model with hints matched the agents' F1 for far less money ([Agentic audit: what worked][maa-worked]).
+- **ACC-17** [stated] A model reading a screen reader's announcements found about twice the expert-listed errors the platform's rule checker found, yet wrongly flagged more of the elements experts found clean.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2024–2025; newest: GPT-4o.
+  - Cases: [ScreenAudit: numbers][sa-numbers], [ScreenAudit: what went wrong][sa-wrong].
+  - Against: None found; one study of single screens from Android apps, probably most audited by one expert, who could see the rule checker's report, with the prompt chosen on the elements it was scored on; in the team's later benchmark a rule-based crawler, not the team's model agents, raised far more false alarms ([TaskAudit: numbers][ta-numbers]).
 - **ACC-8** [stated] Per-criterion browser agents matched both reported keyboard traps and nearly all keyboard failures; every batch model reading a screenshot and the accessibility tree missed both traps.
   - Depends on model ability: yes. Checked against people: yes. Strength: weak. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: what worked][maa-worked], [Agentic audit: numbers][maa-numbers].
   - Against: None found; few keyboard failures in the set, matched per criterion and not issue by issue, and interaction, instructions and tools changed together, so the gain is not tied to key presses alone; a radio button's focus was also misread as a trap, and the paper does not say whether the two counted trap finds rest on valid traces ([Agentic audit: what went wrong][maa-wrong]).
+- **ACC-18** [stated] Errors that appear only when a control is used through a screen reader (unreachable, dead or silent controls, cluttered focus) were found by an agent operating it; static checks caught few.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2024–2025; newest: GPT-4o.
+  - Cases: [TaskAudit: numbers][ta-numbers], [TaskAudit: what worked][ta-worked], [ScreenAudit: what went wrong][sa-wrong].
+  - Against: None found; one benchmark labelled and scored by the authors who built the agent and the transcript-reading baseline, with one model and runs not reported; a rule-based crawler still found some focus and activation errors the agents missed, and the agents missed most navigation errors ([TaskAudit: what went wrong][ta-wrong]).
+- **ACC-19** [stated] On live apps a rule-based crawler testing focus and activation raised far more false alarms than task-running agents (overlays, containers, ads); measure a checker's precision there too.
+  - Depends on model ability: partly. Checked against people: partly. Strength: weak. Era: 2025; newest: GPT-4o.
+  - Cases: [TaskAudit: numbers][ta-numbers], [TaskAudit: what worked][ta-worked].
+  - Against: None found; one benchmark whose authors built the competing agent and scored both tools on their own labels (made to WCAG-EM, while the false alarms of both tools were judged by those same authors); the crawler still had the higher recall on unreachable controls ([TaskAudit: what went wrong][ta-wrong]).
 - **ACC-9** [stated] Listing the criteria in a coding agent's audit request raised both the reported failures it found and its findings the audits never listed; measure both when changing the request.
   - Depends on model ability: yes. Checked against people: yes. Strength: weak. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: what worked][maa-worked], [Agentic audit: what went wrong][maa-wrong].
-  - Against: None found; two products with one short and one listing request each, different models and built-in system prompts, run in an isolated setting narrower than a developer's own.
+  - Against: None found; a model reading Android screen reader output did not do significantly better with a prompt built on WCAG rules than with the plain prompt, though it found slightly more with more false alarms, and that prompt also carried an instruction to weigh neighbouring elements ([ScreenAudit: what went wrong][sa-wrong]); different models, inputs and platforms, and here two products with one short and one listing request each, different models and built-in system prompts, run in an isolated setting narrower than a developer's own.
+- **ACC-20** [stated] Reading screen reader output, a model found more errors with general guidance plus an instruction to weigh neighbouring elements; a WCAG-based prompt did not differ significantly from the plain one.
+  - Depends on model ability: yes. Checked against people: yes. Strength: weak. Era: 2024–2025; newest: GPT-4o.
+  - Cases: [ScreenAudit: what worked][sa-worked], [ScreenAudit: what went wrong][sa-wrong].
+  - Against: None found; listing the criteria in a coding agent's audit request raised the reported failures it found on web pages ([Agentic audit: what worked][maa-worked]), where other models audited web pages; here the WCAG prompt also carried the neighbour instruction and the neighbour-only prompt did better, and the prompt was chosen on the elements it was scored on and helped only two of four other models.
 - **ACC-10** [stated] Score a checker that may decline against every known failure and keep what it declines as open work; recall on the items it answered hides the failures it skipped.
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: what went wrong][maa-wrong], [Agentic audit: practices][maa-practices].
   - Against: None found; the single-pass model declined there, and the paper does not test whether its declines marked items that needed key presses or simply hard ones.
 - **ACC-11** [stated] An audit report's silence is a weak pass: score a checker's findings on unlisted items against it, but keep them as candidates for a person to settle and never fold them into the labels.
-  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2026; newest: GPT-5.x.
-  - Cases: [Agentic audit: what went wrong][maa-wrong], [Agentic audit: practices][maa-practices].
-  - Against: None found; the candidates were reviewed by the authors from logs and screenshots only, so how many are real is unknown.
+  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2024–2026; newest: GPT-5.x.
+  - Cases: [Agentic audit: what went wrong][maa-wrong], [Agentic audit: practices][maa-practices], [ScreenAudit: numbers][sa-numbers].
+  - Against: None found; the candidates were reviewed by the authors from logs and screenshots only, so how many are real is unknown; in a study on Android the experts confirmed a few such finds after seeing the model's report, and the paper leaves open whether they joined the labels ([ScreenAudit: what went wrong][sa-wrong]).
 - **ACC-12** [ours] Before scoring a detector, confirm with the same checker that the pages labelled clean are clean; otherwise its precision partly measures the labels, not the detector.
   - Depends on model ability: no. Checked against people: checker. Strength: medium. Era: 2026; newest: Kimi K2.x.
   - Cases: [Concordia repair: what went wrong][car-wrong].
@@ -63,7 +79,7 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 - **ACC-14** [stated] Give an accessibility agent your own archive of logged issues and the changes that fixed them; the author holds generic best-practice prompts fall short, as models lean toward inaccessible code.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2025–2026; newest: GPT-4o.
   - Cases: [GitHub a11y agent: what worked][gha-worked], [GitHub a11y agent: what went wrong][gha-wrong], [UCI code study: what went wrong][hol-wrong].
-  - Against: None found; the archive half rests on one seller's account with no figures, the second half also on a study where rules and examples in the prompt rarely helped, and the archive was years of hand-logged issues few teams have.
+  - Against: None found; the archive half rests on one seller's account with no figures, the second half also on a study where rules and examples in the prompt rarely helped, and the archive was years of hand-logged issues few teams have; in an audit of Android screen reader output, not code writing, general guidance plus an instruction to weigh neighbouring elements beat the plain prompt, though neither alone did ([ScreenAudit: what worked][sa-worked]).
 - **ACC-15** [stated] Keep an accessibility agent off complex code and off widgets experts mark high-risk, such as drag and drop or data grids, and send them to people.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: unstated.
   - Cases: [GitHub a11y agent: what went wrong][gha-wrong].
@@ -85,5 +101,11 @@ Evidence base: every lesson here comes from the **cases** in [this collection](.
 [maa-practices]: ../cases/2026-09-08-mishra-agentic-a11y-audit.md#practices-to-copy
 [maa-worked]: ../cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked
 [maa-wrong]: ../cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong
+[sa-numbers]: ../cases/2025-04-02-uw-screenaudit.md#numbers
+[sa-worked]: ../cases/2025-04-02-uw-screenaudit.md#what-worked
+[sa-wrong]: ../cases/2025-04-02-uw-screenaudit.md#what-went-wrong
+[ta-numbers]: ../cases/2025-10-14-uw-taskaudit.md#numbers
+[ta-worked]: ../cases/2025-10-14-uw-taskaudit.md#what-worked
+[ta-wrong]: ../cases/2025-10-14-uw-taskaudit.md#what-went-wrong
 [tt-numbers]: ../cases/2026-11-21-tallyterm-interface-redesign.md#numbers
 [tt-worked]: ../cases/2026-11-21-tallyterm-interface-redesign.md#what-worked

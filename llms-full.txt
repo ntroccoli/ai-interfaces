@@ -2,7 +2,7 @@
 
 Unofficial; company names describe the subject only. Summaries and lessons are our own words under CC BY 4.0. Source: https://github.com/ntroccoli/ai-interfaces
 
-Disclosure: the cases and lessons are drafted by Claude, an Anthropic model, and reviewed by the maintainer. At least 6 of the 11 cases involve Claude models or Claude Code, as builders, judges or models under test (tallyterm, studio-go, Agentic audit, Anthropic harness, ArtifactsBench, UW heuristic review); 1 leaves the models unstated. Anthropic is the author or the subject of one case: Anthropic adds a planner and a Playwright grading agent to Claude app builds; by the engineer's account the game maker works where a solo run broke, at over 20x the cost. 2 cases are the maintainer's own projects (tallyterm and studio-go, marked maintainer-own): never independent evidence, and never counted toward a lesson's strength.
+Disclosure: the cases and lessons are drafted by Claude, an Anthropic model, and reviewed by the maintainer. At least 9 of the 16 cases involve Claude models or Claude Code, as builders, judges or models under test (tallyterm, studio-go, TUINaut, Agentic audit, Design Theater, Anthropic harness, ArtifactsBench, UW heuristic review, ScreenAudit); 1 leaves the models unstated. Anthropic is the author or the subject of one case: Anthropic adds a planner and a Playwright grading agent to Claude app builds; by the engineer's account the game maker works where a solo run broke, at over 20x the cost. 2 cases are the maintainer's own projects (tallyterm and studio-go, marked maintainer-own): never independent evidence, and never counted toward a lesson's strength.
 
 Evidence base: every lesson here comes from the **cases** in this collection: products, benchmarks and studies of interfaces designed, built, changed or checked with AI. The maintainer's own projects are marked and never count toward a lesson's strength. The lessons measure; they never say which look is better.
 
@@ -43,9 +43,9 @@ How agents that build, review or fix an interface were set up to check their own
   - Cases: [Anthropic harness: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md#what-went-wrong), [Anthropic harness: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md#what-worked).
   - Against: None found; one engineer's account of one harness, with the results of each removal not shown.
 - **BLD-8** [ours] After a grading agent passes a build, walk each whole job as a newcomer; a build that passed its per-feature tests kept a workflow the screen never explained.
-  - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 4.x.
-  - Cases: [Anthropic harness: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md#what-went-wrong).
-  - Against: None found; the source does not say whether the grader was asked about the workflow, blames the base model's product sense, and the one person who found the gap was the author.
+  - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [Anthropic harness: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md#what-went-wrong), [studio-go: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-worked).
+  - Against: None found; the source does not say whether the grader was asked about the workflow, blames the base model's product sense, and the one person who found the gap was the author; at studio-go (maintainer's own) the walking agent read pages over HTTP and saw no layout, and the owner's first look after it still asked for fixes.
 - **BLD-9** [stated] When parallel lanes rebuild an interface, keep each old page answering inside the new frame until its replacement lands, so the product keeps working after each merge.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-worked).
@@ -72,8 +72,8 @@ How agents that build, review or fix an interface were set up to check their own
   - Against: None found; one owner who asked for few words, word counts of two pages taken by us, the owner did drop three variants from the long page by eye, and the record does not tie the owner's remark to it; at tallyterm (maintainer-own), whose owner opens such pages at the machine, the single-file part cost nothing and was skipped ([tallyterm: context](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#context)).
 - **BLD-15** [stated] Every count of a rebuilt screen can improve while its user rejects it; show the detailed design of a whole screen used daily to that person before building it.
   - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
-  - Cases: [tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong), [tallyterm: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#numbers).
-  - Against: None found; one owner and one screen, judged by the owner's use, not measured; the rejected design was the coordinator's pick, so the case does not show a person's own sketch pick failing to carry through.
+  - Cases: [tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong), [tallyterm: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#numbers), [studio-go: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-worked).
+  - Against: None found; one owner and one screen, judged by the owner's use, not measured; the rejected design was the coordinator's pick, so the case does not show a person's own sketch pick failing to carry through; at studio-go (the same owner, maintainer-own) a whole-studio layout shown as a mock and stills before its build was approved after repairs, again judged by use alone.
 - **BLD-16** [stated] Tests that draw each state once from a clean start miss faults of moving between states; where a person switches looks, layouts or modes, test each after each other on one kept view.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong), [tallyterm: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#numbers).
@@ -82,6 +82,10 @@ How agents that build, review or fix an interface were set up to check their own
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-worked), [tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong).
   - Against: None found; one app on one toolkit, whose test cannot see drawn marks, tooltips or pixels outside a widget, and which left out about a third of its views until its worker said so.
+- **BLD-24** [stated] Make interface rule tests fail on any page they should read but cannot; after a frame change, their counts held or fell that night, until a package fixed it, while they read none of the new views.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong).
+  - Against: None found; the maintainer's own project, where a model lane found the hole and a model package closed it the same night, before the owner saw the build.
 - **BLD-18** [stated] Before calling a look done, draw the whole window with the person's own settings at the person's window sizes; faults showed there that no committed picture held.
   - Depends on model ability: no. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-worked).
@@ -102,10 +106,22 @@ How agents that build, review or fix an interface were set up to check their own
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-worked).
   - Against: None found; one app, where the literal test misses a value split over several lines, and each new kind of ingredient still needed its own drawing package first.
+- **BLD-25** [stated] Give a building agent a design system as checked components it installs by tool, not as style-guide text; from text it missed many rules on components with many variants and states.
+  - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2026; newest: GPT-5.x.
+  - Cases: [SeoulTech design system: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md#what-worked), [SeoulTech design system: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md#what-went-wrong).
+  - Against: None found; one study of six screens and one undisclosed design system, judged by the model that wrote the code, from the code alone; the registry cost more tokens, and building and checking its components was not costed.
 - **BLD-23** [stated] Measure each look's frame rate on every renderer against a stated limit before accepting it; drawn effects that look alike differed many times over in cost.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-worked), [tallyterm: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#numbers).
   - Against: None found; one run per look and renderer, with noise near the limit, some runs on a busy machine, one set of GPU runs not comparable with the rest, and one look that fell past the limit and was reported, not chased.
+- **BLD-26** [stated] What a building tool tells you about its design is not a record of the build: raters found many of five tools' concrete claims not fully built, interaction ones most; check each claim on the page.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2026; newest: GPT-5.x.
+  - Cases: [Design Theater: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#what-went-wrong), [Design Theater: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#how-it-was-checked).
+  - Against: None found; one benchmark with one run per tool and brief, single homepages built without the tools' usual libraries (which the authors hold does not explain the claim gap), and no reader's trust or noticing measured.
+- **BLD-27** [stated] Briefs that only implied interaction needs (status, undo, error recovery) got almost none from four of five tools, though structure and styling fared better; check interaction on the page.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2026; newest: GPT-5.x.
+  - Cases: [Design Theater: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#what-went-wrong), [Design Theater: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#what-worked).
+  - Against: None found; principles scored built or not on one run each, on a single homepage for briefs that describe flows over several steps, without the libraries the authors say may ease behaviour; whether naming the needs helps was not tested.
 
 ## Accessibility (accessibility.md)
 
@@ -128,33 +144,49 @@ When a language model or an agent writes, fixes or audits an interface for acces
   - Cases: [Concordia repair: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md#what-went-wrong), [UCI code study: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md#what-went-wrong).
   - Against: None found; the repair examples come from three pages and neither study counts how many pages gained violations; the second study's fix loop raised a few rules' failures, while its prompted rewrites broke rules by adding accessibility attributes.
 - **ACC-5** [stated] A falling checker rate, or code that passes the checks, is no proof a page works for disabled users: such rates count all violations alike, and checkers miss ARIA meaning and keyboard use.
-  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2025–2026; newest: GPT-5.x.
-  - Cases: [UCI code study: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md#what-went-wrong), [GitHub a11y agent: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md#what-went-wrong), [Agentic audit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#numbers).
-  - Against: None found; two sources state it as a limit (one a seller's account without figures), the third measures a checker against expert audits, and no case here tests checker-clean pages with disabled users themselves.
+  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2024–2026; newest: GPT-5.x.
+  - Cases: [UCI code study: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md#what-went-wrong), [GitHub a11y agent: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md#what-went-wrong), [Agentic audit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#numbers), [ScreenAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#numbers).
+  - Against: None found; two sources state it as a limit (one a seller's account without figures), two measure checkers against expert audits (web pages, Android screens), and no case here tests checker-clean pages with disabled users themselves.
 - **ACC-6** [stated] As a detector, a model matched a rule checker on whole pages and agreed with it most on roles and labels, but flagged far more markup problems and diverged on layout.
   - Depends on model ability: yes. Checked against people: checker. Strength: medium. Era: 2026; newest: Kimi K2.x.
   - Cases: [Concordia repair: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md#numbers), [Concordia repair: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md#what-went-wrong).
-  - Against: None found; the model was scored against axe, not experts, and most pages labelled clean were not clean by axe; against expert audits in another benchmark, a single-pass model found more of the reported failures than axe-core, at lower precision ([Agentic audit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#numbers)).
+  - Against: None found; the model was scored against axe, not experts, and most pages labelled clean were not clean by axe; against expert audits in another benchmark, a single-pass model found more of the reported failures than axe-core, at lower precision ([Agentic audit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#numbers)); on Android screens a model reading screen reader output found about twice the platform checker's share of expert-listed errors but flagged more clean elements ([ScreenAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#numbers)).
 - **ACC-7** [stated] An agent per WCAG criterion that operates the page found more of the failures expert audits reported than axe-core or a single-pass model, and raised more findings the audits never listed.
   - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#numbers), [Agentic audit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked).
   - Against: None found; one benchmark on saved scholarly pages, recall known for a minority of the criteria, no pages held out from development, and the extra findings never settled by a person; scored against axe and a dataset's labels instead, a single model call only matched axe on whole pages ([Concordia repair: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md#numbers)); a batch model with hints matched the agents' F1 for far less money ([Agentic audit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked)).
+- **ACC-17** [stated] A model reading a screen reader's announcements found about twice the expert-listed errors the platform's rule checker found, yet wrongly flagged more of the elements experts found clean.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2024–2025; newest: GPT-4o.
+  - Cases: [ScreenAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#numbers), [ScreenAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-went-wrong).
+  - Against: None found; one study of single screens from Android apps, probably most audited by one expert, who could see the rule checker's report, with the prompt chosen on the elements it was scored on; in the team's later benchmark a rule-based crawler, not the team's model agents, raised far more false alarms ([TaskAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#numbers)).
 - **ACC-8** [stated] Per-criterion browser agents matched both reported keyboard traps and nearly all keyboard failures; every batch model reading a screenshot and the accessibility tree missed both traps.
   - Depends on model ability: yes. Checked against people: yes. Strength: weak. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked), [Agentic audit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#numbers).
   - Against: None found; few keyboard failures in the set, matched per criterion and not issue by issue, and interaction, instructions and tools changed together, so the gain is not tied to key presses alone; a radio button's focus was also misread as a trap, and the paper does not say whether the two counted trap finds rest on valid traces ([Agentic audit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong)).
+- **ACC-18** [stated] Errors that appear only when a control is used through a screen reader (unreachable, dead or silent controls, cluttered focus) were found by an agent operating it; static checks caught few.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2024–2025; newest: GPT-4o.
+  - Cases: [TaskAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#numbers), [TaskAudit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#what-worked), [ScreenAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-went-wrong).
+  - Against: None found; one benchmark labelled and scored by the authors who built the agent and the transcript-reading baseline, with one model and runs not reported; a rule-based crawler still found some focus and activation errors the agents missed, and the agents missed most navigation errors ([TaskAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#what-went-wrong)).
+- **ACC-19** [stated] On live apps a rule-based crawler testing focus and activation raised far more false alarms than task-running agents (overlays, containers, ads); measure a checker's precision there too.
+  - Depends on model ability: partly. Checked against people: partly. Strength: weak. Era: 2025; newest: GPT-4o.
+  - Cases: [TaskAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#numbers), [TaskAudit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#what-worked).
+  - Against: None found; one benchmark whose authors built the competing agent and scored both tools on their own labels (made to WCAG-EM, while the false alarms of both tools were judged by those same authors); the crawler still had the higher recall on unreachable controls ([TaskAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md#what-went-wrong)).
 - **ACC-9** [stated] Listing the criteria in a coding agent's audit request raised both the reported failures it found and its findings the audits never listed; measure both when changing the request.
   - Depends on model ability: yes. Checked against people: yes. Strength: weak. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked), [Agentic audit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong).
-  - Against: None found; two products with one short and one listing request each, different models and built-in system prompts, run in an isolated setting narrower than a developer's own.
+  - Against: None found; a model reading Android screen reader output did not do significantly better with a prompt built on WCAG rules than with the plain prompt, though it found slightly more with more false alarms, and that prompt also carried an instruction to weigh neighbouring elements ([ScreenAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-went-wrong)); different models, inputs and platforms, and here two products with one short and one listing request each, different models and built-in system prompts, run in an isolated setting narrower than a developer's own.
+- **ACC-20** [stated] Reading screen reader output, a model found more errors with general guidance plus an instruction to weigh neighbouring elements; a WCAG-based prompt did not differ significantly from the plain one.
+  - Depends on model ability: yes. Checked against people: yes. Strength: weak. Era: 2024–2025; newest: GPT-4o.
+  - Cases: [ScreenAudit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-worked), [ScreenAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-went-wrong).
+  - Against: None found; listing the criteria in a coding agent's audit request raised the reported failures it found on web pages ([Agentic audit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-worked)), where other models audited web pages; here the WCAG prompt also carried the neighbour instruction and the neighbour-only prompt did better, and the prompt was chosen on the elements it was scored on and helped only two of four other models.
 - **ACC-10** [stated] Score a checker that may decline against every known failure and keep what it declines as open work; recall on the items it answered hides the failures it skipped.
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2026; newest: GPT-5.x.
   - Cases: [Agentic audit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong), [Agentic audit: practices](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#practices-to-copy).
   - Against: None found; the single-pass model declined there, and the paper does not test whether its declines marked items that needed key presses or simply hard ones.
 - **ACC-11** [stated] An audit report's silence is a weak pass: score a checker's findings on unlisted items against it, but keep them as candidates for a person to settle and never fold them into the labels.
-  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2026; newest: GPT-5.x.
-  - Cases: [Agentic audit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong), [Agentic audit: practices](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#practices-to-copy).
-  - Against: None found; the candidates were reviewed by the authors from logs and screenshots only, so how many are real is unknown.
+  - Depends on model ability: no. Checked against people: partly. Strength: medium. Era: 2024–2026; newest: GPT-5.x.
+  - Cases: [Agentic audit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#what-went-wrong), [Agentic audit: practices](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md#practices-to-copy), [ScreenAudit: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#numbers).
+  - Against: None found; the candidates were reviewed by the authors from logs and screenshots only, so how many are real is unknown; in a study on Android the experts confirmed a few such finds after seeing the model's report, and the paper leaves open whether they joined the labels ([ScreenAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-went-wrong)).
 - **ACC-12** [ours] Before scoring a detector, confirm with the same checker that the pages labelled clean are clean; otherwise its precision partly measures the labels, not the detector.
   - Depends on model ability: no. Checked against people: checker. Strength: medium. Era: 2026; newest: Kimi K2.x.
   - Cases: [Concordia repair: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md#what-went-wrong).
@@ -166,7 +198,7 @@ When a language model or an agent writes, fixes or audits an interface for acces
 - **ACC-14** [stated] Give an accessibility agent your own archive of logged issues and the changes that fixed them; the author holds generic best-practice prompts fall short, as models lean toward inaccessible code.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2025–2026; newest: GPT-4o.
   - Cases: [GitHub a11y agent: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md#what-worked), [GitHub a11y agent: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md#what-went-wrong), [UCI code study: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md#what-went-wrong).
-  - Against: None found; the archive half rests on one seller's account with no figures, the second half also on a study where rules and examples in the prompt rarely helped, and the archive was years of hand-logged issues few teams have.
+  - Against: None found; the archive half rests on one seller's account with no figures, the second half also on a study where rules and examples in the prompt rarely helped, and the archive was years of hand-logged issues few teams have; in an audit of Android screen reader output, not code writing, general guidance plus an instruction to weigh neighbouring elements beat the plain prompt, though neither alone did ([ScreenAudit: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-worked)).
 - **ACC-15** [stated] Keep an accessibility agent off complex code and off widgets experts mark high-risk, such as drag and drop or data grids, and send them to people.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: unstated.
   - Cases: [GitHub a11y agent: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md#what-went-wrong).
@@ -190,8 +222,8 @@ When a language model scores, rates or reviews interfaces in place of people (a 
   - Against: None found; one benchmark by a lab that ranks its own models, measured on a subset of its queries and the answers of a few models, with no held-out check.
 - **JDG-3** [ours] Quote a judge's agreement with people only from items it was not tuned on, with the size of that set, and measure it again whenever the judge model changes.
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2024–2025; newest: GPT-5.x.
-  - Cases: [ArtifactsBench: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-07-tencent-artifactsbench.md#what-went-wrong), [UW heuristic review: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#what-went-wrong).
-  - Against: None found; ArtifactsBench shows the gap (one subset, the best of many setups, a replaced judge never re-measured), not a judge that failed on new items; in the heuristic review the same prompt lost coverage on two other models, measured on the same apps, one of them the app it was tuned on.
+  - Cases: [ArtifactsBench: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-07-tencent-artifactsbench.md#what-went-wrong), [UW heuristic review: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md#what-went-wrong), [ScreenAudit: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md#what-went-wrong).
+  - Against: None found; ArtifactsBench shows the gap (one subset, the best of many setups, a replaced judge never re-measured), not a judge that failed on new items; in the heuristic review the same prompt lost coverage on two other models, measured on the same apps, one of them the app it was tuned on; a screen reader checker's prompt was chosen and scored on the same elements, and its gain did not carry over to two of four other models.
   - Related view (karpathy-ideas): [public benchmarks are gameable, so keep your own evals](https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2025-11-18-go-talk-to-the-model-private-evals.md), agrees.
 - **JDG-4** [ours] When a judge ranks models that include its own maker's, check the top ranks with a judge from another maker before trusting the order.
   - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2025; newest: GPT-5.x.
@@ -235,6 +267,10 @@ When a language model scores, rates or reviews interfaces in place of people (a 
   - Depends on model ability: partly. Checked against people: yes. Strength: medium. Era: 2024; newest: GPT-4o.
   - Cases: [Brazil heuristic review: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md#what-went-wrong).
   - Against: None found; one study, where the gap is our reading of what it leaves out, not a measured error.
+- **JDG-15** [ours] When the model that built an interface also judges its rule compliance, check a sample of verdicts against people or a script; rules such as sizes and colours can be measured on the page.
+  - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2026; newest: GPT-5.x.
+  - Cases: [SeoulTech design system: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md#what-went-wrong), [SeoulTech design system: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md#how-it-was-checked), [SeoulTech design system: practices](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md#practices-to-copy).
+  - Against: None found; the authors name the risk of a lenient judge but measured none, so the case shows an unchecked judge, not a wrong verdict.
 - **JDG-14** [ours] Give a model reviewer in a person's place the reference text beside the pictures and one question; send its points of taste, or that would change the person's picks, to the person unbuilt.
   - Depends on model ability: partly. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-worked).
@@ -244,10 +280,10 @@ When a language model scores, rates or reviews interfaces in place of people (a 
 
 What happens when a language model walks an interface in a person's place (a walkthrough, a think-aloud, a usability test), and how its path, its doubts and its ratings compare with those of real people on the same tasks.
 
-- **SIM-1** [stated] A model that walks tasks in a person's place finishes more of them, in fewer steps and on straighter paths, so its run is no estimate of what the tasks cost people.
+- **SIM-1** [stated] A model that walks tasks in a person's place finishes more of them, in fewer steps and on straighter paths, so its run is no estimate of how much the tasks cost people.
   - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2025; newest: GPT-4.x.
   - Cases: [UW walkthrough: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-went-wrong).
-  - Against: None found; one study of two mobile apps with ten people, on screens assembled by hand rather than a live app, and the models kept a full history people did not; on a live demo at studio-go (maintainer's own) a newcomer agent took up to 2.6x the shortest route's clicks ([studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers)).
+  - Against: None found; on terminal apps a keyboard agent's overall success came close to six programmers', though it matched theirs poorly task by task, and its key and reasoning costs ranked the tasks much as their keys and time did, so its run estimated which tasks cost people more, not how much ([TUINaut: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#numbers)); the walkthrough was one study of two mobile apps with ten people, on screens assembled by hand rather than a live app, and the models kept a full history people did not; on a live demo at studio-go (maintainer's own) a newcomer agent took up to 2.6x the shortest route's clicks ([studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers)).
 - **SIM-2** [stated] Asked like people to say what confuses it, a simulated user voices far fewer doubts; an explicit confusion rating per screen during the walk recovers where people hesitate.
   - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2025; newest: GPT-4.x.
   - Cases: [UW walkthrough: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-went-wrong), [UW walkthrough: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-worked).
@@ -260,23 +296,31 @@ What happens when a language model walks an interface in a person's place (a wal
   - Depends on model ability: partly. Checked against people: partly. Strength: medium. Era: 2025; newest: GPT-4.x.
   - Cases: [UW walkthrough: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#how-it-was-checked), [UW walkthrough: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-went-wrong).
   - Against: None found; agreement between runs says the ratings are steady, not that they are right.
+- **SIM-5** [stated] Compare a simulated user's success with people's task by task: similar totals hid weak per-task agreement, while its key and reasoning costs ranked tasks much as people's keys and time did.
+  - Depends on model ability: yes. Checked against people: yes. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [TUINaut: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#what-went-wrong), [TUINaut: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#what-worked).
+  - Against: None found; one study of terminal apps, six experienced programmers of a single kind, with one maker's models as the user, and only task rankings lined up, not absolute costs, whose units differ for interpretation; the simulated user was a DeepSeek model in every setup, though the Era names the newest model the case lists, a builder.
+- **SIM-6** [stated] Keep one screen format and model when a simulated user compares apps: richer formats gave no steady gain, and setups shifted absolute costs while ranking tasks alike.
+  - Depends on model ability: partly. Checked against people: partly. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [TUINaut: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#what-worked), [TUINaut: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#what-went-wrong).
+  - Against: None found; five setups, all from one model maker, and the screenshot setup changed the model as well as the format, so images alone were not tested; the simulated user was a DeepSeek model in every setup, though the Era names the newest model the case lists, a builder.
 
 ## Measuring jobs (measuring-jobs.md)
 
-How the cost of a user's jobs (screens, clicks, steps, fields typed) was counted before and after a change made with AI, and what rule checks on single pages miss.
+How the cost of a user's jobs (screens, clicks or key presses, steps, fields typed) was counted before and after a change made with AI, and what rule checks on single pages or end states miss.
 
-- **JOB-1** [stated] Tests that every page follows the interface rules can all pass while the user's jobs stay long; count what each job costs in screens and clicks as well.
-  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
-  - Cases: [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong).
-  - Against: None found; the maintainer's own project, with one owner who is its only user, so it is not independent evidence.
+- **JOB-1** [stated] Tests that every page follows the interface rules, or that a task ends in the right state, can all pass while the user's jobs stay long; count what each job costs in screens, clicks or keys too.
+  - Depends on model ability: no. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
+  - Cases: [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong), [TUINaut: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#what-went-wrong).
+  - Against: None found; studio-go is the maintainer's own project, with one owner who is its only user; at TUINaut the higher costs of apps built by coding agents were measured by an agent alone, calibrated against people only on the original apps, and the table gives no intervals.
 - **JOB-2** [stated] Turn a scripted walk of each job into a test whose baseline is committed, so a change that adds screens or clicks fails before it merges.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: what worked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-worked).
-  - Against: None found; the walk follows the shortest route on a demo, its baseline was taken only after the first round of changes, and in the redesign's build, where packages brought every job down to the mock's numbers under its ceilings, the lower counts are a script's, and the owner's first use of the build found misses no walk asked about; at tallyterm (maintainer-own) a walk built on the toolkit's test driver held through two rebuilds, yet passed a job whose keyboard focus was lost ([tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong)).
+  - Against: None found; the walk follows the shortest route on a demo, its baseline was taken only after the first round of changes, and in the redesign's build, where packages brought every job down to the mock's numbers under its ceilings, the lower counts are a script's, and the owner's first use of the build found misses no walk asked about; later the owner's choice of a flow that redraws the picture of a shot ahead of its clip raised two ceilings by a click each, with the reason written beside them; at tallyterm (maintainer-own) a walk built on the toolkit's test driver held through two rebuilds, yet passed a job whose keyboard focus was lost ([tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong)).
 - **JOB-3** [ours] Count each job twice, by its shortest route and as a newcomer walks it; the two differ, and an agent standing in for the newcomer takes fewer steps than people do.
   - Depends on model ability: yes. Checked against people: partly. Strength: medium. Era: 2025–2026; newest: Claude Fable 5.x.
-  - Cases: [studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers), [UW walkthrough: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-went-wrong).
-  - Against: None found; the newcomer counts at studio-go come from a model and cover only the pages before the redesign, never a mock or the build, and the people in the walkthrough study used two mobile apps, not the interface counted.
+  - Cases: [studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers), [UW walkthrough: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md#what-went-wrong), [TUINaut: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#numbers).
+  - Against: None found; the newcomer counts at studio-go come from a model and cover only the pages before the redesign, never a mock or the build, and the people in the walkthrough study used two mobile apps, not the interface counted; at TUINaut the agent setups used fewer keys than people on average, one of them nearly as many, while ranking the tasks' key costs much as people did.
 - **JOB-4** [stated] An audit read from code and screenshots can miss what walking the jobs finds: the screens and clicks each job needs, in what order, and whether pages agree; walk the jobs as well.
   - Depends on model ability: partly. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#how-it-was-checked), [studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers).
@@ -308,7 +352,15 @@ How the cost of a user's jobs (screens, clicks, steps, fields typed) was counted
 - **JOB-11** [ours] Click counts can stay level across a rewritten form or across layouts that differ; add a measure that tells them apart, such as the settings a form shows that need no choice.
   - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [studio-go: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#numbers), [studio-go: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md#what-went-wrong).
-  - Against: None found; one project, where the gain claimed for the rewritten form is the package's own account, and the owner picked by eye one of the two cards with the most clicks on the added measure [ours: the counts measured moving around, not whether content fits].
+  - Against: None found; one project, where the gain claimed for the rewritten form is the package's own account, and the owner picked by eye one of the two cards with the most clicks on the added measure [ours: the counts measured moving around, not whether content fits]; in the column mock that followed, where only going back told the options apart, one owner chose, after taking the coordinator's advice.
+- **JOB-14** [stated] Apps coding agents built from a spec completed most of the same tasks yet cost an agent user more reasoning than the open-source originals in every stack and setup; measure job costs too.
+  - Depends on model ability: yes. Checked against people: model. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [TUINaut: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#what-went-wrong), [TUINaut: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#numbers).
+  - Against: None found; one study, where only an agent from one maker measured the built apps and none was reported used by a person, the table gives no intervals, two of three builders' apps also passed fewer tasks under text screens, and one maker's model both built and measured.
+- **JOB-15** [stated] Decide whether a job finished with checks on its end state (shell, files, screen) that ignore who acted, and plant a task-specific token as an extra guard against a generic end state passing.
+  - Depends on model ability: no. Checked against people: checker. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Cases: [TUINaut: who did what](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md#who-did-what).
+  - Against: None found; the study's own design, whose benefit it did not measure, and tokens guarded only 30 of 84 tasks.
 - **JOB-12** [ours] A job walk that counts clicks can pass a job the person cannot go on with by keyboard; after each step that leads to typing, record where the keyboard focus is.
   - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong).
@@ -318,18 +370,36 @@ How the cost of a user's jobs (screens, clicks, steps, fields typed) was counted
   - Cases: [tallyterm: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#what-went-wrong), [tallyterm: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md#numbers).
   - Against: None found; one owner's first use of one app, the faults grouped and counted by its coordinator and by us, and no count was designed for the faults found.
 
+## Visual design (visual-design.md)
+
+How the look, colour and layout of interfaces made with AI were measured: how alike the designs of different tools or runs are (sameness), how consistently components are used, how close a build comes to a target, and what each measure can and cannot show. Which look is better stays with a person.
+
+- **VIS-1** [stated] Across tool pairs, distances between five tools' pages for one brief spread less in look and layout than in colour; with no designs by people measured, this compares the tools only with each other.
+  - Depends on model ability: yes. Checked against people: checker. Strength: weak. Era: 2026; newest: GPT-5.x.
+  - Cases: [Design Theater: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#what-went-wrong), [Design Theater: numbers](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#numbers).
+  - Against: None found; first screens only, a flat layout tree, learned image models behind two measures, unpublished screenshots and distances, one run per brief, plain HTML that may cut variety, and no scale for a distance.
+- **VIS-2** [ours] Before calling AI-made designs alike, measure designs made without AI for the same briefs, and one tool's pages across briefs, the same way; distances between tools show only how alike the tools are.
+  - Depends on model ability: no. Checked against people: none. Strength: weak. Era: 2026; newest: GPT-5.x.
+  - Cases: [Design Theater: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md#what-went-wrong).
+  - Against: None found; drawn from the limits of one benchmark that measured neither reference, so how far either would change its reading is unknown.
+
 ## Cases
 
 - **tallyterm**: [A native desktop app's Settings improve on every count and are still rejected; the owner's first use finds faults no count flagged](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) — product: the window of a single-owner desktop app for agent sessions (Rust, a toolkit that draws its own pixels): its Settings, session list, hover card and looks; AI: design, build, change, check, judge; measured: task-cost, function, accessibility, contrast, consistency, human-preference, cost; checked against: checker, model; sample: 1 desktop app with 1 user (its owner), 21 jobs, 132 Settings controls before, 19 looks, 3,386 laid-out windows in the bounds test; evidence: assertion-only; author: maintainer-own; cost: unstated. Agents ran the checklist on a Rust desktop app, rebuilt Settings and added 18 looks; counts improved, and the owner's first use found faults none had flagged.
-- **studio-go**: [studio-go's video UI passes every agent-written rule test yet stays costly to use; a newcomer agent and a job walk count it](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) — product: the local web UI of a single-owner video pipeline, its pages after a first round of fixes and the clickable mocks of a redesign; AI: design, build, change, check, simulate-user; measured: task-cost, function, consistency, contrast, human-preference, cost; checked against: checker, model; sample: 1 web app with 1 user (its owner), 6 jobs, 40 audit findings, 6 mockups (65 HTML pages at one count, 32 HTML pages later); evidence: assertion-only; author: maintainer-own; cost: wall time only, between 14 minutes and roughly 2.5 hours per package for the 12 packages after the job walk; tokens and money not recorded for this work. Agents rebuilt a video app's UI with rule tests and job walks green; then the owner's first try and a check of 52 expectations found gaps no test asked about.
+- **studio-go**: [Agents rebuild studio-go's video UI until its owner approves it; green rule tests and job walks miss what the owner's use finds](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) — product: the local web UI of a single-owner video pipeline, its pages after a first round of fixes and the clickable mocks of a redesign; AI: design, build, change, check, simulate-user; measured: task-cost, function, consistency, contrast, human-preference, cost; checked against: checker, model; sample: 1 web app with 1 user (its owner), 6 jobs, 10 job walks at the end, 40 audit findings, 6 mockups (65 HTML pages at one count, 32 HTML pages later), 1 column-layout mock; evidence: assertion-only; author: maintainer-own; cost: wall time only, between 14 minutes and roughly 2.5 hours per package for the 12 packages after the job walk; tokens and money not recorded for the redesign (only the later starting set's one real run counts its tokens). Agents rebuilt a video app's UI under rule tests and job walks; the owner approved the final layout, yet each use found gaps no test asked about.
+- **TUINaut**: [A keyboard agent's costs rank terminal-app tasks much as six programmers' do, and AI-built counterparts cost it more to interpret](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md) — study: 15 open-source terminal apps (file managers, database and Docker clients, a Redis browser and others) and 45 counterpart apps built by three coding agents from written specs; AI: build, simulate-user; measured: task-cost, function, judge-agreement, run-stability; checked against: people, checker, model; sample: 15 reference apps, 84 tasks, 6 participants (504 first attempts), 45 AI-built apps, 3,528 agent attempts (1,260 attempts on the originals in five setups, 2,268 attempts on built apps in three); evidence: shown-in-source; author: independent; cost: unstated. A DeepSeek agent's key and reasoning costs ranked 84 terminal tasks much as 6 programmers did, completion did not; agent-built apps cost more to interpret.
 - **Agentic audit**: [One browser agent per WCAG criterion finds more audit-reported barriers than axe-core or a single-pass model, and more unlisted ones](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md) — benchmark: saved copies of 24 pages from eleven scholarly publishing platforms, audited against 40 WCAG success criteria; AI: check; measured: accessibility, issue-coverage, cost; checked against: people; sample: 250 page-criterion pairs (78 reported failures, 172 pairs inferred to pass) on 24 pages; 40 criteria, 15 criteria with a reported failure; 9 compared runs in the main table, 4 later worker runs, 6 further batch model runs; evidence: shown-in-source; author: independent; cost: USD 6.38 to USD 74.52 per 250-pair workload, estimates (API-equivalent for the coding agents); the reference worker run has no usage record. Per-criterion agents found 67 of 78 barriers in expert audits (axe-core 28) at 56% precision; their lead was largest on keyboard failures.
+- **Design Theater**: [Five generative UI tools fell short on a quarter of their own design claims, and four built almost no interaction need their briefs implied](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md) — benchmark: homepages that five generative UI tools built in plain HTML, CSS and JavaScript from 24 scenario briefs, with the design reasoning each tool showed its user; AI: design, build; measured: function, sameness; checked against: people, checker; sample: 120 interfaces (five tools, 24 tasks, one run each); 48 principles scored per tool; 10 tool pairs per task for the sameness measures; evidence: shown-in-source; author: independent; cost: unstated. Raters checked 120 pages from five UI tools: about a quarter of stated design claims fell short, and four tools built almost no implied interaction needs.
 - **Concordia repair**: [Kimi K2.5 repairs 308 scraped pages; most improve, a quarter pass axe, and a retry loop adds cost but no fixes](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md) — study: static HTML of scraped real-world web pages (news, education, standards sites), checked for accessibility violations and then repaired; AI: check, change; measured: accessibility, issue-coverage, cost; checked against: checker; sample: 662 pages for detection (331 pages with violations, 331 corrected pages); 308 pages repaired by each of two strategies; 1 model, 1 run reported; evidence: shown-in-source; author: independent; cost: $4.92 for the single-pass repair of 308 pages and $7.50 for the agent loop, as reported; the code prices tokens at fixed GPT-4o-mini rates. Kimi K2.5 cut axe violations from 3.98 violations to 1.7 violations per page; a quarter of 308 pages came out clean; a retry loop cost 52% more, fixed no more.
 - **GitHub a11y agent**: [GitHub's accessibility agent reviews front-end pull requests with one reviewer and one fixer, and is told to refuse risky patterns](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md) — product: pull requests that change GitHub's front-end code, reviewed for WCAG issues by an agent that also answers accessibility questions in Copilot CLI and VS Code; AI: check, change; measured: accessibility; checked against: none; sample: 3,535 pull requests reviewed; evidence: assertion-only; author: seller-of-tool; cost: unstated. GitHub's pilot agent reviewed 3,535 pull requests at a 68% "resolution rate" it never defines; it hands complex code and risky widgets to people.
+- **SeoulTech design system**: [GPT-5 follows a design system more closely when it assembles pre-built components from a registry than when it reads style guides, by its own judging](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md) — study: six screens in use or in development at an unnamed organization (a login form, a dashboard layout and four dashboards), built in React and TypeScript to an undisclosed design system of 23 component types; AI: build, check; measured: consistency, cost, human-preference; checked against: model; sample: 6 screens covering 23 component types; three context setups, 3 runs per setup; 9 participants in a pilot; evidence: shown-in-source; author: independent; cost: $0.337 to $0.575 as labelled over the token bars of a figure; per what (screen or run) is not stated. Six screens built by GPT-5 met 95% of a design system's rules from a component registry, 71% with the whole style guide in the prompt; GPT-5 also judged.
 - **Anthropic harness**: [Anthropic adds a planner and a Playwright grading agent to Claude app builds; by the engineer's account the game maker works where a solo run broke, at over 20x the cost](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md) — product: web front ends from a one-line prompt, then two full-stack browser apps (a retro game maker and a music workstation) built by Claude agents; AI: design, build, check, judge; measured: function, cost; checked against: model; sample: 2 full-stack apps built with the harness and 1 solo run for comparison; front-end runs of 5 to 15 iterations each, number of runs unstated; evidence: assertion-only; author: seller-of-tool; cost: game maker $9 solo against $200 with the harness; music workstation $124.70 in tokens. A Claude grader clicking through each sprint filed bugs and the game played where a solo run broke; the grader needed tuning, missed bugs, cost over 20x.
 - **UW walkthrough**: [GPT-4 and Gemini walk two mobile apps more directly than people and flag fewer failure points until asked to rate confusion](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md) — study: two mobile apps, one for learning a language and one for booking trips, given to the models as screenshot sets, six tasks each; AI: simulate-user, judge; measured: task-cost, judge-agreement; checked against: people; sample: 10 participants; 16 LLM runs in study 1; 12 LLM runs in study 2 (3 per model per condition); 2 apps, 12 tasks; evidence: shown-in-source; author: independent; cost: unstated. LLM walkthroughs beat 10 people on app tasks yet raised 3 failure points to their 10; confusion ratings during the walk predicted where people doubted.
+- **TaskAudit**: [GPT-4o agents working Android screens through TalkBack catch 48 of 78 errors that show only in use, with far fewer false alarms than a rule-based crawler](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md) — benchmark: 54 screens of 14 Android apps, operated through the TalkBack screen reader; AI: check, simulate-user; measured: accessibility, issue-coverage, cost; checked against: people; sample: 54 screens of 14 apps; 475 interactions, 78 labelled errors; 292 tasks; component tests on 1,226 elements of 813 screens and 299 tasks on 36 screens; four tools compared; evidence: shown-in-source; author: independent; cost: about USD 0.61 per screen at August 2025 GPT-4o prices (280 k tokens of input, 16 k tokens of output), 1,129 seconds per screen on average. Agents doing tasks through TalkBack found 48 of 78 author-labelled interaction errors at 0.676 precision; the Groundhog crawler found 20 at 0.142.
 - **ArtifactsBench**: [ArtifactsBench has an LLM judge score generated web artifacts from screenshots and a checklist; the expert check covers a small subset](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-07-tencent-artifactsbench.md) — benchmark: self-contained web artifacts (games, SVG graphics, web apps, simulations, dashboards, management systems, small tools) generated by LLMs from one prompt each; AI: build, judge; measured: function, judge-agreement; checked against: people, model; sample: 1,825 queries; 33 models in the main table, 22 in the stable-judge table, 25 in the open-judge table; expert check on 280 queries from 6 models; 12 models compared with WebDev Arena; evidence: shown-in-source; author: seller-of-tool; cost: unstated. A Gemini judge scored answers to 1,825 web-artifact queries from screenshots and checklists; its 90.95% expert agreement rests on 280 queries from 6 models.
 - **UW heuristic review**: [GPT-4 heuristic reviews of two mobile apps cover more issues than five pooled experts but miss half the cross-screen ones](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md) — study: screenshots of two mobile apps, one for renting a flat and one for learning a language, four user tasks each, reviewed against Nielsen's 10 heuristics; AI: check; measured: issue-coverage, run-stability; checked against: people; sample: 2 apps, 8 tasks; 10 freelance UX experts (5 per app); five research assistants for the reference set; GPT-4 repeated on two accounts over 3 months; outputs from Claude 3.5 Sonnet and Gemini-1.5-pro (runs unstated); evidence: shown-in-source; author: independent; cost: unstated. GPT-4 covered 73% and 77% of known issues against 57% and 63% for five pooled UX experts, yet raised more non-issues and missed cross-screen problems.
 - **Brazil heuristic review**: [GPT-4o reviews 20 screenshots of a mining-data website against Nielsen's heuristics and finds a fifth of the experts' issues](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md) — study: a public Brazilian web platform of maps and charts on mineral research and production, given to the model as 20 screenshots and reviewed against Nielsen's 10 heuristics; AI: check; measured: issue-coverage; checked against: people; sample: 20 screenshots, one model run each; 66 issues from an earlier review by 3 experts; four researchers classified the model's issues; evidence: shown-in-source; author: independent; cost: unstated. From 20 screenshots GPT-4o raised 111 issues; 41 survived review, 14 of them among 66 expert issues (21.2%), and 27 were false positives.
+- **ScreenAudit**: [GPT-4o reading TalkBack's spoken output finds about twice the expert-found screen reader errors of Google's checker, and flags more clean elements](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md) — study: one screen from each of 14 popular Android apps, as the TalkBack screen reader announces it; AI: check; measured: accessibility, issue-coverage, run-stability; checked against: people; sample: 14 screens with 306 elements; 6 experts; 163 expert-found errors; 5 prompts, 4 repeat runs of one, 5 models; evidence: shown-in-source; author: independent; cost: unstated. GPT-4o reading TalkBack output found 62% of 163 expert-found errors on 14 Android screens over five prompts (Scanner 31%, axe 17%), with more false alarms.
 - **UCI code study**: [Qwen2.5-Coder and GPT-4o rewrite ten real websites with lower checker violation rates than the original code, but not on ARIA](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md) — study: UI files (HTML, JavaScript, CSS) of ten open-source project websites, regenerated block by block from model-written summaries and rendered; AI: build, check, change; measured: accessibility, contrast, function; checked against: checker; sample: 10 projects; 473 sampled UI files; 10 pages per project; 2 newer projects in a leakage check; 2 models; evidence: shown-in-source; author: independent; cost: unstated. Rewritten from summaries, model code had lower checker violation rates than human code; accessibility prompts rarely helped, a model-report fix loop mostly did.
 
 ## Interface checklist: measure before and after a change
@@ -359,9 +429,10 @@ headless render or the toolkit's own test driver).
 
 Cases named below, each by its label (all in [index.md](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/index.md)): [Agentic audit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md),
 [Anthropic harness](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md), [ArtifactsBench](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-07-tencent-artifactsbench.md), [Brazil heuristic review](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md), [Concordia repair](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md),
-[GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md), [UCI code study](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md), [UW heuristic review](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md), [UW walkthrough](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md), and the
-maintainer's own projects [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) (a web app) and [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) (a native desktop app),
-never independent evidence.
+[Design Theater](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md), [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md), [ScreenAudit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md) and [TaskAudit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md) (Android apps),
+[SeoulTech design system](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md), [TUINaut](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md) (terminal apps), [UCI code study](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md),
+[UW heuristic review](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md), [UW walkthrough](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md), and the maintainer's own projects [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) (a
+web app) and [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) (a native desktop app), never independent evidence.
 
 1. **Which jobs does the interface serve, and what does each cost today?**
    Check: for each job, the screens, clicks or key presses and fields typed by its shortest route
@@ -371,9 +442,12 @@ never independent evidence.
    Evidence: at [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) every agent-written rule test passed while jobs stayed long; its job
    walk became a test with a committed baseline, taken only after the first round of changes. In
    the [UW walkthrough](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md) models finished more tasks in fewer steps than people, so an agent's
-   newcomer count is a floor, not people's cost. At [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) the walk test passed a job whose
-   click left the keyboard focus off the terminal the person typed into next; the owner found it
-   in the first use.
+   newcomer count is a floor, not people's cost; on terminal apps at [TUINaut](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md) a keyboard agent
+   also pressed fewer keys than six programmers, yet ranked the tasks by cost much as they did.
+   There, apps that coding agents built from a spec passed most of the originals' end-state checks
+   and still cost an agent user more reasoning in every stack and setup. At [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) the walk
+   test passed a job whose click left the keyboard focus off the terminal the person typed into
+   next; the owner found it in the first use.
    Ask: which jobs do the docs, the navigation and the tests name, and does the owner know others?
    Trade-offs: a scripted walk costs set-up; a static count is a floor for multi-step flows. Not
    needed for a change that touches no job. A count that does not move can hide a gain or a loss
@@ -385,7 +459,7 @@ never independent evidence.
    focus after each step — our single case ([tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md)). Prevents: a job whose clicks all count
    and whose typing goes nowhere. Applied blindly: a focus check on steps no typing follows; record
    it only where the job goes on by typing.
-   Lessons: JOB-1, JOB-2, JOB-3, JOB-5, JOB-11, SIM-1.
+   Lessons: JOB-1, JOB-2, JOB-3, JOB-5, JOB-11, JOB-14, SIM-1.
 2. **Do the jobs finish, end to end, in the running interface, and do the pages say so?**
    Check: per job of question 1: whether a passing test drives it from start to finish (no test,
    a failing test, or one that does not run, by name); its last run against the real backend
@@ -406,7 +480,10 @@ never independent evidence.
    Evidence: in the [Anthropic harness](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md) a solo build looked finished while its core feature
    failed; a grading agent that drove the app against agreed criteria caught specific bugs. A
    build that passed its per-feature tests still kept a workflow the screen never explained (ours:
-   walk whole jobs after the grader passes). At [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) every job's walk passed on a demo
+   walk whole jobs after the grader passes). In [Design Theater](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md) briefs that only implied
+   status, undo or error recovery got almost none of them from four of five generative tools. At
+   [TUINaut](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md) a task counted as done only when checks of its end state (shell, files, screen)
+   passed, whoever acted. At [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md) every job's walk passed on a demo
    with a simulated engine; a change's first run for real failed twice and the queue called both
    failed jobs finished; the owner's expectations, checked line by line, held in 16 of 52 lines.
    Later there, labs drew other than a new video would three times, found by model readers and
@@ -443,7 +520,7 @@ never independent evidence.
    evidence. Applied blindly: a pair walk so long that nobody runs it (bound it as above, and say
    how long it takes), or a bounds test read as covering every size while it skips some (its count
    of what it leaves out is part of its result).
-   Lessons: BLD-1, BLD-8, BLD-13, JOB-1, JOB-8, JOB-9.
+   Lessons: BLD-1, BLD-8, BLD-13, BLD-27, JOB-1, JOB-8, JOB-9, JOB-15.
 3. **How many accessibility violations does an automated checker find, by page and by rule?**
    Check: a named rule checker's violations by page, rule and impact, on every page and state the
    jobs reach (running page; static route in the note), written to a baseline file; where the
@@ -458,8 +535,10 @@ never independent evidence.
    Ask: which checker and version does the project already run, and on which pages and states?
    Trade-offs: a checker sees only part of what fails (question 5), and a total can fall while one
    rule rises. Failures read from code without a checker run are listed apart, as candidates; each
-   is still a cost seen for the recommendation (How to run, step 7).
-   Lessons: ACC-2, ACC-3, ACC-4, ACC-13.
+   is still a cost seen for the recommendation (How to run, step 7). A count holds false alarms
+   too: on live Android apps a rule-based crawler raised far more than agents running the tasks
+   ([TaskAudit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md)).
+   Lessons: ACC-2, ACC-3, ACC-4, ACC-13, ACC-19.
 4. **How many text and control colour pairs fall below the contrast target, in each theme?**
    Check: first, what any contrast test the project runs checks (which colours as words and which as
    marks, at which ratio, in which themes); then the colour pairs below the WCAG contrast target,
@@ -490,8 +569,11 @@ never independent evidence.
    violation alike, and checkers miss ARIA meaning and keyboard use ([UCI code study](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md),
    [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md), [Agentic audit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-09-08-mishra-agentic-a11y-audit.md)). There, one browser agent per WCAG criterion found
    more of the expert-reported failures than axe-core and both keyboard traps the batch models
-   missed; its extra findings were never settled by a person. The [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md) keeps off
-   high-risk widgets. Rule tests leave gaps outside accessibility too: at [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md), with its
+   missed; its extra findings were never settled by a person. On Android, agents that ran the
+   tasks by way of a screen reader found errors that show only in use (unreachable, dead or silent
+   controls), which static checks mostly missed ([TaskAudit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md)), and a model reading the screen
+   reader's output found about twice the expert-listed errors of the platform's checker, with more
+   false alarms ([ScreenAudit](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md)). The [GitHub a11y agent](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md) keeps off high-risk widgets. Rule tests leave gaps outside accessibility too: at [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md), with its
    rule counts falling, a model's look at the rendered pages found a column that scrolled sideways,
    grey squares with no frame and a button far from its pair, which no rule test caught. At
    [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md), a desktop app, none of its 132 Settings controls could be reached by keyboard:
@@ -501,7 +583,7 @@ never independent evidence.
    them with a keyboard or a screen reader?
    Trade-offs: a scripted keyboard walk finds traps, not whether a screen-reader user understands
    the page.
-   Lessons: ACC-5, ACC-7, ACC-8, ACC-10, ACC-11, ACC-15.
+   Lessons: ACC-5, ACC-7, ACC-8, ACC-10, ACC-11, ACC-15, ACC-17, ACC-18.
 6. **How many controls does each page carry, and do the pages agree?**
    Check: per page, the interactive controls shown and those behind a fold, the style values and
    controls that bypass the design tokens and shared components, and the internal identifiers,
@@ -520,7 +602,10 @@ never independent evidence.
    way to the owner's own recent wishes; neither kind was counted in use. At [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) the
    decisions log showed no recorded ask for 8 of 27 labelled Settings items, and the current look,
    labelled "Today" (the builders' word for it beside the new ones), passed every count and meant
-   nothing to the owner when first used.
+   nothing to the owner when first used. At [SeoulTech design system](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md) a builder model met more of
+   a design system's rules when it installed checked components than when it read style guides,
+   judged by the same model from the code; the rules shown on its sample card are mostly sizes and
+   colours, which a script reads from the rendered page (ours: count those by script, not by a model).
    Ask: which job does each control serve, and which serve no job the owner listed? Is a fixed
    suggestion ever picked? Does a decisions log record who asked for each control?
    Trade-offs: fewer controls can cost a job more clicks, and a fold hides a control from
@@ -531,7 +616,7 @@ never independent evidence.
    Applied blindly: "no recorded ask" read as a reason to remove; it never is by itself: it puts
    the control among the questions for the owner (in question 11's list when a redesign is
    planned), and the owner decides (a log can miss an ask made aloud).
-   Lessons: JOB-4, JOB-6.
+   Lessons: JOB-4, JOB-6, BLD-25, JDG-15.
 7. **Where a model rates, reviews or grades the interface, was it checked against people?**
    Check: for each place a model scores, reviews or grades the interface, the set of items both it
    and people rated: its size, their agreement, and the judge version it was measured on.
@@ -540,21 +625,29 @@ never independent evidence.
    [UW heuristic review](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md) and [Brazil heuristic review](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md) split on a model's coverage of expert
    issues (above pooled experts in one, a fifth in the other); both saw non-issues raised and
    cross-screen problems missed. In the [Anthropic harness](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md) the builder rated its own work too
-   kindly, and its QA agent argued real bugs away until tuned on logs.
+   kindly, and its QA agent argued real bugs away until tuned on logs. At
+   [SeoulTech design system](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md) the model that built the screens also judged their rule
+   compliance, and no person or script checked a verdict.
    Ask: who acts on the model's findings, and has a person ever rated the same items?
-   Trade-offs: people's ratings cost their time; a small shared set is a start. Where no model
+   Trade-offs: people's ratings cost their time; a small shared set is a start. Where the judged
+   rules are values a script can measure on the rendered page (sizes, colours), the script is a
+   cheaper reference for that part than people (ours). Where no model
    reviews the interface, a model review of the running screens against a named heuristic set is a
    cheap check to add (ours), if a person sorts its non-issues and problems that span screens are
    walked apart (JDG-9, JDG-10).
-   Lessons: JDG-1, JDG-2, JDG-3, JDG-4, JDG-5, JDG-6, JDG-7, JDG-9, JDG-10, JDG-11, JDG-13.
+   Lessons: JDG-1, JDG-2, JDG-3, JDG-4, JDG-5, JDG-6, JDG-7, JDG-9, JDG-10, JDG-11, JDG-13, JDG-15.
 8. **Where a model walks the interface as a user, how far do its runs agree, and with people?**
    Check: for each agent walk used as usability evidence, the runs per setup, how far repeat runs
-   agree, and whether its steps were ever compared with people's on the same tasks; where the
-   project also ships a command line, whether it counts as the interface here, with the reason.
+   agree, and whether its steps and success were ever compared with people's on the same tasks,
+   task by task and not only in total; where the project also ships a command line, whether it
+   counts as the interface here, with the reason.
    Evidence: in the [UW walkthrough](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-12-03-uw-synthetic-cognitive-walkthrough.md) models finished more tasks, in fewer steps, than people and
    voiced far fewer doubts until asked to rate confusion per screen; screens rated one at a time,
-   without the walk's history, gave weak ratings that changed between runs. Measuring how far runs
-   agree is ours. At [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) a model check drove the product's command line through its
+   without the walk's history, gave weak ratings that changed between runs. On terminal apps at
+   [TUINaut](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md) a keyboard agent's success came close to six programmers' in total but matched
+   theirs poorly task by task, while its key and reasoning costs ranked the tasks much as their keys
+   and time did; richer screen formats gave no steady gain, and changing the setup moved its
+   absolute costs. Measuring how far runs agree is ours. At [tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md) a model check drove the product's command line through its
    skills; the review's brief had left the command line out, and nothing in the checklist said
    whether it counted.
    Ask: what decisions rest on the simulated walk, and could people walk the same tasks once?
@@ -563,7 +656,7 @@ never independent evidence.
    ([tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md)). Prevents: a review whose scope nobody chose. Applied blindly: a command line
    people use for their jobs left out because the review began with the windows (unsure: ask the
    owner; default, it counts when people type it to do their jobs).
-   Lessons: SIM-1, SIM-2, SIM-3, SIM-4, JOB-3.
+   Lessons: SIM-1, SIM-2, SIM-3, SIM-4, SIM-5, SIM-6, JOB-3.
 9. **How do agents here build, fix and check interface work?**
    Check: which items of the build loop the project has, and which something enforces (the list
    is in the note): checker failures fed back by name, a check apart from the builder, a retry
@@ -587,7 +680,8 @@ never independent evidence.
    owner saw the detail page of another sketch, that build held. There, "different themes like
    pixelate" drew five pixel looks only, and the owner asked again for themes of other kinds;
    choice pages that measured their own drawings on load caught wrong counts before the owner
-   saw them.
+   saw them. In [Design Theater](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md) people rating the pages found many of five generative tools'
+   concrete claims about their own design not fully built, claims about interaction most.
    Ask: what does a run cost, and what stops a loop that is not converging? Which decisions went
    to a person this month, on what pages, and what did each build cost that a sample would have
    tested first?
@@ -610,14 +704,18 @@ never independent evidence.
    case ([tallyterm](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-21-tallyterm-interface-redesign.md)). Prevents: a review that breaks the rules of the project it measures.
    Applied blindly: the counts dropped instead of taken from another source (name the source
    used, marked "recorded").
-   Lessons: BLD-2, BLD-3, BLD-4, BLD-5, BLD-6, BLD-7, BLD-12, BLD-14, ACC-14.
+   Lessons: BLD-2, BLD-3, BLD-4, BLD-5, BLD-6, BLD-7, BLD-12, BLD-14, BLD-26, ACC-14.
 10. **Which counts may not rise, and does anything stop them rising?**
     Check: for each count of questions 1 to 6, whether a test the project reruns on every change
-    fails when it rises above a committed baseline, and who may raise that baseline; the job walk
-    of question 1 is kept as such a test.
+    fails when it rises above a committed baseline, and who may raise that baseline; whether that
+    test fails, or prints how many, when it reads fewer of the pages or views the jobs reach than
+    it should; the job walk of question 1 is kept as such a test.
     Evidence: [studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md)'s job walk is a test that fails when a job cannot finish or a count
     goes above its committed baseline, taken after the first round; through the redesign's build
-    no line rose but one, where the job gained a step its mock planned. Fixes that lower a total
+    no line rose but one, where the job gained a step its mock planned. Later there a new frame
+    left every column view out of the rule tests, whose counts held or fell that night, until a package fixed it,
+    while they read none of those views; once an unread page failed the test, its first full reading found 205
+    problems. Fixes that lower a total
     can raise single rules ([Concordia repair](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md), [UCI code study](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md)). Gating every count, not
     only jobs, is ours.
     Ask: who may raise a baseline here, and does anything outside the agent's reach review it?
@@ -626,8 +724,11 @@ never independent evidence.
     Provenance: no count past its baseline — our single case ([studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md): held through one
     build); gating every count is our guess. Prevents: a fix that lowers one count while another rises
     unseen. Applied blindly: a control, job or check removed or hidden to make the number hold; a
-    rise a change needs is listed with the job it serves, for the owner to accept.
-    Lessons: JOB-2, JOB-5, ACC-3, ACC-4.
+    rise a change needs is listed with the job it serves, for the owner to accept. A test that
+    fails on pages it should read and cannot — our single case ([studio-go](https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-11-14-studio-go-interface-redesign.md)). Prevents: a count
+    that falls because fewer pages were read. Applied blindly: a test made to fail on pages no
+    job reaches; it covers the pages and views the jobs of question 1 reach.
+    Lessons: JOB-2, JOB-5, ACC-3, ACC-4, BLD-24.
 11. **Before a redesign deletes, replaces or rebuilds a page, what would the user lose?**
     Check: per job, each thing the old pages show or let the user do, inside a page as well as by
     route, marked kept, moved (to where) or removed in the new design, a replacement that shows or
@@ -722,7 +823,12 @@ a due date. In a read-only run, write no file: the report's Baselines section st
 [Anthropic harness]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-03-24-anthropic-harness-design.md
 [ArtifactsBench]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-07-tencent-artifactsbench.md
 [Concordia repair]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-26-concordia-llm-accessibility-repair.md
+[Design Theater]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-07-24-northeastern-design-theater.md
 [GitHub a11y agent]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-05-15-github-accessibility-agent.md
+[ScreenAudit]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-04-02-uw-screenaudit.md
+[SeoulTech design system]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-04-13-seoultech-design-system-compliance.md
+[TaskAudit]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-10-14-uw-taskaudit.md
+[TUINaut]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2026-10-04-hit-tui-interaction-cost.md
 [UW heuristic review]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-07-03-uw-synthetic-heuristic-evaluation.md
 [Brazil heuristic review]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md
 [UCI code study]: https://raw.githubusercontent.com/ntroccoli/ai-interfaces/main/cases/2025-03-20-uci-human-or-llm-accessible-code.md

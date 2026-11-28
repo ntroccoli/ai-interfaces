@@ -25,9 +25,10 @@ headless render or the toolkit's own test driver).
 
 Cases named below, each by its label (all in [index.md](index.md)): [Agentic audit][],
 [Anthropic harness][], [ArtifactsBench][], [Brazil heuristic review][], [Concordia repair][],
-[GitHub a11y agent][], [UCI code study][], [UW heuristic review][], [UW walkthrough][], and the
-maintainer's own projects [studio-go][] (a web app) and [tallyterm][] (a native desktop app),
-never independent evidence.
+[Design Theater][], [GitHub a11y agent][], [ScreenAudit][] and [TaskAudit][] (Android apps),
+[SeoulTech design system][], [TUINaut][] (terminal apps), [UCI code study][],
+[UW heuristic review][], [UW walkthrough][], and the maintainer's own projects [studio-go][] (a
+web app) and [tallyterm][] (a native desktop app), never independent evidence.
 
 1. **Which jobs does the interface serve, and what does each cost today?**
    Check: for each job, the screens, clicks or key presses and fields typed by its shortest route
@@ -37,9 +38,12 @@ never independent evidence.
    Evidence: at [studio-go][] every agent-written rule test passed while jobs stayed long; its job
    walk became a test with a committed baseline, taken only after the first round of changes. In
    the [UW walkthrough][] models finished more tasks in fewer steps than people, so an agent's
-   newcomer count is a floor, not people's cost. At [tallyterm][] the walk test passed a job whose
-   click left the keyboard focus off the terminal the person typed into next; the owner found it
-   in the first use.
+   newcomer count is a floor, not people's cost; on terminal apps at [TUINaut][] a keyboard agent
+   also pressed fewer keys than six programmers, yet ranked the tasks by cost much as they did.
+   There, apps that coding agents built from a spec passed most of the originals' end-state checks
+   and still cost an agent user more reasoning in every stack and setup. At [tallyterm][] the walk
+   test passed a job whose click left the keyboard focus off the terminal the person typed into
+   next; the owner found it in the first use.
    Ask: which jobs do the docs, the navigation and the tests name, and does the owner know others?
    Trade-offs: a scripted walk costs set-up; a static count is a floor for multi-step flows. Not
    needed for a change that touches no job. A count that does not move can hide a gain or a loss
@@ -51,7 +55,7 @@ never independent evidence.
    focus after each step — our single case ([tallyterm][]). Prevents: a job whose clicks all count
    and whose typing goes nowhere. Applied blindly: a focus check on steps no typing follows; record
    it only where the job goes on by typing.
-   Lessons: JOB-1, JOB-2, JOB-3, JOB-5, JOB-11, SIM-1.
+   Lessons: JOB-1, JOB-2, JOB-3, JOB-5, JOB-11, JOB-14, SIM-1.
 2. **Do the jobs finish, end to end, in the running interface, and do the pages say so?**
    Check: per job of question 1: whether a passing test drives it from start to finish (no test,
    a failing test, or one that does not run, by name); its last run against the real backend
@@ -72,7 +76,10 @@ never independent evidence.
    Evidence: in the [Anthropic harness][] a solo build looked finished while its core feature
    failed; a grading agent that drove the app against agreed criteria caught specific bugs. A
    build that passed its per-feature tests still kept a workflow the screen never explained (ours:
-   walk whole jobs after the grader passes). At [studio-go][] every job's walk passed on a demo
+   walk whole jobs after the grader passes). In [Design Theater][] briefs that only implied
+   status, undo or error recovery got almost none of them from four of five generative tools. At
+   [TUINaut][] a task counted as done only when checks of its end state (shell, files, screen)
+   passed, whoever acted. At [studio-go][] every job's walk passed on a demo
    with a simulated engine; a change's first run for real failed twice and the queue called both
    failed jobs finished; the owner's expectations, checked line by line, held in 16 of 52 lines.
    Later there, labs drew other than a new video would three times, found by model readers and
@@ -109,7 +116,7 @@ never independent evidence.
    evidence. Applied blindly: a pair walk so long that nobody runs it (bound it as above, and say
    how long it takes), or a bounds test read as covering every size while it skips some (its count
    of what it leaves out is part of its result).
-   Lessons: BLD-1, BLD-8, BLD-13, JOB-1, JOB-8, JOB-9.
+   Lessons: BLD-1, BLD-8, BLD-13, BLD-27, JOB-1, JOB-8, JOB-9, JOB-15.
 3. **How many accessibility violations does an automated checker find, by page and by rule?**
    Check: a named rule checker's violations by page, rule and impact, on every page and state the
    jobs reach (running page; static route in the note), written to a baseline file; where the
@@ -124,8 +131,10 @@ never independent evidence.
    Ask: which checker and version does the project already run, and on which pages and states?
    Trade-offs: a checker sees only part of what fails (question 5), and a total can fall while one
    rule rises. Failures read from code without a checker run are listed apart, as candidates; each
-   is still a cost seen for the recommendation (How to run, step 7).
-   Lessons: ACC-2, ACC-3, ACC-4, ACC-13.
+   is still a cost seen for the recommendation (How to run, step 7). A count holds false alarms
+   too: on live Android apps a rule-based crawler raised far more than agents running the tasks
+   ([TaskAudit][]).
+   Lessons: ACC-2, ACC-3, ACC-4, ACC-13, ACC-19.
 4. **How many text and control colour pairs fall below the contrast target, in each theme?**
    Check: first, what any contrast test the project runs checks (which colours as words and which as
    marks, at which ratio, in which themes); then the colour pairs below the WCAG contrast target,
@@ -156,8 +165,11 @@ never independent evidence.
    violation alike, and checkers miss ARIA meaning and keyboard use ([UCI code study][],
    [GitHub a11y agent][], [Agentic audit][]). There, one browser agent per WCAG criterion found
    more of the expert-reported failures than axe-core and both keyboard traps the batch models
-   missed; its extra findings were never settled by a person. The [GitHub a11y agent][] keeps off
-   high-risk widgets. Rule tests leave gaps outside accessibility too: at [studio-go][], with its
+   missed; its extra findings were never settled by a person. On Android, agents that ran the
+   tasks by way of a screen reader found errors that show only in use (unreachable, dead or silent
+   controls), which static checks mostly missed ([TaskAudit][]), and a model reading the screen
+   reader's output found about twice the expert-listed errors of the platform's checker, with more
+   false alarms ([ScreenAudit][]). The [GitHub a11y agent][] keeps off high-risk widgets. Rule tests leave gaps outside accessibility too: at [studio-go][], with its
    rule counts falling, a model's look at the rendered pages found a column that scrolled sideways,
    grey squares with no frame and a button far from its pair, which no rule test caught. At
    [tallyterm][], a desktop app, none of its 132 Settings controls could be reached by keyboard:
@@ -167,7 +179,7 @@ never independent evidence.
    them with a keyboard or a screen reader?
    Trade-offs: a scripted keyboard walk finds traps, not whether a screen-reader user understands
    the page.
-   Lessons: ACC-5, ACC-7, ACC-8, ACC-10, ACC-11, ACC-15.
+   Lessons: ACC-5, ACC-7, ACC-8, ACC-10, ACC-11, ACC-15, ACC-17, ACC-18.
 6. **How many controls does each page carry, and do the pages agree?**
    Check: per page, the interactive controls shown and those behind a fold, the style values and
    controls that bypass the design tokens and shared components, and the internal identifiers,
@@ -186,7 +198,10 @@ never independent evidence.
    way to the owner's own recent wishes; neither kind was counted in use. At [tallyterm][] the
    decisions log showed no recorded ask for 8 of 27 labelled Settings items, and the current look,
    labelled "Today" (the builders' word for it beside the new ones), passed every count and meant
-   nothing to the owner when first used.
+   nothing to the owner when first used. At [SeoulTech design system][] a builder model met more of
+   a design system's rules when it installed checked components than when it read style guides,
+   judged by the same model from the code; the rules shown on its sample card are mostly sizes and
+   colours, which a script reads from the rendered page (ours: count those by script, not by a model).
    Ask: which job does each control serve, and which serve no job the owner listed? Is a fixed
    suggestion ever picked? Does a decisions log record who asked for each control?
    Trade-offs: fewer controls can cost a job more clicks, and a fold hides a control from
@@ -197,7 +212,7 @@ never independent evidence.
    Applied blindly: "no recorded ask" read as a reason to remove; it never is by itself: it puts
    the control among the questions for the owner (in question 11's list when a redesign is
    planned), and the owner decides (a log can miss an ask made aloud).
-   Lessons: JOB-4, JOB-6.
+   Lessons: JOB-4, JOB-6, BLD-25, JDG-15.
 7. **Where a model rates, reviews or grades the interface, was it checked against people?**
    Check: for each place a model scores, reviews or grades the interface, the set of items both it
    and people rated: its size, their agreement, and the judge version it was measured on.
@@ -206,21 +221,29 @@ never independent evidence.
    [UW heuristic review][] and [Brazil heuristic review][] split on a model's coverage of expert
    issues (above pooled experts in one, a fifth in the other); both saw non-issues raised and
    cross-screen problems missed. In the [Anthropic harness][] the builder rated its own work too
-   kindly, and its QA agent argued real bugs away until tuned on logs.
+   kindly, and its QA agent argued real bugs away until tuned on logs. At
+   [SeoulTech design system][] the model that built the screens also judged their rule
+   compliance, and no person or script checked a verdict.
    Ask: who acts on the model's findings, and has a person ever rated the same items?
-   Trade-offs: people's ratings cost their time; a small shared set is a start. Where no model
+   Trade-offs: people's ratings cost their time; a small shared set is a start. Where the judged
+   rules are values a script can measure on the rendered page (sizes, colours), the script is a
+   cheaper reference for that part than people (ours). Where no model
    reviews the interface, a model review of the running screens against a named heuristic set is a
    cheap check to add (ours), if a person sorts its non-issues and problems that span screens are
    walked apart (JDG-9, JDG-10).
-   Lessons: JDG-1, JDG-2, JDG-3, JDG-4, JDG-5, JDG-6, JDG-7, JDG-9, JDG-10, JDG-11, JDG-13.
+   Lessons: JDG-1, JDG-2, JDG-3, JDG-4, JDG-5, JDG-6, JDG-7, JDG-9, JDG-10, JDG-11, JDG-13, JDG-15.
 8. **Where a model walks the interface as a user, how far do its runs agree, and with people?**
    Check: for each agent walk used as usability evidence, the runs per setup, how far repeat runs
-   agree, and whether its steps were ever compared with people's on the same tasks; where the
-   project also ships a command line, whether it counts as the interface here, with the reason.
+   agree, and whether its steps and success were ever compared with people's on the same tasks,
+   task by task and not only in total; where the project also ships a command line, whether it
+   counts as the interface here, with the reason.
    Evidence: in the [UW walkthrough][] models finished more tasks, in fewer steps, than people and
    voiced far fewer doubts until asked to rate confusion per screen; screens rated one at a time,
-   without the walk's history, gave weak ratings that changed between runs. Measuring how far runs
-   agree is ours. At [tallyterm][] a model check drove the product's command line through its
+   without the walk's history, gave weak ratings that changed between runs. On terminal apps at
+   [TUINaut][] a keyboard agent's success came close to six programmers' in total but matched
+   theirs poorly task by task, while its key and reasoning costs ranked the tasks much as their keys
+   and time did; richer screen formats gave no steady gain, and changing the setup moved its
+   absolute costs. Measuring how far runs agree is ours. At [tallyterm][] a model check drove the product's command line through its
    skills; the review's brief had left the command line out, and nothing in the checklist said
    whether it counted.
    Ask: what decisions rest on the simulated walk, and could people walk the same tasks once?
@@ -229,7 +252,7 @@ never independent evidence.
    ([tallyterm][]). Prevents: a review whose scope nobody chose. Applied blindly: a command line
    people use for their jobs left out because the review began with the windows (unsure: ask the
    owner; default, it counts when people type it to do their jobs).
-   Lessons: SIM-1, SIM-2, SIM-3, SIM-4, JOB-3.
+   Lessons: SIM-1, SIM-2, SIM-3, SIM-4, SIM-5, SIM-6, JOB-3.
 9. **How do agents here build, fix and check interface work?**
    Check: which items of the build loop the project has, and which something enforces (the list
    is in the note): checker failures fed back by name, a check apart from the builder, a retry
@@ -253,7 +276,8 @@ never independent evidence.
    owner saw the detail page of another sketch, that build held. There, "different themes like
    pixelate" drew five pixel looks only, and the owner asked again for themes of other kinds;
    choice pages that measured their own drawings on load caught wrong counts before the owner
-   saw them.
+   saw them. In [Design Theater][] people rating the pages found many of five generative tools'
+   concrete claims about their own design not fully built, claims about interaction most.
    Ask: what does a run cost, and what stops a loop that is not converging? Which decisions went
    to a person this month, on what pages, and what did each build cost that a sample would have
    tested first?
@@ -276,14 +300,18 @@ never independent evidence.
    case ([tallyterm][]). Prevents: a review that breaks the rules of the project it measures.
    Applied blindly: the counts dropped instead of taken from another source (name the source
    used, marked "recorded").
-   Lessons: BLD-2, BLD-3, BLD-4, BLD-5, BLD-6, BLD-7, BLD-12, BLD-14, ACC-14.
+   Lessons: BLD-2, BLD-3, BLD-4, BLD-5, BLD-6, BLD-7, BLD-12, BLD-14, BLD-26, ACC-14.
 10. **Which counts may not rise, and does anything stop them rising?**
     Check: for each count of questions 1 to 6, whether a test the project reruns on every change
-    fails when it rises above a committed baseline, and who may raise that baseline; the job walk
-    of question 1 is kept as such a test.
+    fails when it rises above a committed baseline, and who may raise that baseline; whether that
+    test fails, or prints how many, when it reads fewer of the pages or views the jobs reach than
+    it should; the job walk of question 1 is kept as such a test.
     Evidence: [studio-go][]'s job walk is a test that fails when a job cannot finish or a count
     goes above its committed baseline, taken after the first round; through the redesign's build
-    no line rose but one, where the job gained a step its mock planned. Fixes that lower a total
+    no line rose but one, where the job gained a step its mock planned. Later there a new frame
+    left every column view out of the rule tests, whose counts held or fell that night, until a package fixed it,
+    while they read none of those views; once an unread page failed the test, its first full reading found 205
+    problems. Fixes that lower a total
     can raise single rules ([Concordia repair][], [UCI code study][]). Gating every count, not
     only jobs, is ours.
     Ask: who may raise a baseline here, and does anything outside the agent's reach review it?
@@ -292,8 +320,11 @@ never independent evidence.
     Provenance: no count past its baseline — our single case ([studio-go][]: held through one
     build); gating every count is our guess. Prevents: a fix that lowers one count while another rises
     unseen. Applied blindly: a control, job or check removed or hidden to make the number hold; a
-    rise a change needs is listed with the job it serves, for the owner to accept.
-    Lessons: JOB-2, JOB-5, ACC-3, ACC-4.
+    rise a change needs is listed with the job it serves, for the owner to accept. A test that
+    fails on pages it should read and cannot — our single case ([studio-go][]). Prevents: a count
+    that falls because fewer pages were read. Applied blindly: a test made to fail on pages no
+    job reaches; it covers the pages and views the jobs of question 1 reach.
+    Lessons: JOB-2, JOB-5, ACC-3, ACC-4, BLD-24.
 11. **Before a redesign deletes, replaces or rebuilds a page, what would the user lose?**
     Check: per job, each thing the old pages show or let the user do, inside a page as well as by
     route, marked kept, moved (to where) or removed in the new design, a replacement that shows or
@@ -388,7 +419,12 @@ a due date. In a read-only run, write no file: the report's Baselines section st
 [Anthropic harness]: cases/2026-03-24-anthropic-harness-design.md
 [ArtifactsBench]: cases/2025-07-07-tencent-artifactsbench.md
 [Concordia repair]: cases/2026-05-26-concordia-llm-accessibility-repair.md
+[Design Theater]: cases/2026-07-24-northeastern-design-theater.md
 [GitHub a11y agent]: cases/2026-05-15-github-accessibility-agent.md
+[ScreenAudit]: cases/2025-04-02-uw-screenaudit.md
+[SeoulTech design system]: cases/2026-04-13-seoultech-design-system-compliance.md
+[TaskAudit]: cases/2025-10-14-uw-taskaudit.md
+[TUINaut]: cases/2026-10-04-hit-tui-interaction-cost.md
 [UW heuristic review]: cases/2025-07-03-uw-synthetic-heuristic-evaluation.md
 [Brazil heuristic review]: cases/2025-06-19-unespar-gpt4o-heuristic-evaluation.md
 [UCI code study]: cases/2025-03-20-uci-human-or-llm-accessible-code.md

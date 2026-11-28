@@ -12,12 +12,13 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 
 | Aspect | Prefix | Lessons | stated | ours | model yes | partly | no | people yes | partly | checker | model | none |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Build loops](build-loops.md) | BLD | 23 | 18 | 5 | 3 | 10 | 10 | 0 | 0 | 8 | 3 | 12 |
-| [Accessibility](accessibility.md) | ACC | 16 | 14 | 2 | 8 | 3 | 5 | 4 | 2 | 7 | 0 | 3 |
-| [Model judges](model-judges.md) | JDG | 14 | 10 | 4 | 9 | 5 | 0 | 9 | 1 | 0 | 1 | 3 |
-| [Simulated users](simulated-users.md) | SIM | 4 | 3 | 1 | 2 | 2 | 0 | 3 | 1 | 0 | 0 | 0 |
-| [Measuring jobs](measuring-jobs.md) | JOB | 13 | 6 | 7 | 1 | 4 | 8 | 0 | 1 | 4 | 2 | 6 |
-| **All** | | 70 | 51 | 19 | 23 | 24 | 23 | 16 | 5 | 19 | 6 | 24 |
+| [Build loops](build-loops.md) | BLD | 27 | 22 | 5 | 5 | 11 | 11 | 2 | 0 | 9 | 4 | 12 |
+| [Accessibility](accessibility.md) | ACC | 20 | 18 | 2 | 11 | 4 | 5 | 7 | 3 | 7 | 0 | 3 |
+| [Model judges](model-judges.md) | JDG | 15 | 10 | 5 | 9 | 6 | 0 | 9 | 1 | 0 | 2 | 3 |
+| [Simulated users](simulated-users.md) | SIM | 6 | 5 | 1 | 3 | 3 | 0 | 4 | 2 | 0 | 0 | 0 |
+| [Measuring jobs](measuring-jobs.md) | JOB | 15 | 8 | 7 | 2 | 4 | 9 | 0 | 1 | 5 | 4 | 5 |
+| [Visual design](visual-design.md) | VIS | 2 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+| **All** | | 85 | 64 | 21 | 31 | 28 | 26 | 22 | 7 | 22 | 10 | 24 |
 
 "Model" counts the "Depends on model ability" tag; "people" the "Checked against people" tag.
 
@@ -27,6 +28,9 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 
 - **ACC-1** ([Accessibility](accessibility.md)) Code models writing pages without being asked for accessibility handle basic rules such as contrast and alt text better than the human code they replaced, and do worse on ARIA.
 - **ACC-2** ([Accessibility](accessibility.md)) Asking a model for accessible code, with rules, examples or a self-review, almost never beat the plain prompt; the broad instructions added attributes that broke other rules.
+- **ACC-17** ([Accessibility](accessibility.md)) A model reading a screen reader's announcements found about twice the expert-listed errors the platform's rule checker found, yet wrongly flagged more of the elements experts found clean.
+- **ACC-18** ([Accessibility](accessibility.md)) Errors that appear only when a control is used through a screen reader (unreachable, dead or silent controls, cluttered focus) were found by an agent operating it; static checks caught few.
+- **ACC-20** ([Accessibility](accessibility.md)) Reading screen reader output, a model found more errors with general guidance plus an instruction to weigh neighbouring elements; a WCAG-based prompt did not differ significantly from the plain one.
 - **JDG-2** ([Model judges](model-judges.md)) A judge of generated pages agreed with experts more often when it saw screenshots of the rendered page and the code together than with either alone.
 - **JDG-7** ([Model judges](model-judges.md)) Reviewing app screenshots against usability heuristics, one model covered more of the known issues than a single expert or a pool of five experts.
 - **JDG-8** ([Model judges](model-judges.md)) Reviewing still screens, a model found fewer of the experts' problems on user control in both studies, and in one study few on efficiency and memory load; keep people on those.
@@ -43,23 +47,27 @@ Families group the model names the cases give by maker, line and major version (
 
 | Model family | Names in the cases | Newest case | Lessons (model ability yes or partly), by the family's role |
 | --- | --- | --- | --- |
-| Claude Opus 5.x | Opus 5.5; Claude Opus 5 | 2026-11-21 | 15: design/build/change/check: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; design/build/change/check/judge: BLD-19, BLD-21, JDG-14; check: ACC-7, ACC-8, ACC-9, ACC-10 |
+| Claude Opus 5.x | Opus 5.5; Claude-Opus-5; Claude Opus 5 | 2026-11-21 | 19: design/build/change/check: BLD-8, BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; design/build/change/check/judge: BLD-19, BLD-21, JDG-14; check: ACC-7, ACC-8, ACC-9, ACC-10; build: SIM-5, SIM-6, JOB-14 |
 | Claude Sonnet (version unstated) | Sonnet | 2026-11-21 | 3: check: BLD-19, BLD-21, JDG-14 |
-| Claude Fable 5.x | Fable 5.2 | 2026-11-14 | 8: design/check/simulate-user: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10 |
-| Claude Sonnet 5.x | Sonnet 5.5; Claude Sonnet 5 | 2026-11-14 | 12: build/change/check: BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; check: ACC-7, ACC-8, ACC-9, ACC-10 |
+| Claude Fable 5.x | Fable 5.2 | 2026-11-14 | 9: design/check/simulate-user: BLD-8, BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10 |
+| Claude Sonnet 5.x | Sonnet 5.5; Claude Sonnet 5 | 2026-11-14 | 13: build/change/check: BLD-8, BLD-10, BLD-11, BLD-14, JOB-3, JOB-4, JOB-6, JOB-8, JOB-10; check: ACC-7, ACC-8, ACC-9, ACC-10 |
+| DeepSeek 4.x | deepseek-v4-pro; deepseek-v4-flash; deepseek-v4-flash-vision-exp; DeepSeek-V4-Pro | 2026-10-04 | 4: build/simulate-user: SIM-5, SIM-6, JOB-3, JOB-14 |
+| GPT-5.x | GPT-5.6-Sol; GPT-5.5; GPT-5 Thinking; GPT-5 | 2026-10-04 | 17: build/check: BLD-25, JDG-15; design/build: BLD-26, BLD-27, VIS-1; check: ACC-7, ACC-8, ACC-9, ACC-10; build: JDG-1, JDG-2, JDG-3, JDG-4, SIM-5, SIM-6, JOB-3, JOB-14 |
 | Gemini 3.x; Gemma 4.x; GLM 5.x | Gemini 3.1 Pro; Gemini 3.5 Flash; Gemma 4 (31B); GLM-5.2 | 2026-09-08 | 4: check: ACC-7, ACC-8, ACC-9, ACC-10 |
-| GPT-5.x | GPT-5.5; GPT-5 | 2026-09-08 | 8: check: ACC-7, ACC-8, ACC-9, ACC-10; build: JDG-1, JDG-2, JDG-3, JDG-4 |
 | Kimi K2.x | Kimi K2.6; Kimi K2.5 | 2026-09-08 | 8: change/check: BLD-3, ACC-3, ACC-4, ACC-6; check: ACC-7, ACC-8, ACC-9, ACC-10 |
 | Qwen 3.x | Qwen3.5 (397B); Qwen3-32B-Instruct | 2026-09-08 | 8: check: ACC-7, ACC-8, ACC-9, ACC-10; judge: JDG-1, JDG-2, JDG-3, JDG-4 |
+| Claude Haiku 4.x | Claude Haiku 4.5 | 2026-07-24 | 3: design/build: BLD-26, BLD-27, VIS-1 |
+| Claude Sonnet 4.x | Claude Sonnet 4.5; Claude 4.0-Sonnet | 2026-07-24 | 7: design/build: BLD-26, BLD-27, VIS-1; build: JDG-1, JDG-2, JDG-3, JDG-4 |
+| Gemini 2.x | Gemini 2.5 Pro; Gemini-2.5-pro; Gemini-2.5-Pro-0506; Gemini-2.5-Pro; Gemini-2.5-Pro-0605 | 2026-07-24 | 12: design/build: BLD-26, BLD-27, VIS-1; build/judge/simulate-user: JDG-1; build/judge: JDG-2, JDG-3, JDG-4; judge/simulate-user: SIM-1, SIM-2, SIM-3, SIM-4, JOB-3 |
 | Claude Opus 4.x | Claude Opus 4.5; Opus 4.6; Claude-opus-4-1 | 2026-03-24 | 11: design/build/check/judge: BLD-1, BLD-5, BLD-6, BLD-7, BLD-8, JDG-5, JDG-6; build: JDG-1, JDG-2, JDG-3, JDG-4 |
-| Gemini 2.x | Gemini-2.5-pro; Gemini-2.5-Pro-0506; Gemini-2.5-Pro; Gemini-2.5-Pro-0605 | 2025-12-03 | 9: build/judge/simulate-user: JDG-1; build/judge: JDG-2, JDG-3, JDG-4; judge/simulate-user: SIM-1, SIM-2, SIM-3, SIM-4, JOB-3 |
 | GPT-4.x | GPT-4 | 2025-12-03 | 13: check/judge/simulate-user: JDG-1; check: JDG-3, JDG-7, JDG-8, JDG-9, JDG-10, JDG-11, JDG-12; judge/simulate-user: SIM-1, SIM-2, SIM-3, SIM-4, JOB-3 |
-| Claude Sonnet 4.x; DeepSeek (version unstated); OpenAI o3; Seed (version unstated) | Claude 4.0-Sonnet; DeepSeek-distill-qwen-32B; DeepSeek-R1-0528; OpenAI-o3-mini; Seed-thinking-1.5 | 2025-07-07 | 4: build: JDG-1, JDG-2, JDG-3, JDG-4 |
+| GPT-4o | GPT-4o; gpt-4o-2024-08-06; GPT-4o (2024-08-06) | 2025-10-14 | 16: build/change/check: BLD-3, ACC-1, ACC-2, ACC-4, ACC-14; check: ACC-17, ACC-20, JDG-1, JDG-3, JDG-8, JDG-9, JDG-10, JDG-11, JDG-13; check/simulate-user: ACC-18, ACC-19 |
+| DeepSeek (version unstated); OpenAI o3; Seed (version unstated) | DeepSeek-distill-qwen-32B; DeepSeek-R1-0528; OpenAI-o3-mini; Seed-thinking-1.5 | 2025-07-07 | 4: build: JDG-1, JDG-2, JDG-3, JDG-4 |
 | Hunyuan (version unstated) | Hunyuan-Turbos; Hunyuan-Turbos-Preview; Hunyuan-A13B | 2025-07-07 | 4: build/judge: JDG-1, JDG-2, JDG-3, JDG-4 |
 | OpenAI o4 | GPT-o4-mini | 2025-07-07 | 4: judge: JDG-1, JDG-2, JDG-3, JDG-4 |
 | Qwen 2.x | Qwen2.5-VL-72B; Qwen-2.5-Coder32B-Instruct; Qwen2.5-32B-Instruct; Qwen2.5-Coder-32B-Instruct-AWQ | 2025-07-07 | 9: build/change/check: BLD-3, ACC-1, ACC-2, ACC-4, ACC-14; build/judge: JDG-1, JDG-2, JDG-3, JDG-4 |
-| Claude Sonnet 3.x; Gemini 1.x | Claude 3.5 Sonnet; Gemini-1.5-pro | 2025-07-03 | 8: check: JDG-1, JDG-3, JDG-7, JDG-8, JDG-9, JDG-10, JDG-11, JDG-12 |
-| GPT-4o | gpt-4o-2024-08-06; GPT-4o | 2025-06-19 | 11: build/change/check: BLD-3, ACC-1, ACC-2, ACC-4, ACC-14; check: JDG-1, JDG-8, JDG-9, JDG-10, JDG-11, JDG-13 |
+| Claude Sonnet 3.x; Gemini 1.x | Claude 3.5 Sonnet; Claude 3.5 Sonnet (2024-10-22); Gemini-1.5-pro; Gemini 1.5 Pro-002 | 2025-07-03 | 11: check: ACC-17, ACC-18, ACC-20, JDG-1, JDG-3, JDG-7, JDG-8, JDG-9, JDG-10, JDG-11, JDG-12 |
+| Llama 3.x; OpenAI o1 | Llama 3.1 405B Instruct; OpenAI o1 (2024-09-12) | 2025-04-02 | 4: check: ACC-17, ACC-18, ACC-20, JDG-3 |
 | unstated | unstated | 2026-05-15 | 4: change/check: BLD-2, BLD-4, ACC-14, ACC-15 |
 
 ## Where the cases disagree

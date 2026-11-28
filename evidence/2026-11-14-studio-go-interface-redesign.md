@@ -23,7 +23,14 @@ us. A fourth update, of 2026-11-21, adds the week after the build ("After the bu
 studio-go coordinator sent this collection that day in a private note and from the records the note names, archived at
 the project's commit of that day (the two choice pages at the commits that made them): the coordinator's record of the look, the packages' status files and their briefs
 involved, the decision log, the handoff, the rule-test file and the pages put to the owner (one helper script, not in
-the history, copied from disk). Every project record behind it, apart from the owner's words it reports, was
+the history, copied from disk). A fifth update, of 2026-11-28, adds what came between the build's close and the end of
+the interface work and was left out before: the column layout the owner picked, its mock, its build and the walk of it,
+what the owner first said of it and their approval, the job walk's count files at the end, and the samples a new channel starts from, built once
+the work had turned to the pipeline. It draws on the coordinator's handoff, the decision log, the design the column
+packages built, the coordinator's notes on the first look, the packages' briefs and status files and the count files,
+all at the project's commit of that day, and the written answers studio-go's coordinator gave the same day to eight
+items those records left open (the outcome, the owner's first sitting, the walker's model, the cast, the rules, the
+estimate on a real run, the owner's later use and first channel), read from the same records. Every project record behind it, apart from the owner's words it reports, was
 written by model sessions (the coordinator on Fable 5.2, the workers on Opus 5.5 with Sonnet helpers). Nobody outside
 the project has checked it, so it is never independent evidence. Numbers appear as the records
 give them; where two records disagree, both are shown. The owner's words are paraphrased.
@@ -52,6 +59,13 @@ After the first round of fixes the owner still found the UI cluttered and asked 
 | 2026-11-15, about 03:00 | The owner asks what is making the work weak; the coordinator reviews the night and changes its rules. The owner has not yet used the build. |
 | 2026-11-15, morning to early afternoon | The last packages land: the old pages are deleted, the page tests pruned and a sample of faults planted; every plan item is built and every job walks at the mock's count. |
 | 2026-11-15, afternoon | The owner tries the build for the first time and meets three problems; the coordinator checks the build against the owner's expectations, runs a test production and a change on it for real, has a newcomer agent walk the built demo, and shows the owner six sketch cards of a new idea. |
+| 2026-11-15, late afternoon to night | The owner picks the column card; a mock of the whole studio in columns, then its options as stills; the owner takes the coordinator's recommendation and asks for the layout to be built that night. |
+| Overnight into 2026-11-16 | Ten packages build the column layout; the rule tests are made to read its columns; an agent walks each place of its demo; the build serves the owner from 02:23. |
+| 2026-11-16 | Trying the columns for the first time, the owner is pleased and asks for repairs, grouped six ways for four packages; from then on the coordinator may judge the look from the rendered pages. |
+| 2026-11-17 | After those fixes and two rounds of the look, the owner approves the look and says the pipeline comes next. |
+| 2026-11-17 to 20 | Three more rounds of the look, the labs, pages for the owner's choices and a shot's picture remade before its clip (see After the build). |
+| 2026-11-21 | The work turns to the pipeline. |
+| 2026-11-22 to 28 | New channels begin with a set of samples to pick from; the owner settles its last two choices. |
 
 ## Round 1 audit and build
 
@@ -345,7 +359,9 @@ later status files read for this update (the deletion of the old pages, the test
 each report the walks unchanged by their work. All of these are shortest-route counts on the demo.
 
 **The owner's first use.** That afternoon the owner worked in the studio while the last package ran and then the
-finished build (half an hour by the decision log, an hour by a later brief; the owner also called the app amazing),
+finished build (half an hour by the decision log, an hour by a later brief, about two hours by the coordinator's
+handoff: by studio-go's coordinator's later reading, one sitting of about two hours whose first half hour brought the
+three findings, with no clock time kept, so the spans are unmeasured; the owner also called the app amazing),
 and met three problems none of the tests looked for:
 
 - Remaking a video already finished, with the settings its channel uses today: the owner found it on the earlier build's
@@ -386,8 +402,11 @@ failed job done whenever its video read as finished, and a change does not alter
 reported success or readiness wrongly: the pairs panel said everything was done, a shot read ready before its clip
 existed, and the owner's to-do list mislabelled the take and listed it twice. The round's first time
 estimate was more than ten hours, for a round of about 4 minutes. A package removed the causes, each with a test on
-fakes that fails while its fix is absent; showing such failures on the pages is left to another package, and the round
-is to be repeated for real after a rebuild, which had not happened when this was written.
+fakes that fails while its fix is absent; showing such failures on the pages is left to another package. That evening
+a subagent allowed to act on the test video alone ran a change round again for real: a line and a shot
+got new takes, both were kept and the video was rebuilt, the queue saying finished only after success. Since nothing
+failed there, retrying a take or a final video that had failed was still proven only on fakes, and so was a round
+on an already finished video.
 
 **A newcomer on the built demo.** The plan had a newcomer walk each job as soon as it was built; it ran once, after the
 build was whole. An Opus subagent kept away from the code, reading pages over HTTP alone, completed every one of the six jobs
@@ -424,6 +443,78 @@ already visited), on which the cards differed. A model reviewer's strongest poin
 tested moving around, not whether wide content fits. No one had viewed the page before the owner did; the owner chose
 one card within the hour, one of the two with the most clicks on the added count.
 
+## The column layout and the owner's verdict (2026-11-15 to 17)
+
+**The mock and the pick.** On the card the owner picked, the rail is followed by a single row of columns, each only as
+wide as its contents; what a pane once unfolded within itself becomes a further column on its right, older columns
+shrink to narrow strips labelled with what was picked there, and clicking any earlier one returns to it. As the owner
+put it, a video holds a great deal that they want to see only on request. An Opus 5.5 worker at high effort made a
+clickable mock of the whole studio this way in 40 minutes, with switches for three open questions (where old and new
+takes show, how a step back behaves, how a strip carries its name) and a switch of window width; its script tried two widths and 522,198
+states across three jobs and every mix of switches: moving forward took equal clicks whichever switch was set, and
+only stepping back or reaching the same item again varied. Clicking through on a phone, the owner wrote, they could not see most
+options differ; the first phone copy had stopped working at its second action, since at a phone's width the deepest
+column had almost no room, and a second copy forced a 1,000 pixel layout, below which the layout has no answer. A second worker, at medium effort, then turned the options into 16 stills of identical moments,
+computed by the mock's code itself with the varying part outlined, in a single file for the phone; they made plain
+that two of the three choices for old and new end on one and the same screen after the pair is shut. The owner wanted
+the coordinator's advice and accepted it. The decision log says the layout makes no job shorter; by the coordinator's
+note, what it offers is going further in and getting back quickly. The plan had been the owner's test first, another mock round, then a plan
+of the frame; that night the owner asked instead for the build at once, leaving each open choice to the coordinator,
+with two videos to be made again on it afterwards.
+
+**Built overnight.** The coordinator set down the design for the packages: the server renders each column; the page's
+address holds the whole row of columns, so reloading or sharing it brings the same row back; folding into strips is
+a small script's convenience; a job's controls never depend on scripts; and no job walk may go up. Ten
+packages built it from 22:46 to 02:40, all on Opus 5.5, two at high effort and eight at medium by their status files and the coordinator's triage: the frame together
+with the videos place first, four places in parallel next, then the rules, the walk's findings, test repairs and small
+gaps. From 02:23 the owner's studio ran this build. All job walks kept their counts (a channel's set-up 2 screens and
+5 clicks, a new video 2 screens and 3 clicks, and so on, as at the build's close), and the settings place gained two
+walks with ceilings of their own (2 screens with 5 clicks, 2 screens with 3 clicks). What the owner was told was still
+pending: nobody had seen the build rendered; the labs' insides were placed in a column unchanged; a shot's sounds stayed
+under its takes, where the design gave them a column of their own; loading a deep page whole ran 275 database queries
+against its test's earlier ceiling of 205 queries; a video in production showed twice in the queue once the studio restarted; and trying failed work again, or a round of
+changes on a video already finished, was not proven for real.
+
+**Rule tests that read nothing.** The settings lane noticed, and a later package mended, a gap: the rule tests found
+their pages through the call that renders one page, so every place shown as columns had vanished from what they
+checked. On the lanes' main they checked 0 column views across the six places; that night's brief puts it plainly:
+the counts had stayed level or dropped because pages had dropped out, not because any page passed. Once the tests
+read the places' columns (299 views on the test data, no more than 8 of one kind under any one column) and failed for
+any place shown as columns that they skip, the first full pass raised 205 problems in 45 views; columns the test data
+cannot reach (a storage survey, a render-quality session, a made video showing its cast) are still checked by
+their own tests alone. Of the 205, 199 problems were ids, paths and model names inside unmarked
+technical columns, and 6 problems were on the owner's own surface (model names in help text, a video's id on its
+chips). The 199 were cleared by giving those columns the technical-detail mark that the rule exempts, the 6 were
+reworded, and a lab's two main buttons were charged to that lab's pending marker; no exception list was widened; one rule needed rewriting, because it failed each view
+for lack of a breadcrumb trail that the column headings now replace.
+
+**The demo walked over HTTP.** Next a walk, by a subagent of the coordinator's session whose model and effort no
+record names (as studio-go's coordinator told us when asked; "the coordinator's" by two records and "an agent" by the brief), went through each place and all six of the owner's jobs on the build's demo
+using bare HTTP requests (roughly 210 page addresses, none answering with an error, each partial reply correct)
+and noted what the owner would stumble on: after a reload a shot appeared twice, so a reply might land in the wrong
+column; one heading had nothing below it; one appeared twice, and a video bore two different titles; there was a
+second button that paused everything; a column kept offering an action already done; a channel not yet able to
+produce offered to produce, then failed with a raw error and left a dead queue row; and ids showed on the owner's
+surface. One package repaired the seven, each covered by a test that fails if its repair is undone; two further faults in
+stepping back went to the rules package.
+
+**The owner's first look.** Early that morning the owner tried the new studio, called the site amazing and listed what
+to repair: the queue showed neither the job in progress nor its previews (a known effect of the night's restart, which a package
+repaired); a video's parts did not follow the order of
+the work; the item at hand was not highlighted in its list; pictures and previews were too small everywhere, and among
+a video's shots its clips could not be seen; text was crushed next to buttons; the full-size viewer lacked arrows to
+move between shots; long actions gave no sign of progress; and the rail's queue could not be reordered by dragging.
+The coordinator traced each cause in the code and on the live pages and grouped them under six headings (one scale of
+sizes, text rows beside buttons, long actions, the typeface, the videos place, queue and rail) for four packages.
+Offered ten monospaced typefaces and the option of none, the owner chose none. That same morning the owner let the
+coordinator view the rendered pages and judge their look (next section).
+
+**The verdict.** On 2026-11-17, with those repairs in and two rounds of the look done, the owner wrote that the site
+was amazing and had caught just what they had in mind. The column layout remained the studio's look; the previous
+build, held back in case of a return, was deleted; and the owner added that the pipeline would be worked on after the
+redesign and that they would check other parts later. Their further points that day (the queue's previews still weak, compared takes spread over the full width,
+pictures shown beyond their real size) became the third round.
+
 ## After the build: pages for the owner, labs and estimates (2026-11-16 to 21)
 
 On 2026-11-21 the studio-go coordinator sent this collection eight things it had learned on the interface in the week
@@ -437,7 +528,7 @@ that (in round 1, for example, that no column scrolls sideways and that no box s
 repairs what; once, when taking a screenshot failed, a round was checked by measuring the page, with the look owed.
 Over the same rounds the rule tests kept running: 13 rules, 12 of them in one test file, each allowing only the
 violators already marked and growing stricter as packages removed the marks; one rule's count of boxes drawn with a
-border fell from 34 boxes in 9 templates to 3 templates in round 5. The look after the rebuild of 2026-11-18 found what
+border fell from 34 boxes in 9 templates to 3 templates in round 5. The look once the studio was rebuilt on 2026-11-18 found what
 no rule test caught, some of it against the coordinator's own rules of look: with a lab open, the channel's column held
 content 502 px wide in 449 px and so scrolled sideways by about 50 px, though round 2 had measured no column scrolling;
 94 motion graphics in the queue's wall showed as grey squares marked only with a play sign, no first frame; within one
@@ -464,7 +555,7 @@ been shown as stills next to each other. The helper that makes such a phone copy
 most 900 px wide) is not committed; we read it from disk. That a one-file copy worked every time is the coordinator's
 note, not a record.
 
-**Built, then removed after a side-by-side.** On 2026-11-20 three packages in a row (about 13:55 to 18:35 by their
+**Built, then removed after a comparison.** On 2026-11-20 three packages in a row (about 13:55 to 18:35 by their
 status files) moved all of a new video's pictures to one image model that takes reference pictures, and as part of that
 work drew a style picture for each channel: a picture made from the words of the channel's style, handed over first
 to each reference of a person or place and to each shot with no cast (a shot with people got only their references).
@@ -494,7 +585,10 @@ picture could be made again before its clip, and whether several shots could be 
 others. The design agreed with the owner keeps a shot as one column holding the shot's picture beside its clip, either one opening
 at full size, with no part kept for pictures apart from clips; a redo draws the picture first and sets the new one beside
 the old, and only a kept picture gets a new clip; a filter for what waits on review and a count in the rail lead back,
-and one button puts the video together once.
+and one button puts the video together once. The job walk's count files record the cost of that choice: remaking a
+shot went from 6 clicks to 7 clicks (a look at the new clip and keeping it, less a click folded into the wish), two shots at once from 8 clicks to 9 clicks,
+each raise written beside its line with the owner's decision; at the project's last commit these are the only walks
+above their counts at the build's close.
 
 **Suggestions from the owner's own words.** The form for asking a change of a shot offered three fixed wishes as
 chips. The owner asked whether such chips, the same for everyone, help anyone. The package replaced them with the
@@ -506,7 +600,33 @@ its shots would be ready on the next afternoon (about 14:09) and the video about
 repaired it: while a run had no plan yet, its estimator fell back on the shots of the newest finished video, whatever its
 channel or format: a 16:9 video, 203 shots long. On a copy the package measured the time left: 19 h 33 min before the repair and
 4 h 55 min after it, against 4 h 36 min by the queue's own estimate; a test now fails without the repair. That the owner
-noticed it at once is the coordinator's note.
+noticed it at once is the coordinator's note. By what studio-go's coordinator wrote us
+that day, the next run for real was that video, remade from its first stage: when it resumed early on 2026-11-22 the
+queue page gave it about 4 h 54 min to go, and it was done after 4 h 10 min, so the page erred by 44 minutes, on the
+early side. A second estimate, the line the remake command prints on a dry run, added up the stage times of past
+runs and said about 12 hours 42 minutes, roughly triple the real time of this short vertical video; the coordinator lists
+that one as a fault still open.
+
+## After the redesign: the samples a new channel starts from (2026-11-21 to 2026-11-28)
+
+On 2026-11-21 the owner turned the work to the pipeline: how the writing models are told what to do, and how much the
+owner must choose by hand. Its main change to the interface [ours] is how a channel begins. The owner had
+complained of choosing everything in the labs alone and asked for first proposals, from style and captions to voices
+and motion, taken from the theme they set for a new channel. A sample page came first; the owner liked it, asked for a
+single sample per style to begin with, further ones or one aspect altered only when they click, and accepted the
+coordinator's first numbers (8 looks, 3 voices, 4 caption styles, 3 music cues and 4 styles of motion graphics). Two
+packages built it on 2026-11-22. When a new channel is drafted, it now shows three directions from a designer model, each to
+be taken as a whole, and beneath, a row for each part holding one sample apiece, tagged with its direction; opening a
+sample shows it larger in the next column, with its reason and buttons to take it, ask for more like it or change one
+thing (captions offer no "more like it" and show no live state, and the demo lacks the graphics lab). Made once for real on a database copy, the set took 44 minutes, roughly 26 model calls and 18.6 GPU minutes; the
+motion stills arrived last, near 45 minutes in, and the designer's call for the four motion styles, with one repair, ran 26 minutes,
+longer than every other part combined. The channel walk kept 2 screens, 5 clicks and 2 fields, though the job now has
+to wait for the set before the channel goes live [ours: the walk does not count waiting]. The owner, on 2026-11-28, kept
+four motion styles and asked that the candidates left untaken be deleted when a channel goes live. Around the same
+days, a sentence the owner writes on a channel's page became a lasting preference for its writers, with lines the owner
+had kept earlier merged into it, on the owner's word. The handoff's latest list of the owner's pending items, of
+2026-11-22, still names their trying a new channel; the records of 2026-11-28 settle two of its four items and are
+silent on the other two, one of them that try.
 
 ## Who did what
 
@@ -517,14 +637,18 @@ noticed it at once is the coordinator's note.
   sessions, with the second card sheet on Fable 5.2 at high effort. Reviews: workers were to run a code review at medium effort on their own
   branch (4 of 28 large packages carry no review record), and Sonnet subagents with a clean context reviewed the mocks; a fresh-context subagent made the challenge pass. A
   later batch of process checks ran on Opus and Haiku. Round 2: a Sonnet subagent with a fresh context argued
-  against the build plan; every build worker was opened on Opus 5.5 at high effort.
+  against the build plan; every build worker was opened on Opus 5.5 at high effort. Column layout: the mock on Opus 5.5
+  at high effort and its stills at medium; ten build packages on Opus 5.5, two at high effort and eight at medium; the
+  agent that walked the built demo over HTTP was a subagent of the coordinator's session, whose model and effort
+  nobody wrote down.
 - **Rule-based tools.** Tests for rules R1 to R12 over templates and handlers, with exception markers that can
   only be removed; the scripted job walk and its baseline; tests that cap the database statements of two pages; a
   test listing plan items that lack a passing test; jsdom walkers and link, button and contrast checks for the
   mocks; checks that block a large merge with no review line; headless Chrome and Playwright for the newcomer walk;
   the full Go test suite as the merge gate.
 - **People.** The owner alone: the first complaints, the list of jobs, the ten audit choices, about ten minutes
-  of use after round 1, every choice of look, and which review proposals to apply. The records name nobody else.
+  of use after round 1, every choice of look, which review proposals to apply, their use of each later build, and the
+  approval of the column layout's look. The records name nobody else.
   The owner was the first and only one to see the mocks, and also launched the second research trial once the
   permission guard had blocked the coordinator.
 
@@ -657,6 +781,11 @@ single crude text search).
 | Round 2 requests for edits beyond a worker's file list | about 25 requests, 3 of them real design gaps | counted by the coordinator |
 | Round 2 status files whose effort line was wrong | 8 of 15 files | recorded (process review) |
 | Page tests at the review | 422 tests in 154 files (25,008 lines), against 38,619 lines of code | measured (process review) |
+| Column-layout packages built overnight | 10 packages (22:46 to 02:40), 2 at high effort and 8 at medium | recorded (status files) |
+| Column views the rule tests checked, across the six places | 0 views before the fix, 299 views after it | measured (the rule tests' output in a status file) |
+| Problems raised by the rule tests' first full pass over the columns | 205 problems over 45 views, 6 of them on the owner's surface | measured (same) |
+| Faults found by an agent's walk of the built column demo | 7 faults fixed in one package, plus 2 in going back fixed in another | recorded (brief, status files, handoff) |
+| Job walks at the project's last commit | 10 walks, 2 of them raised by a click each on the owner's choice | measured (the count files) |
 
 ### Cost
 
@@ -762,6 +891,10 @@ and building in waves with their use in between. Liked but not chosen: the parts
 - Old pages kept answering inside the new frame until each place's lane landed, so that the product would
   work after each merge; a test checks that every route answers.
 - The single shared list where lanes register their own entries drew no requests from them.
+- Stills side by side, drawn from the column mock's own logic, let the owner choose among options that clicking had not
+  told apart.
+- Rule tests that fail on a place they cannot read, and an agent's walk of every place of the built demo, found what
+  the night's green tests had missed before the owner first looked.
 
 After the lessons review, the event log credits 7 events, out of the 10 that occurred twice or more, with a check (a
 test that fails, or a count each status file must carry) and names three that rest on a sentence of instructions
@@ -790,30 +923,40 @@ before code is written.
 
 ## Still open
 
-As the repository stood on 2026-11-14 at 21:40, with some items from the evening handoff and the review record,
-the first two items brought up to date with the records left when the build closed (2026-11-15, afternoon), and the
-last two added on 2026-11-21:
+As the project's records stood on 2026-11-28 for the first three items, with the answers studio-go's coordinator gave
+this collection that day from those records; the others as dated in each (the repository on 2026-11-14 at 21:40, the
+evening handoff and the review record, the records of 2026-11-21):
 
-- The plan's 42 items are built and every job walks at the mock's count. The owner has tried it once, and what that
-  showed went to small packages; the expectations check's gaps are being fixed, the failed change round is to be run
-  again for real after a rebuild, no channel draft has yet run for real, and the owner's own test is still to come.
-  The owner picked a sketch card for columns that go deeper; it is to be drawn on real content before the product's
-  frame changes.
+- No record says the redesign closed. The owner approved the column layout's look on 2026-11-17, said they would
+  check other parts later, and from 2026-11-21 the work was the pipeline's; studio-go's coordinator calls the redesign
+  completed while the look still gets small rounds. A handoff block of about 2026-11-21 lists a sixth round of
+  the look (boxes left on the pages of the older stages and a video's revision) and pictures shown at their real size
+  on some walls, neither started.
+- The plan's 42 items are built and every job walks at its count, two of them a click above the build's close by
+  the owner's choice. A change round has worked end to end for real on the test video, and the samples for a new channel have been
+  made once for real on a database copy; retrying failed work, a round on an already finished video, and the flow that
+  redraws the picture of a shot ahead of its clip had been tried on tests and database copies alone by the last handoff; the real change
+  round ran before the column layout.
+- By the decision log the owner used the finished studio and judged its look; that use was never counted (no hours
+  of it after 2026-11-16 are recorded anywhere, by studio-go's coordinator), and the owner's own first channel made
+  with the samples still waits.
 - Round 2 was built in one piece; the waves planned earlier did not run. A newcomer walked the built demo once,
-  after the build rather than as each job landed.
-- What each job loses is still a list of candidates; of the 12 rules, 6 are marked to keep and 6 to change, and
-  none is rewritten yet.
+  after the build rather than as each job was built.
+- What each job loses stayed a provisional list, never adopted: it lives on in the plan's rows, where every old
+  control has a place or a fold in the new design. Of the 12 rules, the build kept R1 to R3, R5, R11 and R12 (and R6,
+  whose classes now come from tokens of the new look) and changed R4, R7, R8, R9 and R10, where the design on 2026-11-14
+  had marked R12 to change; a thirteenth rule, against nesting one frame in another, joined them, and all 13 are tested.
 - By the review record, of the 16 review proposals 12 awaited their first use, 3 remained open (two of them
   failed their own checks in part) and 1 was skipped; since then the owner declined the waves, so that proposal
   and the stop rule per wave will not get the use they planned.
-- Of the 3 UI defects the owner reported after round 1, 2 are fixed; the missing way to a video's cast waits for the
-  redesign.
+- The 3 UI defects the owner reported after round 1 are fixed: the missing way to a video's cast got its place in the
+  video's pane, a part for cast and places, built 2026-11-15, before the column layout.
 - By the evening handoff, the rebuilt research button had not had its first real run.
 - No newcomer has walked any mock; the mock counts are the shortest route.
-- By the coordinator's record of the look, its next look waits for the next rebuild; left from round 5 are the
-  real-size pictures on some walls and bordered boxes in 3 templates.
-- The video stopped for the words-only style test will be remade from the start once the change is in
-  the studio; whether the repaired estimate holds on a real run is not yet recorded.
+- By the coordinator's record of the look (2026-11-20), bordered boxes in 3 templates were left from round 5.
+- The estimate the remake command prints on a dry run, summed from past runs, read about three times the real time
+  on the remade video of 2026-11-22, by studio-go's coordinator, who lists it as a fault still open; the queue page's
+  estimate on that run came within 44 minutes of the 4 h 10 min it took.
 
 ## Limits of this record
 
@@ -844,5 +987,10 @@ last two added on 2026-11-21:
   counts of the two choice pages are ours: a script counted the text of each page outside tags, scripts and styles at
   its commit, folds included. Which page the owner's
   remark on too much text answered, and when the owner chose, come from the coordinator's note and commit
-  times, not from the owner. The repaired estimate was measured on a copy at the start of a run; no real run has
-  shown it yet. No use count was taken for the suggestion chips, before or after.
+  times, not from the owner. The repaired estimate was measured on a copy as a run began; for the one real run since, the
+  queue page's estimate and the finish time come from studio-go's coordinator's reading, not from a test. No use count was taken for the suggestion chips, before or after.
+- The column layout's records were written by model sessions the night they built it; the walk of its demo was an
+  agent's, over HTTP, and sees no layout; what the owner said on first trying it, and their approval, are known from the owner's words as the
+  decision log keeps them, with no count of that use and no time taken.
+- The end of the redesign is read from the records (the approval, then the turn to the pipeline); no record names a
+  day the interface work was closed.

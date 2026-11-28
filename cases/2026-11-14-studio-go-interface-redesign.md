@@ -1,9 +1,9 @@
 ---
-title: studio-go's video UI passes every agent-written rule test yet stays costly to use; a newcomer agent and a job walk count it
+title: Agents rebuild studio-go's video UI until its owner approves it; green rule tests and job walks miss what the owner's use finds
 label: studio-go
 date: 2026-11-14
 org: studio-go
-summary: Agents rebuilt a video app's UI with rule tests and job walks green; then the owner's first try and a check of 52 expectations found gaps no test asked about.
+summary: Agents rebuilt a video app's UI under rule tests and job walks; the owner approved the final layout, yet each use found gaps no test asked about.
 source_url: https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md
 also: []
 source_type: evidence-file
@@ -12,27 +12,27 @@ evidence: assertion-only
 case_type: product
 ai_role: [design, build, change, check, simulate-user]
 subject: the local web UI of a single-owner video pipeline, its pages after a first round of fixes and the clickable mocks of a redesign
-sample: 1 web app with 1 user (its owner), 6 jobs, 40 audit findings, 6 mockups (65 HTML pages at one count, 32 HTML pages later)
+sample: 1 web app with 1 user (its owner), 6 jobs, 10 job walks at the end, 40 audit findings, 6 mockups (65 HTML pages at one count, 32 HTML pages later), 1 column-layout mock
 measures: [task-cost, function, consistency, contrast, human-preference, cost]
 checked_against: [checker, model]
-cost: wall time only, between 14 minutes and roughly 2.5 hours per package for the 12 packages after the job walk; tokens and money not recorded for this work
+cost: wall time only, between 14 minutes and roughly 2.5 hours per package for the 12 packages after the job walk; tokens and money not recorded for the redesign (only the later starting set's one real run counts its tokens)
 tools: [Playwright, headless Chrome, jsdom, Go test suite]
 models: [Fable 5.2 (design/check/simulate-user), Opus 5.5 (design/build/change/check), Sonnet 5.5 (build/change/check)]
 period: 2026-11
-outcome: ongoing
+outcome: completed
 status: current
 superseded_by:
 ---
 
-# studio-go's video UI passes every agent-written rule test yet stays costly to use; a newcomer agent and a job walk count it
+# Agents rebuild studio-go's video UI until its owner approves it; green rule tests and job walks miss what the owner's use finds
 
 The maintainer's video pipeline had its local web UI audited and fixed by agents in one night: 40 findings,
-12 tested rules and 39 of 40 packages landed, though a later check found 20 of the 40 findings complete. Every rule
-test passed, yet the owner found three misses in minutes. A model playing a newcomer needed 31 clicks over 14 screens
-to set up a channel. A scripted walk of each job became a test whose counts may never rise, and the owner picked a
-three-pane layout. The redesign's build brought every job to the mock's counts (channel set-up from 12 clicks to 5
-clicks), yet the owner's first use found three more misses, a check met 16 of 52 expectations of the owner's, and
-the first real change failed where the simulated demo had passed
+12 tested rules and 39 of 40 packages landed; the owner found three misses in minutes. A model playing a newcomer
+needed 31 clicks over 14 screens to set up a channel. A scripted walk of each job became a test whose counts may never
+rise. The three-pane build brought channel set-up from 12 clicks to 5 clicks, yet the owner's first use found three
+more misses, a check met 16 of 52 expectations and the first real change failed. A column layout followed;
+it shortened no job, and its rule tests read none of its columns until a fix. After repairs and two rounds on the
+look, the owner approved it and the work moved on to the pipeline
 ([evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md)).
 
 ## Source
@@ -47,7 +47,9 @@ afternoon of 2026-11-15 from the records left when the build closed (the count f
 the real runs and the test of the finished studio against the owner's expectations), named by the suggestions the
 studio-go coordinator sent us; a fourth update, on 2026-11-21, adds the week after the build from the eight things the
 coordinator sent us that day and the records they name, archived at the project's commit of that day (one helper script,
-not in the history, copied from disk). The answers, the review and the suggestions come from the coordinator who ran the work;
+not in the history, copied from disk); a fifth, on 2026-11-28, adds how the interface work ended (the column layout
+picked after the build, its mock, build and walk, the owner's first try of it and approval, and the samples a new
+channel now starts from, built once the work had turned to the pipeline), from the records at the project's commit of that day. The answers, the review and the suggestions come from the coordinator who ran the work;
 every project record cited, apart from the owner's words it reports, was written by model sessions (the coordinator on
 Fable 5.2, the workers on Opus 5.5 with Sonnet helpers). Nobody outside the project
 has checked any of it. It is never independent evidence and does not count toward a lesson's strength. The
@@ -61,9 +63,12 @@ Round 1 audited and polished the existing pages. Round 2 starts from the owner's
 turn an idea into a video, remake a single shot and pick a take, see what runs and waits, reorder and pause the
 queue, handle styles): a written design of five places and one gesture for changing anything, then clickable
 mocks in three looks, sheets of layout cards and further layouts, of which the owner picked three panes (a rail
-holding the menu and the work in progress, then a list, then the chosen item beside it), now being built in 21
+holding the menu and the work in progress, then a list, then the chosen item beside it), built in 21 planned
 packages by parallel lanes, one per place plus a lane for pipeline and lab work
 ([Mockups](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#mockups-and-the-owners-choices)).
+After the owner's first use, the frame became a run of columns that open to the right as one goes deeper, each
+earlier one folding into a named strip to click back to; it was mocked, chosen from stills and built overnight
+([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
 
 ## Who did what
 
@@ -77,14 +82,18 @@ packages by parallel lanes, one per place plus a lane for pipeline and lab work
   In the week after the build the coordinator viewed the rendered pages in a browser, with the owner's leave, and judged the look, and
   fresh Opus readers reviewed each large package
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
+  Opus 5.5 workers drew the column mock and its stills and built the column layout in 10 packages (2 packages at high
+  effort, the rest at medium), and a walk of every place of its demo over HTTP was run by a subagent of the coordinator's session, model and effort not recorded
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
 - **Rule-based tools:** rule tests (19 test functions for the 12 rules) over templates and handlers, with exception markers that
   briefs told workers only to remove; the scripted job walk over HTTP with a committed baseline; caps on database
   statements per page; jsdom walkers that click some of
-  the mocks; a contrast script over the mock themes; plan and review-record checks; headless Chrome and Playwright for the newcomer; the Go test suite as the
+  the mocks, and a script that tries every state of the column mock; a contrast script over the mock themes; plan and review-record checks; headless Chrome and Playwright for the newcomer; the Go test suite as the
   merge gate
   ([Who did what](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#who-did-what)).
-- **People:** the owner alone: their complaints, their list of jobs, the audit choices, a short use after round 1, and
-  every choice of look after clicking through the mocks. No agent saw a mock rendered; the owner was the first to see one.
+- **People:** the owner alone: their complaints, their list of jobs, the audit choices, a short use after round 1,
+  every choice of look after clicking through the mocks or reading stills, their use of each build, and the approval of
+  the finished look. No agent saw a mock rendered; the owner was the first to see one.
 
 ## How it was checked
 
@@ -104,6 +113,11 @@ When the build closed, the coordinator wrote 52 lines of what the owner expects 
 owner's recorded words, and two model subagents held the build up to each line, on a real test production and the demo;
 the owner tried the build once, and a newcomer agent walked the built demo
 ([Build closed](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#when-the-build-closed-the-owners-first-use)).
+For the column layout, a script tried each state of its mock for three jobs; in the build every package kept the job
+walks at their counts, the rule tests were made to fail on any place they could not read, and an agent walked each
+place of the built demo over HTTP; then the owner used it and judged the look, and from that morning the coordinator
+judged it too from the rendered pages
+([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
 
 ## Numbers
 
@@ -146,8 +160,18 @@ the owner tried the build once, and a newcomer agent walked the built demo
 | 15,698 to 153 words | the text of a worker's page put to the owner for one choice (nine variants beside today's for four subjects, most words prompts behind folds) and of the short page the coordinator wrote in its place (two choices of three and two options); our count by a script, folds included | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
 | 3 packages | moved all of a new video's pictures to one image model and, as part of that, built a style picture for each channel; once the owner had picked from a side-by-side, a fifth package removed that part | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
 | 3 findings | a lab drawing other than production would, in two packages, none caught by a test; one was already listed by its builder, two were found by fresh model readers | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
-| 19 hours to 5 hours | time left that a new video's page stated (19 hours 33 minutes against 4 hours 55 minutes) before and after its estimate stopped borrowing the shots of a much longer video; measured on a copy at the start of a run by the repairing package, never on a real run | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
+| 19 hours to 5 hours | time left that a new video's page stated (19 hours 33 minutes against 4 hours 55 minutes) before and after its estimate stopped borrowing the shots of a much longer video; measured on a copy as a run began, by the repairing package (the next row is the first run for real after it) | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
+| 4 hours 54 minutes to 4 hours 10 minutes | time to finish that the queue page stated when the remade video resumed, against the time it then took, on the first run for real after the repair; the remake command's dry-run line, summed from past runs, had said about 12 hours 42 minutes | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
 | 50 pixels | sideways scroll of a column with a lab open, found when the coordinator looked after the build, with 94 items (motion graphics) shown as grey squares with no frame; no rule test caught either | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
+| 522,198 checks | states of the column mock tried by its script, for three jobs under every mix of three open options and two window widths; each job's forward clicks were equal whatever the options | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 16 still views | the column options drawn next to each other by the mock's code itself once the owner could not tell them apart by clicking | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 10 packages | built the column layout overnight, from 22:46 to 02:40, all on Opus 5.5; every job walk stayed at its count | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 0 to 299 views | column views of the six places that the rule tests read on the column build's main, before and after a package made a place they cannot read fail; after the fix no more than 8 views of one kind are read under any one column, and columns the test data cannot reach stay unread by the rules | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 205 problems | found by the rule tests on their first full reading of the columns, in 45 views; 6 problems were on the owner's surface, the rest ids and paths in unmarked technical columns | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 7 faults | found by an agent walking each place of the column build's demo over HTTP (about 210 page addresses) with the tests green; each got a test that fails if its repair is undone | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 6 problem groups | the coordinator's sorting of the fixes the owner asked for at their first look at the column build, for 4 packages | reported | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17) |
+| 6 clicks to 7 clicks | the remake-a-shot walk's ceiling, raised when the owner chose to have a shot's picture remade before its clip (8 clicks to 9 clicks for two shots together) | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21) |
+| 44 minutes | the samples for a new channel made once for real on a database copy (18.6 GPU minutes, about 26 model calls); the channel walk stayed at 2 screens and 5 clicks | measured | [evidence](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-redesign-the-samples-a-new-channel-starts-from-2026-11-21-to-2026-11-28) |
 
 ## What worked
 
@@ -177,6 +201,10 @@ the owner tried the build once, and a newcomer agent walked the built demo
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
 - Labs drawing other than production were found three times (twice by fresh model readers, once already listed by the builder), and the repairs made most labs call production's own code, with a test that the render lab's request matches production's byte for byte
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
+- Stills of each column option at the same moments, the differing part outlined, showed two of the options to be one screen where clicking the mock had shown no difference; the owner then took the coordinator's recommended mix, and two days later, after repairs and two rounds on the look, approved the built look
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
+- Once the rule tests failed on any place they could not read, their first full reading found 205 problems, and a walk over the built demo's pages found seven faults the green tests had missed; the walk's faults were fixed before the owner first tried it, and of the 205 problems, 199 problems were cleared by marking their columns as technical detail, which the rule exempts
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
 
 ## What went wrong
 
@@ -238,11 +266,11 @@ the owner tried the build once, and a newcomer agent walked the built demo
   ([Round 2 build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#round-2-build)).
 - No one viewed any page of the build and no new capability was tried with real models ahead of the owner's test, as the owner chose; in the three panes switching a pane does not add a screen, so the fall in screens is partly a change in what is counted [ours]
   ([Round 2 build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#round-2-build)).
-- When the build closed, with every plan item built and every job at its target, the owner's first try (half an hour by one record, an hour by another, partly on the earlier build) met three problems no test looked for: a form carried over unchanged from the old table, a running video's parts listed out of the order the work makes them, and a run's live squares deleted after the coordinator filed them as a known limit rather than asking
+- When the build closed, with every plan item built and every job at its target, the owner's first try (half an hour, an hour or about two hours by three records, which studio-go's coordinator reads as one sitting of about two hours with the findings in its first half hour, no clock time kept; partly on the earlier build) met three problems no test looked for: a form carried over unchanged from the old table, a running video's parts listed out of the order the work makes them, and a run's live squares deleted after the coordinator filed them as a known limit rather than asking
   ([Build closed](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#when-the-build-closed-the-owners-first-use)).
 - Held up to 52 lines of what the owner expects, written per job and moment by the coordinator, the build fully met 16 lines; by the project's sorting most misses were the studio not saying that something finished or failed and why, or code names on the pages, which by its reading no rule test or job walk catches, though a rule test on internal names existed
   ([Build closed](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#when-the-build-closed-the-owners-first-use)).
-- The job walks ran on a demo with a simulated engine; the first real change on a test video then failed twice, once on a mode the video's voice model lacks, and the queue showed both failed jobs as finished, while other panels also reported done or ready wrongly; the fixes have run only on fakes so far
+- The job walks ran on a demo with a simulated engine; the first real change on a test video then failed twice, once on a mode the video's voice model lacks, and the queue showed both failed jobs as finished, while other panels also reported done or ready wrongly; after the fixes the test video's change round ran through to the end for real that evening, on the build before the column layout; retrying failed work, and the later flow that redraws the picture of a shot ahead of its clip, had been tried on tests and database copies alone by the last handoff
   ([Build closed](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#when-the-build-closed-the-owners-first-use)).
 - The planned newcomer walk of each job as it landed ran once, after the build; that agent, reading pages over HTTP and never shown the old squares, listed none of the three things the owner found [ours]
   ([Build closed](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#when-the-build-closed-the-owners-first-use)).
@@ -258,11 +286,21 @@ the owner tried the build once, and a newcomer agent walked the built demo
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
 - Labs that built their own requests could show pictures a new video would not get, three times, and a lab's test passed because its fixture was never in the state that differed; whether the owner judged any such picture is not recorded
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
-- A new video's page stated a finish about 19 hours away where the repaired estimate, and the queue's own, said about 5 hours, because its estimate borrowed the shots of the newest finished video of another format; the owner had questioned fixed suggestion chips the same for everyone, and no use count backs either kind
+- A new video's page stated a finish about 19 hours away where the repaired estimate, and the queue's own, said about 5 hours, because its estimate borrowed the shots of the newest finished video of another format; when the video next ran for real, after the repair, the queue page came within 44 minutes of the 4 hours 10 minutes the video took, while the remake command's dry-run estimate, summed from past runs, was about three times too high, a fault still open; the owner had questioned fixed suggestion chips the same for everyone, and no use count backs either kind
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
 - No rule test caught a column that scrolled sideways with a lab open (against a rule of look the coordinator had written down, and after a round that had measured it gone), grey squares with no frame, a picture and its clip far apart, and a button about 2,400 pixels from its pair; a model's look at the rendered pages found them, and it could not judge lettering
   ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21)).
-- **Not reported:** any time per job, for the owner or anyone; the owner's own test of the round 2 build; the owner's hours, money, or tokens for this work;
+- On the column build's main the rule tests read none of the six places' column views: they listed pages by the call that draws a single page, so a level or falling count that night meant fewer pages read, not pages that passed; a lane found the hole and a package closed it the same night
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
+- The column layout shortened no job, by the decision log and by the walks, which kept their counts; what it changed, going deeper and coming back, no job walk counts [ours]
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
+- The owner, judging on a phone, could not tell most column options apart by clicking the mock, whose first phone copy stopped working at the second action for lack of room, and the layout offers nothing narrower than about 1,000 pixels; their first look at the built layout, after the walk's faults were fixed, still asked for fixes in six groups, from small pictures throughout and text squeezed beside buttons to a queue missing the work in progress (a restart's known effect)
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
+- The column build left limits the owner was told of: nobody had seen it rendered, the labs sat in a column as before, a shot's sounds stayed under its takes where the design gave them a column, and loading a deep page whole ran 275 database queries against its test's earlier ceiling of 205 queries
+  ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17)).
+- The samples a new channel now starts from left the channel walk's clicks unchanged while the job now waits for its samples, the last arriving about three quarters of an hour after the first message on its one real run; the walk counts no waiting [ours]
+  ([Starting set](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-redesign-the-samples-a-new-channel-starts-from-2026-11-21-to-2026-11-28)).
+- **Not reported:** any time per job, for the owner or anyone; how long the owner used the finished studio, or a count of that use; the owner's hours, money, or tokens for this work;
   whether the contradictions the newcomer saw on the
   demo also occur in the real studio; a newcomer walk of any mock; a count from a person other than
   the owner; whether the build's counts hold on real data rather than the demo; mock layouts at phone width;
@@ -293,6 +331,8 @@ the owner tried the build once, and a newcomer agent walked the built demo
 - [stated] Put only what the owner chooses between on a choice page, and send it as a single file, pictures inside, that opens on the owner's phone. ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21))
 - [stated] Let labs and previews call production's own code, with a test that their request equals production's. ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21))
 - [ours] For a change that the owner alone can judge by eye, show its output beside the alternative on one page before the packages that build it; a sample shown alone did not raise the problem. ([After the build](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#after-the-build-pages-for-the-owner-labs-and-estimates-2026-11-16-to-21))
+- [stated] Make the rule tests fail on any page they should read but cannot, so a new way of drawing pages cannot drop out of them. ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17))
+- [stated] When options look alike in use, draw each at the same moments as stills next to each other, the differing part outlined. ([Column layout](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#the-column-layout-and-the-owners-verdict-2026-11-15-to-17))
 
 ## Context
 
@@ -300,10 +340,11 @@ the owner tried the build once, and a newcomer agent walked the built demo
   ([Who did what](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#who-did-what)).
 - The process changes after round 1 came from a review that measured the work with the
   [ai-migrations](https://github.com/ntroccoli/ai-migrations) lessons; the owner picked which proposals to adopt,
-  and most have not yet been put to use, which round 2 will do.
-- Still open: the plan's items are built and the afternoon's gaps went to small packages; the failed change is to
-  be run again for real, no channel draft has yet run for real, and the owner's own test of the build is still to
-  come
+  and most had not yet been put to use when that review was written.
+- How it ended: the owner approved the look of the column layout on 2026-11-17, said they would check other parts later and that the pipeline would come next; no record names a closing day, and
+  studio-go's coordinator, asked on 2026-11-28, called the redesign completed while the look still gets small rounds;
+  from 2026-11-21 the work was the pipeline's, and its interface part was the samples a new channel starts from. A sixth look
+  round, retrying failed work for real and the owner's first channel made with the samples (not yet made by 2026-11-28) are still open
   ([Still open](https://github.com/ntroccoli/ai-interfaces/blob/main/evidence/2026-11-14-studio-go-interface-redesign.md#still-open)).
 - Of the eight items the coordinator sent us on 2026-11-21, one was foreseen by the checklist as it stood:
   keeping a job in one flow rather than in the system's stages (Q1, with JOB-1 and JOB-4); what rule tests cannot

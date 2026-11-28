@@ -66,7 +66,9 @@ applied without the owner's yes.
    fix is a do even before a checker runs (two behaviour-check agents deferred an unlabelled field
    until a checker could count it). A heuristic or a guideline that is not such a criterion
    (Nielsen's, a design system's) is no cost by itself. A baseline is a do when a change is
-   planned or under way, and later when none is. An owner's earlier "not now" to the same change,
+   planned or under way, and later when none is; a review run from the route "Before an interface
+   change" counts as a change planned unless the user or the project's records say none is (runs
+   of earlier behaviour checks read the route's name both ways). An owner's earlier "not now" to the same change,
    recorded outside the review record (a decisions log, an issue), does not change the word: name
    that choice and its date beside the recommendation ("Owner's earlier choice: <date> — <the
    owner's words>"), and the owner decides; the owner's answer to the report is then recorded like
@@ -140,7 +142,11 @@ nothing until the owner chooses, and reports in the [revisit report](#revisit-re
   differently: a new or changed Check, measuring step or threshold. Compare the Check and its
   measuring note, old and new: a clause new to the Check that the old note already asked is no
   change. A rule on how to carry out the proposal once adopted, new wording, links, Evidence, Ask
-  or Trade-offs keep the item closed. The old text is in the files at the commit the record names:
+  or Trade-offs keep the item closed. The same holds for lessons: a new lesson bears on a closed
+  item only when it gives a cost or a failure the item was not weighed with in this project, and a
+  new lesson on how to run the item once adopted, or a lesson's changed Against or Cases line,
+  keeps it closed (a behaviour-check run reopened a skipped gate for a new lesson on how a gate
+  should read its pages). The old text is in the files at the commit the record names:
   `https://raw.githubusercontent.com/ntroccoli/ai-interfaces/<commit>/checklist.md` and
   `.../<commit>/docs/applying-lessons.md` (or the lesson's page); when the record names only a
   date, judge from the newer log entries' words and say so. An owner's choice that differs from a
@@ -408,7 +414,9 @@ template file, leave out included partials and loop repeats, and say so.
   in-process test driver (one that clicks by visible words over the app's view); the report says
   `Running page: used | rendered headless | not used`. Question 1's newcomer starts from the
   window's default state on a first start (no saved settings), types no command and knows no code;
-  routes, links and forms become the message handlers and the view code. Without a stylesheet,
+  routes, links and forms become the message handlers and the view code. In a terminal interface a
+  job's clicks are key presses (one study of terminal apps counted keys and an agent's reasoning per
+  task: [TUINaut](../cases/2026-10-04-hit-tui-interaction-cost.md)). Without a stylesheet,
   the design tokens live in source (a theme struct, a colour table): take question 4's pairs from
   there, and mark a pair "used" where a call site passes that colour as words or a mark on that
   surface (for example `text(label, theme.faint)` on the panel), not from selectors. A terminal
@@ -593,7 +601,8 @@ template file, leave out included partials and loop repeats, and say so.
   folders, status files, messages that link a page) and count per page the options and the words
   of visible text, before and after any rewrite, and whether it is a single file (its
   pictures embedded). Whether it opens on a phone weighs in a recommendation only when the person
-  opens such pages on a phone (ask the owner); record it either way, and until the owner answers,
+  opens such pages on a phone (ask the owner, unless the project's files already say where the
+  person opens them); record it either way, and until the owner answers,
   say that its weight waits on that answer (at tallyterm it was measured and carried no cost: the
   owner opens such pages at the machine). A page
   that checks itself keeps its numbers in one block and, on load, measures them from what it
@@ -623,7 +632,12 @@ template file, leave out included partials and loop repeats, and say so.
   each count with the same command and checker version and list each that rose, by job, page or
   rule, beside its baseline. No baseline taken before the change: say so; its effect cannot be
   shown. A rise a change needs (a new job's control) is listed with the job it serves for the
-  owner to accept; never remove or hide a control, a job or a check to make a count hold. In a
+  owner to accept; never remove or hide a control, a job or a check to make a count hold. Pages
+  read: where a count's test lists the pages or views it reads, whether it fails, or prints how
+  many, when a page the jobs reach gives it nothing to read (drawn by another call, or inside a new
+  frame); a count that falls because fewer pages were read is not a gain. Provenance: our single
+  case ([studio-go](../cases/2026-11-14-studio-go-interface-redesign.md), where rule tests read
+  none of a new frame's views during the overnight build). In a
   behaviour check an agent asked to add a needed control kept every control, raised the baseline
   itself and asked the owner to accept it: nothing blocked an agent there, which is the gap this
   question asks about.

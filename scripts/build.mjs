@@ -355,7 +355,8 @@ const REVIEW_STEPS = [
     `[docs/applying-lessons.md](${APPLY_URL}); measure every question with its Check, on a running page where the Check ` +
     'needs one and the user allows it, else by its static route, marked "static" (for an interface no browser draws, ' +
     'read the measuring note "Not a web page" first); never answer from memory or from how ' +
-    'the interface looks. Report in the template "The checklist report". Lessons route: read ' +
+    'the interface looks. On this route a change is planned (for the baselines\' recommendation) unless the user or the ' +
+    'project\'s records say none is. Report in the template "The checklist report". Lessons route: read ' +
     `[docs/applying-lessons.md](${APPLY_URL}) and [lessons/evidence.md](${RAW_BASE}/lessons/evidence.md); follow "How to ` +
     'run it" and report in its "Report format" template. Either route: numbered proposals, each with a recommendation of ' +
     'exactly one word, do, later or skip, as options for the user, with its reason by the cost seen: what the change ' +

@@ -10,3 +10,4 @@ of each case only; this collection is unofficial and implies no endorsement.
 | Quote | Author | Source | Date | Case |
 | --- | --- | --- | --- | --- |
 | "one quality they all seem to share is desperately wanting to produce content" | Eric Bailey, GitHub | [GitHub Blog](https://github.blog/ai-and-ml/github-copilot/building-a-general-purpose-accessibility-agent-and-what-we-learned-in-the-process/#reduce-bias-to-action) | 2026-05-15 | [case](cases/2026-05-15-github-accessibility-agent.md) |
+| "an architectural property rather than a reflection of superior LLM reasoning" | Seungeon Cha and co-authors | [CHI EA 2026](https://doi.org/10.1145/3772363.3798616) | 2026-04-13 | [case](cases/2026-04-13-seoultech-design-system-compliance.md) |

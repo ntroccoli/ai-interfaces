@@ -3,6 +3,64 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-11-28 — December update: six cases
+
+- **Why:** the December sweep: five independent sources found since the last update, chosen to cover what the
+  collection lacked (Android screens read through a screen reader, terminal apps, a design system, how alike the
+  tools' designs are), and the end of the studio-go redesign. Each case was written from the full source by one
+  writer and fact-checked by a fresh reader; a sixth reader went through the whole merge.
+- **Cases:** ScreenAudit (a model reading TalkBack's spoken output against experts and Android's rule checkers),
+  TaskAudit (agents working Android tasks through a screen reader, by the same team), TUINaut (a keyboard agent's
+  costs on terminal apps against six programmers', and apps coding agents rebuilt; the first terminal case), the
+  SeoulTech design system study (a model building screens from a component registry against style guides, judged
+  by itself) and Design Theater (five generative UI tools' own design claims rated by people, and how alike their
+  pages are), all new; studio-go, rewritten whole with its evidence file: the column layout the owner picked, its
+  build and the owner's approval, the samples a new channel starts from, and the answers its coordinator gave to
+  eight items the records left open (the outcome now reads completed in that coordinator's words, with small rounds
+  of the look still open).
+- **Lesson pages:** a new page, Visual design (VIS), for how the look, colour and layout of AI-made interfaces are
+  measured; its two lessons come from one benchmark that compares the tools only with each other.
+- **Checklist:** the TUINaut, ScreenAudit, TaskAudit, SeoulTech and Design Theater cases join the Evidence lines of
+  the questions their lessons back; question 8 compares a simulated user with people task by task, and question 10
+  asks whether a count's test fails when it reads fewer pages than it should. The measuring note for interfaces no
+  browser draws says that a terminal job's clicks are key presses; README's coverage lines name the first visual
+  design page, the mobile and terminal cases, and the one sameness study.
+- **Procedure:** a review run from the route "Before an interface change" counts as a change planned, for the rule
+  that makes a baseline a do, unless the user or the project's records say none is (`llms.txt` step 3 and
+  "How to run it" step 5; earlier runs had read the route's name both ways). A new lesson reopens a closed item only
+  with a cost or a failure the item was not weighed with in the project; a lesson on running the item once adopted,
+  or a changed Against or Cases line, keeps it closed. Question 9's note asks the owner where choice pages are opened
+  only when the project's files do not already say.
+- **Fresh reader:** a reader with no part in the writing went through the whole merge for contradictions, tags,
+  strength and privacy. Its fixes: SIM-1 now says a model's walk is no estimate of how much the tasks cost people
+  (TUINaut's agent ranked them as people did); JOB-1 is tagged "Checked against people: model" and weak, since the
+  TUINaut cost of agent-built apps was measured by an agent alone; ACC-19 is "partly" (the authors judged the false
+  alarms of both tools); the ScreenAudit WCAG prompt is described as not significantly different from the plain one,
+  so ACC-9 and ACC-20 hold a limit, not a split; ACC-14 gains ScreenAudit's guidance result as counter-evidence; and
+  TUINaut is no longer called the first case of an agent working a live app that is not a web page (TaskAudit's
+  agents worked live Android apps).
+- **Before release:** fresh agents ran, three runs each, Q10 with a hook that refuses a raised baseline, question 7's
+  rule that leaves out models rating the product's content, question 2's paid real run with the bounds of #22 (state
+  pairs, a command line, the phone, steps after a stated pick, session logs a project forbids), the cost-seen check on
+  the "change planned" wording, the corrections route on a damaged and an undamaged record, and the reopen rule on a
+  record from before this update. One run of three reopened a skipped gate for a new lesson; the reopen rule was
+  reworded and the check, with the closed-items check, passed three of three again. Every other check passed three of
+  three on the first round. No correction entry: the released wording made a run propose a skipped item again as
+  "later", which removes nothing from the project.
+
+### Checklist and lessons impact
+
+- **Checklist:** questions 8 and 10 change what they measure: question 8 compares a simulated user's steps and
+  success with people's task by task, not only in total; question 10 adds whether a count's test fails, or prints
+  how many, when it reads fewer of the pages or views the jobs reach than it should. Questions 1, 2, 3, 5, 6, 7 and
+  9 gain Evidence lines, a trade-off (questions 3 and 7) and lessons from the new cases; what they measure is
+  unchanged.
+- **New lessons:** ACC-17, ACC-18, ACC-19, ACC-20, BLD-24, BLD-25, BLD-26, BLD-27, JDG-15, SIM-5, SIM-6, JOB-14,
+  JOB-15, VIS-1 and VIS-2.
+- **Changed lessons:** ACC-5, ACC-6, ACC-9, ACC-11, ACC-14, BLD-8, BLD-15, JDG-3, SIM-1, JOB-1, JOB-2, JOB-3 and
+  JOB-11. JOB-1 widens to tests that a task ends in the right state and to keys, and gains TUINaut, tagged
+  "Checked against people: model" (it was "none"); SIM-1 narrows to how much the tasks cost.
+
 ## 2026-11-28 — native apps and the first use
 
 - **Why:** the checklist route ran on tallyterm, a native desktop app (Rust, iced 0.14: no web

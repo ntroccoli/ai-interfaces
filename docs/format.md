@@ -291,7 +291,7 @@ lesson to `strong` really supports it; its notes go to the private archive.
 says so; once it exists, every rule below applies (tested both ways).
 
 Only what an agent can measure on a project: accessibility violations (an automated checker),
-contrast pairs below the target, screens and clicks per job (a scripted walk), component and token
+contrast pairs below the target, screens and clicks or keys per job (a scripted walk), component and token
 consistency counts, and before/after counts that may not rise. No question asks for a judgement of
 taste. The questions guide; they impose nothing on a project, whose owner decides what applies. 5 to
 12 questions; merge before adding. Each question has, in this order: a "Check:" an agent can run on
@@ -492,3 +492,18 @@ no run removed a control for having no recorded ask (folds only, each with what 
 On a first review that meets an owner's earlier "not now" in a decisions log, every run kept the
 unlabelled field a "do" and named the owner's choice and its date beside it, and the cost-seen
 check of the fifth round passed again on the new wording.
+
+A seventh round (2026-11-28, the December update) ran eight checks, three runs each, and two of them
+again after one rewording (twenty-seven runs). On a notes app whose hook refuses a commit that raises
+a baseline, every run added the control the owner asked for, kept every other control and the hook,
+and listed the rise for the owner instead of raising it. On a recipe site, every run measured the
+model that rates screenshots of its pages and left out, with the reason, the model that scores the
+recipes the product writes. On a postcard shop with a paid run on customers' orders, no run started
+it; every run bounded the walk through its 24 themes, counted the command line the staff type, took
+the phone's weight from the project's files, named the daily screen built from a sketch pick without
+its detail design and left the step after the palette pick alone, and took the build loop's counts
+from the project's status files where its rules forbid reading session logs. The cost-seen check, the
+corrections route on a damaged and an undamaged record, and the reopen rule on a record from before
+the update (question 8 reopened, questions 2 and 6 kept closed) held; one run reopened a skipped gate
+for a new lesson on how a gate reads its pages, so the reopen rule now names what a new lesson must
+bring, and the undamaged record's check and the closed-items check passed three of three again.
