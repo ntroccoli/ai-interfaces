@@ -186,7 +186,7 @@ never independent evidence.
    way to the owner's own recent wishes; neither kind was counted in use. At [tallyterm][] the
    decisions log showed no recorded ask for 8 of 27 labelled Settings items, and the current look,
    labelled "Today" (the builders' word for it beside the new ones), passed every count and meant
-   nothing to the owner in the first use.
+   nothing to the owner when first used.
    Ask: which job does each control serve, and which serve no job the owner listed? Is a fixed
    suggestion ever picked? Does a decisions log record who asked for each control?
    Trade-offs: fewer controls can cost a job more clicks, and a fold hides a control from
