@@ -43,7 +43,7 @@ archive. Steps marked **maintainer only** need it; an outside contributor skips 
 ## Checks before every commit
 
 - `npm run check:all` (validator, `build.mjs --check`, the validator's tests) and
-  `npx markdownlint-cli2@0.24.0 "**/*.md"` (pinned; rules in `.markdownlint-cli2.jsonc`) exit 0.
+  `npx markdownlint-cli2@0.24.2 "**/*.md"` (pinned; rules in `.markdownlint-cli2.jsonc`) exit 0.
 - A case staged outside `cases/` validates in place with
   `node scripts/validate.mjs --cases-dir cases <staged case>`.
 - After a change to the validator or the build, add a broken-copy test for each new rule in

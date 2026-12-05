@@ -9,8 +9,8 @@ case, an evidence file, a lesson, the checklist, the log or the scripts.
 One file per case: `cases/YYYY-MM-DD-org-what.md`, where the date is the source's first
 publication date (for a paper, its first version; the Source section says which version was read;
 for a series, its first part). `node scripts/validate.mjs` checks the rules below; it must exit 0
-before a commit, and so must the Markdown linter: `npx markdownlint-cli2@0.24.0 "**/*.md"`
-(pinned; the version in markdownlint-cli2-action v25.0.0; rules in `.markdownlint-cli2.jsonc`). A
+before a commit, and so must the Markdown linter: `npx markdownlint-cli2@0.24.2 "**/*.md"`
+(pinned; the version in markdownlint-cli2-action v25.1.0; rules in `.markdownlint-cli2.jsonc`). A
 case staged outside `cases/` validates in place with
 `node scripts/validate.mjs --cases-dir cases <staged case>` (its links to other cases resolve in
 `cases/`). A new case comes with its lesson edits ("Upkeep" under Lessons) and a rebuild. After a
