@@ -7,6 +7,23 @@ then names the entries it checked. Whoever ran a route while an entry was publis
 the review prompt again (README "Try it", step 1); with a record it does the revisit. A correction is never applied to a project without its owner's yes. Format:
 [docs/format.md](docs/format.md#corrections). Newest first.
 
+## 2026-12-21 — a job that cannot finish left outside the proposals
+
+- **Wrong:** both report templates had a section "Outside this review" for what no question covers,
+  "never a numbered proposal", and named a broken route as an example. In behaviour checks two runs
+  put a search that ignores its query there, though a job that cannot finish is a cost seen under
+  question 2. A finding in that section gets no row in the record, and "Apply what you recommended"
+  never reaches it.
+- **Published:** on main from commit fe920b9 (2026-11-15) until the update "2026-12-21 — small fixes
+  before January" in [log.md](log.md).
+- **Recognise it:** in the report, if it was kept, a line under "Outside this review" about a page or
+  a form that does not do its job; with no report kept, any job that today's code or its baseline
+  shows unable to finish and that no row of the record names.
+- **Find what it changed:** walk or read each job of the question 1 baseline to its end, and list
+  those that stop, or end without doing what the person asked, and have no row.
+- **Propose to the owner:** a numbered do for each such job (jobs that fail for one cause as parts of
+  one proposal), with the question whether it was meant to work yet beside it.
+
 ## 2026-11-28 — a failure left for later because its criterion might not apply
 
 - **Wrong:** the rule that recommends by the cost seen counted a failure of a WCAG criterion read
@@ -44,5 +61,5 @@ the review prompt again (README "Try it", step 1); with a record it does the rev
   pages; read the templates for images, form fields and click handlers on elements that are not
   controls; list the record's contrast rows below target that are open or skipped.
 - **Propose to the owner:** add the missing jobs to the baseline and to its walk test; list the
-  template failures as candidates read from the code, apart from any checker count; for each
+  template failures as read from the code, apart from any checker count; for each
   failing pair, values that pass, the owner choosing among them.

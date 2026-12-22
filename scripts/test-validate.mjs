@@ -4,12 +4,35 @@
 // thing per test, and check the exit code and the message. The fixtures keep the tests independent
 // of the live cases and lessons, which change as cases arrive.
 // Usage: node scripts/test-validate.mjs   (exit 1 when a test fails; .test-tmp/ is removed)
+// It runs itself in SHARDS processes at once (--shard <i>), each taking every SHARDS-th test in its own folder.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { spawnSync } from 'node:child_process';
-import { ROOT, parseCase, expectedEra, eraText, modelFamily, LESSON_PAGES, REPO_SLUG, REPO_BLOB, logEntries, splitModel } from './lib.mjs';
+import { spawn, spawnSync } from 'node:child_process';
+import { ROOT, parseCase, expectedEra, eraText, modelFamily, LESSON_PAGES, REPO_SLUG, REPO_BLOB, logEntries, splitModel, lessonIdsIn } from './lib.mjs';
 
-const TMP = join(ROOT, '.test-tmp');
+const SHARDS = 4;
+const si = process.argv.indexOf('--shard');
+if (si < 0) {
+  const all = join(ROOT, '.test-tmp');
+  rmSync(all, { recursive: true, force: true });
+  const runs = await Promise.all(Array.from({ length: SHARDS }, (_, i) => new Promise(done => {
+    const p = spawn(process.execPath, [process.argv[1], '--shard', String(i)], { cwd: ROOT });
+    let out = '';
+    for (const s of [p.stdout, p.stderr]) s.setEncoding('utf8').on('data', t => { out += t; });
+    p.on('close', code => done({ code, out }));
+  })));
+  rmSync(all, { recursive: true, force: true });
+  for (const r of runs) process.stdout.write(r.out);
+  // A shard that died early prints no count, so its missing tests fail the run too.
+  const counts = runs.map(r => r.out.match(/^shard \d+: ran (\d+) of (\d+) tests$/m));
+  const ran = counts.reduce((a, m) => a + Number(m?.[1] ?? 0), 0);
+  const ok = runs.every(r => r.code === 0) && counts.every(m => m && Number(m[2]) === ran);
+  console.log(ok ? `\nall ${ran} tests passed` : '\ntests failed: see the FAIL lines above');
+  process.exit(ok ? 0 : 1);
+}
+const SHARD = Number(process.argv[si + 1]);
+let seen = 0; // tests met; this shard runs those whose number falls to it
+const TMP = join(ROOT, '.test-tmp', `s${SHARD}`);
 const PARTS = ['scripts', 'AGENTS.md', 'cases', 'evidence', 'lessons', 'NOTICE.md', 'index.md', 'llms.txt', 'llms-full.txt',
   'README.md', 'CONTRIBUTING.md', 'docs', 'changes', 'LICENSE-CONTENT.md', '.github', 'lychee.toml', 'log.md', 'checklist.md', 'corrections.md'];
 let n = 0;
@@ -31,6 +54,7 @@ const node = (dir, script, args) => spawnSync(process.execPath, [join(dir, 'scri
 // expect: 0 (valid), 1 (problems), 2 (usage); `want` must appear in the output when given.
 // `script` runs another script than validate.mjs (build.mjs for the --check tests).
 function test(name, expect, setup, args, want, script = 'validate.mjs') {
+  if (seen++ % SHARDS !== SHARD) return;
   const dir = copy();
   let r;
   try { r = node(dir, script, setup(dir) || args || []); } catch (e) { failed.push(`${name}: ${e.message}`); console.log(`FAIL ${name} (setup)`); return; }
@@ -306,7 +330,7 @@ test('--cases-dir needs a folder', 2, d => ['--cases-dir', join(d, 'nowhere'), s
 
 // ---- Checklist: skipped while absent, every rule once it exists -----------------------------------
 const checklist = (questions, ids) => ['# Checklist', '', ...Array.from({ length: questions }, (_, i) =>
-  `${i + 1}. **Question ${i + 1}?**\n   Check: count something.\n   Evidence: what the cases show.\n   Lessons: ${ids}.\n`),
+  `${i + 1}. **Question ${i + 1}?**\n   Check: count something (static).\n   Evidence: what the cases show.\n   Lessons: ${ids}.\n`),
 '## Report format', '', 'One line per question.', ''].join('\n');
 test('without checklist.md the run says its rules are skipped', 0, d => { rmSync(join(d, 'checklist.md'), { force: true }); }, null, 'checklist.md absent');
 test('a checklist.md with too few questions fails', 1, d => { base(d); writeFileSync(join(d, 'checklist.md'), checklist(4, FXID(d))); }, null, '4 questions (5 to 12)');
@@ -319,9 +343,10 @@ test('a checklist over the old 20 KB cap passes', 0,
 // Provenance (docs/format.md "Checklist"): a Check holding a threshold or a cut, cap or forbid word needs a
 // "Provenance:" line with a level, "Prevents:" and "Applied blindly:"; a "published case" line links the case.
 const withQ1 = (d, check, extra = '') => writeFileSync(join(d, 'checklist.md'),
-  checklist(5, FXID(d)).replace('   Check: count something.\n', `   Check: ${check}\n${extra}`));
+  checklist(5, FXID(d)).replace('   Check: count something (static).\n', `   Check: (static) ${check}\n${extra}`));
 const PROV = '   Provenance: the limit — our guess (none). Prevents: drift. Applied blindly: things get cut to fit.\n';
 test('a Check holding a number without provenance fails', 1, d => { base(d); withQ1(d, 'pages with more than 3 controls.'); }, null, 'its Check holds a number but the question has no "Provenance:" line');
+test('a Check that says neither static nor running page fails', 1, d => { base(d); withQ1(d, 'the jobs, by name.'); edit(join(d, 'checklist.md'), 'Check: (static) the jobs', 'Check: the jobs'); }, null, 'its Check must say "static" or "running page"');
 test('a Check holding a cap word without provenance fails', 1, d => { base(d); withQ1(d, 'whether the count may not rise.'); }, null, 'its Check holds "may not"');
 test('a Check naming only a question number needs no provenance', 0, d => { base(d); withQ1(d, 'the jobs of questions 1 to 3, by name.'); });
 test('a Check with a full provenance line passes', 0, d => { base(d); withQ1(d, 'pages with more than 3 controls.', PROV); });
@@ -422,11 +447,27 @@ test('one case that shows its data, not from a seller, allows strong', 0, lesson
 test('a maintainer-own case alone allows only weak', 1, lesson('medium', ['own']), null, 'strength medium needs more evidence; its cases allow at most weak');
 test('a maintainer-own case does not make two cases', 1, lesson('medium', ['own', 'user']), null, 'strength medium needs more evidence; its cases allow at most weak');
 test('a maintainer-own case does not lift sellers to strong', 1, lesson('strong', ['own', 'seller1', 'seller2']), null, 'its cases allow at most medium');
+// A lesson only its author vouches for is never strong, whatever its cases show.
+test('strong on people none fails even when a case shows its data', 1, lesson('strong', ['shown'], { people: 'none' }), null, 'strength strong needs more evidence; its cases allow at most medium');
+test('medium on people none passes when a case shows its data', 0, lesson('medium', ['shown'], { people: 'none' }));
 
 // The Era: the newest family is that of the most recent cited case that names a model.
 for (const [keys, want] of [[['user', 'shown'], '2025–2026; newest: GPT-5.x'], [['seller1'], '2025; newest: Claude Sonnet 4.x'], [['seller2'], '2025; newest: Gemini 2.x']]) {
   const got = eraText(expectedEra(keys.map(k => ({ ...FX[k], models: FX[k].models.slice(1, -1).split(', ').map(x => splitModel(x).name) }))));
   check(`expectedEra of ${keys.join(' + ')}`, got === want, `wanted "${want}", got "${got}"`);
+}
+// One family per maker: version numbers do not compare across makers; a snapshot date in the name does.
+for (const [models, want] of [
+  [['GPT-4', 'Gemini-2.5-pro'], 'GPT-4.x, Gemini 2.x'],
+  [['Claude Opus 4.5', 'Claude Sonnet 5', 'GPT-5.5', 'GPT-4o'], 'Claude Sonnet 5.x, GPT-5.x'],
+  [['GPT-4o (2024-08-06)', 'OpenAI o1 (2024-09-12)', 'Claude 3.5 Sonnet (2024-10-22)', 'Gemini 1.5 Pro-002'], 'Claude Sonnet 3.x, Gemini 1.x'],
+  [['GPT-4o (2024-08-06)', 'GPT-4', 'Claude 3.5 Sonnet (2024-10-22)'], 'GPT-4o, Claude Sonnet 3.x']]) {
+  const got = expectedEra([{ date: '2025-01-01', period: '2025', models: models.map(m => `${m} (judge)`) }]).newest;
+  check(`newest of ${models.join(' + ')}`, got === want, `wanted "${want}", got "${got}"`);
+}
+for (const [text, want] of [['BLD-2 to BLD-4 and ACC-1', 'BLD-2 BLD-3 BLD-4 ACC-1'], ['BLD-2 to ACC-4', 'BLD-2 ACC-4'], ['BLD-2 and BLD-4', 'BLD-2 BLD-4']]) {
+  const got = lessonIdsIn(text).join(' ');
+  check(`lesson IDs in "${text}"`, got === want, `wanted "${want}", got "${got}"`);
 }
 for (const [name, want] of [['Gemini-2.5-pro', 'Gemini 2.x'], ['Claude 3.5 Sonnet', 'Claude Sonnet 3.x'], ['Claude 4.0 Sonnet', 'Claude Sonnet 4.x'],
   ['GPT-4', 'GPT-4.x'], ['GPT-4o', 'GPT-4o'], ['GPT-o4-mini', 'OpenAI o4'], ['Claude-opus-4-1', 'Claude Opus 4.x'], ['Hunyuan-TurboS', 'Hunyuan (version unstated)'], ['Qwen2.5-Coder-32B', 'Qwen 2.x'],
@@ -620,6 +661,9 @@ test('a lesson added after the newest entry is listed, and the entry must name i
 }, null, 'a test update: the impact part misses');
 test('naming the added lesson in the entry passes', 0, d => { impactEntry(d); base(d); node(d, 'build.mjs', []); });
 test('a log entry naming a lesson that does not exist fails', 1, d => { impactEntry(d, { added: 'ZZZ-9' }); node(d, 'build.mjs', []); }, null, '"New lessons" names ZZZ-9, which no lesson page has');
+test('a range in a log entry that covers a lesson no page has fails', 1, d => {
+  const p = prefixOf(d); impactEntry(d, { added: `${p}-1 to ${p}-98` }); node(d, 'build.mjs', []);
+}, null, '-98, which no lesson page has');
 test('a log entry with an empty "New lessons" line fails', 1, d => { impactEntry(d, { added: 'to come' }); node(d, 'build.mjs', []); }, null, '"New lessons" names no lesson ID; write none');
 test('a log entry naming a lesson its changes file does not list fails', 1, d => {
   impactEntry(d, { changed: read(L(d)).match(/^- \*\*([A-Z]{3}-\d+)\*\*/m)[1] }); node(d, 'build.mjs', []);
@@ -635,5 +679,6 @@ test('build --check fails after hand-editing the newest changes file', 1, d => {
 }, null, `out of date: changes/${SLUG}.md`, 'build.mjs');
 
 rmSync(TMP, { recursive: true, force: true });
+console.log(`shard ${SHARD}: ran ${n} of ${seen} tests`);
 if (failed.length) { console.error(`\n${failed.length} test(s) failed:\n` + failed.join('\n\n')); process.exit(1); }
-console.log(`\nall ${n} tests passed`);
+

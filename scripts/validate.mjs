@@ -15,7 +15,7 @@ import {
   LESSONS_DIR, LESSON_PAGES, LESSON_NOTE, LESSON_LEGEND, KARPATHY_IDEAS,
   PEOPLE_CHECK, PEOPLE_GROUND, MODEL_DEPENDENCE, STRENGTHS, META_LABEL, META_LINE, parseLessonPage, strengthCeiling, lessonMeta,
   casesOf, expectedEra, eraText, parseEra, LOG, CHANGES_DIR, logEntries, parseChanges,
-  LABEL_MAX, splitModel,
+  LABEL_MAX, splitModel, lessonIdsIn,
 } from './lib.mjs';
 // A URL to a file of this repository (any slug in REPO_SLUGS): its path inside the repository, or undefined.
 const inRepo = u => REPO_SLUGS.map(REPO_BLOB).map(b => (u || '').startsWith(b) ? (u || '').slice(b.length) : undefined).find(Boolean);
@@ -498,9 +498,9 @@ function validateLessons() {
           // Strength follows the evidence: the cases behind the lesson set its ceiling.
           const strength = lessonMeta(l).strength;
           if (s.label === 'Cases' && STRENGTHS.includes(strength)) {
-            const ceiling = strengthCeiling([...files].map(f => caseMetas.get(f)).filter(Boolean));
+            const ceiling = strengthCeiling([...files].map(f => caseMetas.get(f)).filter(Boolean), lessonMeta(l).people);
             if (RANK[strength] > RANK[ceiling]) {
-              e(s.line, `${l.id}: strength ${strength} needs more evidence; its cases allow at most ${ceiling} (strong: two or more cases, or one that shows its data, not all from sellers of the tool; medium: two or more cases, or one that shows its data; the maintainer's own cases do not count)`);
+              e(s.line, `${l.id}: strength ${strength} needs more evidence; its cases allow at most ${ceiling} (strong: two or more cases, or one that shows its data, not all from sellers of the tool; medium: two or more cases, or one that shows its data; the maintainer's own cases do not count; people none: at most medium)`);
             }
           }
         } else if (s.label === 'Related view') {
@@ -595,6 +595,8 @@ function validateChecklist(caseFiles, lessonIds) {
   if (qs.length < 5 || qs.length > 12) err(f, `${qs.length} questions (5 to 12)`);
   for (const q of qs) {
     if (!/\bCheck:/.test(q.text)) err(f, `"${q.title}" has no "Check:" step`);
+    // An agent with no served interface must know which Checks it can still take.
+    else if (!/\b(static|running page)\b/i.test(labelled(q.text, 'Check').join(' '))) err(f, `"${q.title}": its Check must say "static" or "running page"`);
     if (!/\bEvidence:\s+\S/.test(q.text)) err(f, `"${q.title}" has no "Evidence:" line (what the cases show, in our words)`);
     // "Lessons: TST-1, REV-3." on a line of its own; only IDs on that line count (GPT-5 elsewhere is a model).
     const ids = [...q.text.matchAll(/^\s*Lessons:([^\n]*)$/gm)]
@@ -623,7 +625,7 @@ function validateLog(ids) {
   if (!existsSync(LOG)) { err('log.md', 'missing'); return; }
   const entries = logEntries(readFileSync(LOG, 'utf8'));
   const bullet = (part, label) => part.match(new RegExp(`^- \\*\\*${label}:\\*\\*([\\s\\S]*?)(?=^- \\*\\*|^### |(?![\\s\\S]))`, 'm'))?.[1];
-  const idsIn = s => s.match(/\b[A-Z]{3}-\d+\b/g) || [];
+  const idsIn = lessonIdsIn; // a range counts as every ID in it
   for (const e of entries.slice(0, -1)) {
     const f = join(CHANGES_DIR, `${e.slug}.md`);
     const lists = existsSync(f) ? parseChanges(readFileSync(f, 'utf8')).lists : null;

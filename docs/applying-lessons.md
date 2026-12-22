@@ -46,7 +46,8 @@ applied without the owner's yes.
    on yours, not tips. A model newer than every case has no evidence here yet. The lessons hold
    only what the cases show, never prompting advice.
 3. Open the aspect page only for the lessons you use: its full "Against" line and its cases show
-   where it did not hold, and its Era the years and the newest model family it rests on.
+   where it did not hold, and its Era the years and the newest model families it rests on (one
+   per maker).
 4. Measure: answer from the repository, its history, logs or CI, with a number, a file or a
    command's output, not from memory and not from how the interface looks to you. A count that
    needs a running page and has none: take the static route the checklist gives, mark it
@@ -54,7 +55,7 @@ applied without the owner's yes.
    the exact command and mark it "not run" with the reason. A fact only the owner knows: mark it
    "ask the owner" and state the default you will assume; if the owner does not answer, assume
    it, write the assumption in the record, and go on (the owner can overturn it later).
-5. Report in the template below, starting with its "Path" line, then stop until the owner picks.
+5. Report in the template below, then stop until the owner picks.
    One change per proposal: split a proposal with several parts, or number its parts 3a, 3b, each
    with its own checks. Recommend by the cost seen: the Recommendation gives what the change
    prevents in this project (a cost its own history, logs or records already show) and what it
@@ -71,9 +72,24 @@ applied without the owner's yes.
    criterion 1.3.5, "later, no cost seen" for that doubt). A doubt only the owner can settle (a fact
    of the project, a trade-off) goes beside the do as a question for the owner, never a reason for
    later: later needs a ruling by a checker, by a person who looked at the failure, or by the target
-   version. Split a proposal whose parts carry different doubts (a third agent made two fields wait
-   on the owner's answer to a question that concerned one of them). A heuristic or a guideline that is not such a criterion
-   (Nielsen's, a design system's) is no cost by itself. A baseline is a do when a change is
+   version. The default you state for that question keeps the do: the owner's answer may stop it,
+   your default never makes it wait. Split a proposal whose parts carry different doubts (a third
+   agent made two fields wait on the owner's answer to a question that concerned one of them).
+
+   A suspected failure of a named WCAG criterion is a do with its doubt beside it, an exception that
+   may cover it or something that may stand in for what is missing included. Something being present
+   does not meet a criterion: a title that does not identify its page fails 2.4.2 (W3C's failure
+   technique [F25](https://www.w3.org/WAI/WCAG22/Techniques/failures/F25)).
+
+   A job you find unable to finish while measuring (it stops, or it ends without doing what the
+   person asked) is a numbered proposal under question 2, or under the closest JOB lesson in the
+   lessons route, never a line under "Outside this review"; jobs that fail for one cause are parts of
+   one proposal (3a, 3b), with the question whether they were meant to work yet beside it. A job
+   that broke before, as the project's history shows, is a cost seen for a test that walks that job
+   from start to finish, even when the job works today.
+
+   A heuristic or a guideline that is not a WCAG success criterion (Nielsen's, a design system's) is
+   no cost by itself. A baseline is a do when a change is
    planned or under way, and later when none is; a review run from the route "Before an interface
    change" counts as a change planned unless the user or the project's records say none is (runs
    of earlier behaviour checks read the route's name both ways). An owner's earlier "not now" to the same change,
@@ -91,7 +107,12 @@ applied without the owner's yes.
    our guess, adapted from karpathy-ideas (2026-11-16), where a real revisit wrote "do" on every
    gap and four applied rules did not fit the project. Prevents: weekly cost for a problem the
    project never had. Applied blindly: a real risk with no history waits until its event, and a
-   measured failure read as "no cost seen" (it is one).
+   measured failure read as "no cost seen" (it is one). Provenance of the suspected failure, the
+   unfinished job, the job that broke before and the default that keeps a do: our guess, from
+   behaviour checks (2026-11-28 and 2026-12-21) whose agents split on each. Prevents: a finding
+   dropped or deferred outside the proposals. Applied blindly: more dos than the owner needs, some of
+   which a checker or a person rules out (the doubt beside each says which), or a feature the owner
+   never meant to finish proposed as a broken job (ask beside the do).
 6. Record: after the owner picks, write `docs/interface-lessons-review.md` in the project
    (format below), and each baseline the record cites, as [Apply](#apply-step-2) says. In a
    read-only run, write no file; show the record after the report.
@@ -105,8 +126,6 @@ The step 1 prompt runs this section when the project has the record a review wro
 when the collection has grown or after a few weeks of work, in a fresh session. It changes
 nothing until the owner chooses, and reports in the [revisit report](#revisit-report) template.
 
-- Path: begin the answer with `Path: revisit (<route>) — <the record found and the log entry it
-  names>`.
 - Corrections first, every time: read [corrections.md](../corrections.md). For each entry the
   record does not list as checked, follow its "Recognise it" on the project; where it matches,
   follow "Find what it changed" and put its "Propose to the owner" first among the proposals. Name
@@ -141,7 +160,8 @@ nothing until the owner chooses, and reports in the [revisit report](#revisit-re
   small the change looks (a behaviour-check agent listed a question as unchanged after naming the
   two controls a commit had added). A closed item stays closed either way (below).
 - Closed items stay closed: a proven, skipped, declined or retired item, and an owner's choice recorded
-  under the table, is not proposed again unless one of these holds, and the proposal names which:
+  under the table, is not proposed again, under its own question or another's, unless
+  one of these holds, and the proposal names which:
   its check now fails (a proven item), a new or changed lesson or question bears on it (from the
   changes files), a correction matches it, or its own measurement (the count its row's baseline
   holds) changed since the record (give both values; a change in another question's count does
@@ -167,8 +187,10 @@ nothing until the owner chooses, and reports in the [revisit report](#revisit-re
   record's items whose lesson or question changed.
 - Propose only the corrections that matched, the new or changed lessons and questions, earlier
   "later" items, applied items that stopped holding, rules nobody followed (retire or apply
-  again) and what the lint found, each with exactly one word, do, later or skip (a suggestion),
-  and its reason by the cost seen, as in step 5 of "How to run it".
+  again), any WCAG failure or job unable to finish that this run found, unless its row is
+  closed as above, and what the lint found, each with exactly
+  one word, do, later or skip (a suggestion), and its reason by the cost seen, as in step 5 of "How
+  to run it".
 - Record: once the owner has chosen ([Apply](#apply-step-2)), update the record in its existing
   layout, give each open or waiting row an owner and a new due date, and name in it the newest log
   entry read, by date and title, and every corrections.md entry checked. A revisit prompt published
@@ -179,9 +201,9 @@ nothing until the owner chooses, and reports in the [revisit report](#revisit-re
 ## Report format
 
 ```markdown
-# Interface lessons review: <project>, <YYYY-MM-DD>
-
 Path: first review (lessons route) — <no docs/interface-lessons-review.md in the project>.
+
+# Interface lessons review: <project>, <YYYY-MM-DD>
 
 Work measured: <what agents do to the interface here: build pages, fix accessibility, review or
 rate screens, walk jobs as a user>.
@@ -216,8 +238,8 @@ rate screens, walk jobs as a user>.
 2. ...
 
 ## Outside this review
-- <what you found that no lesson or question covers (a security bug, a broken route), one line
-  each, for the owner; never a numbered proposal>.
+- <what you found that no lesson or question covers (a security bug, say), one line each, for the
+  owner; never a numbered proposal. A job that cannot finish is a proposal, never a line here>.
 
 ## Next step
 Reply "Apply what you recommended", "Apply proposals <numbers from this report>" or "Apply none;
@@ -225,8 +247,8 @@ write the record". Step 2 follows "Apply" in <raw URL of docs/applying-lessons.m
 first, one proposal at a time on a branch, a stop at the first failing check.
 ```
 
-Every proposal fills every line; write "none" or "not known" rather than leave one out. The "Next
-step" section ends every report, first review or revisit, so the next step is read even when the
+The Path line is the report's first line, written once. Every proposal fills every line; write
+"none" or "not known" rather than leave one out. The "Next step" section ends every report, first review or revisit, so the next step is read even when the
 files read earlier have left the session. Links go to
 the raw URL of the lesson page or case section you read.
 
@@ -235,9 +257,10 @@ the raw URL of the lesson page or case section you read.
 Both routes, when the project has a record:
 
 ```markdown
+Path: revisit (<checklist | lessons> route) — <record path>, log entry "<date — title>".
+
 # Interface review, revisit: <project>, <YYYY-MM-DD>
 
-Path: revisit (<checklist | lessons> route) — <record path>, log entry "<date — title>".
 Newest log entry now: "<date — title>". Changes files read: <names, or none>.
 
 ## Corrections
@@ -326,7 +349,8 @@ the way the project normally runs work (yourself, or by briefing workers).
 On "Apply what you recommended", first drop each "do" whose reason you would not defend if the
 owner pushed back (its Prevents line names no cost seen here, or what it costs the owner each week
 outweighs what it prevents), never because you expect its check to fail: a failing check is what
-step 5 is for. Name each one dropped, with why, at the top of your answer, and record it as later
+step 5 is for. Never drop the fix of a WCAG failure or of a job that cannot finish for what it costs:
+name that cost to the owner beside it. Name each one dropped, with why, at the top of your answer, and record it as later
 (yours, not an "Owner's choice" line).
 Proposals the owner names ("Apply proposals 1 and 3") are applied as named. Provenance: our guess,
 adapted from karpathy-ideas (2026-11-16), where a review wrote "do" on every gap and one applied
@@ -548,7 +572,8 @@ template file, leave out included partials and loop repeats, and say so.
   radiogroup, grid, listbox, menu, combobox, tree, slider) with no key handler on them or an
   ancestor. A native toolkit's proxies are in "Not a web page" above. High-risk widgets: drag and
   drop, data grids, custom comboboxes, rich text editors, canvas. Where an agent audits accessibility, count apart the known failures it found, those it
-  declined or skipped, and its findings no audit lists, kept as candidates for a person.
+  declined or skipped, and its findings no audit lists, kept for a person to
+  settle (one that breaks a criterion in the code is a failure all the same: How to run step 5).
   Provenance: `tabindex` above zero is WCAG failure technique F44 and the arrow-key roles follow
   the WAI-ARIA Authoring Practices (standard guidance); the high-risk list is a published case
   ([GitHub a11y agent](../cases/2026-05-15-github-accessibility-agent.md)) plus our guess (canvas,
@@ -673,9 +698,9 @@ values by job, page or rule. Where the project's tests already hold a baseline, 
 file and its command instead of copying values.
 
 ```markdown
-# Interface review: <project>, <YYYY-MM-DD>
-
 Path: first review (checklist route) — <no docs/interface-review.md in the project>.
+
+# Interface review: <project>, <YYYY-MM-DD>
 
 Interface: <kind; pages, states and themes in scope>. Jobs counted: <n>.
 Change planned: <what, or none yet>. Running page: used | rendered headless | not used (<why>).

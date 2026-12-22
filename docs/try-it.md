@@ -35,7 +35,8 @@ a fresh session, when the collection has grown (`llms.txt` names a newer log ent
 record) or after a few weeks of work. Because `docs/interface-review.md` exists, it does the
 revisit: corrections first, then it reruns the baselined counts, re-checks the record, re-measures
 only what may have changed (the rest gets one line, "unchanged since" the record's date) and
-proposes only what is new, earlier "later" items and items that stopped holding. An applied rule
+proposes only what is new, WCAG failures and jobs unable to finish that it finds, earlier "later"
+items and items that stopped holding. An applied rule
 nobody followed comes back as two options, retire it or apply it again. Items you skipped or
 declined stay closed unless a new lesson, a correction or a changed measurement bears on them, and
 the agent says which; a reworded question or lesson reopens a closed item only when what it asks of

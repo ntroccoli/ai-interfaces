@@ -17,8 +17,9 @@ after each change.
 
 How to take each measurement (tools, the static route, server templates, examples) is in the
 [measuring notes](docs/applying-lessons.md#measuring-notes); read the note of a question before
-measuring it. A Check marked "running page" needs the served interface (a browser or an HTTP
-client); without one, take the static route the note gives and mark the answer "static". For a
+measuring it. Each Check says "static" (read from files: code, records, history, logs) or "running
+page" (needs the served interface: a browser or an HTTP client); without a running page, take the
+static route the note gives and mark the answer "static". For a
 desktop or other interface no browser draws, read "page" and "running page" as the note
 [Not a web page](docs/applying-lessons.md#measuring-notes) says (a window, panel or view; a
 headless render or the toolkit's own test driver).
@@ -130,7 +131,7 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
    platform no accessibility tree.
    Ask: which checker and version does the project already run, and on which pages and states?
    Trade-offs: a checker sees only part of what fails (question 5), and a total can fall while one
-   rule rises. Failures read from code without a checker run are listed apart, as candidates; each
+   rule rises. Failures read from code without a checker run are listed apart from its count; each
    is still a cost seen for the recommendation (How to run, step 7). A count can hold false alarms:
    on live Android apps Groundhog, a crawler that tests focus and activation, raised far more than
    agents running the tasks ([TaskAudit][]), while on Android screens axe and the platform's Scanner
@@ -185,8 +186,8 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
 6. **How many controls does each page carry, and do the pages agree?**
    Check: per page, the interactive controls shown and those behind a fold, the style values and
    controls that bypass the design tokens and shared components, and the internal identifiers,
-   file paths and raw error chains shown on the pages a job reaches, rendered with real data,
-   written to a baseline file; for each control that offers suggestions (chips, examples,
+   file paths and raw error chains shown on the pages a job reaches (a running page with real
+   data; the other counts static, firmer on a running page), written to a baseline file; for each control that offers suggestions (chips, examples,
    defaults), where its suggestions come from: a fixed list, the user's own recent input, or a model;
    where the project keeps a decisions log, each control marked "asked for (entry)" or "no recorded
    ask"; and the labels that a fresh reader, given only a page's words, takes to do something other
@@ -217,7 +218,7 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
    Lessons: JOB-4, JOB-6, BLD-25, JDG-15.
 7. **Where a model rates, reviews or grades the interface, was it checked against people?**
    Check: for each place a model scores, reviews or grades the interface, the set of items both it
-   and people rated: its size, their agreement, and the judge version it was measured on.
+   and people rated: its size, their agreement, and the judge version it was measured on (static).
    Evidence: [ArtifactsBench][] chose its judge by agreement with experts, measured on a subset;
    screenshots and code together agreed with experts more than either alone.
    [UW heuristic review][] and [Brazil heuristic review][] split on a model's coverage of expert
@@ -238,7 +239,7 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
    Check: for each agent walk used as usability evidence, the runs per setup, how far repeat runs
    agree, and whether its steps and success were ever compared with people's on the same tasks,
    task by task and not only in total; where the project also ships a command line, whether it
-   counts as the interface here, with the reason.
+   counts as the interface here, with the reason (static, from the walks' records).
    Evidence: in the [UW walkthrough][] models finished more tasks, in fewer steps, than people and
    voiced far fewer doubts until asked to rate confusion per screen; screens rated one at a time,
    without the walk's history, gave weak ratings that changed between runs. On terminal apps at
@@ -256,8 +257,8 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
    owner; default, it counts when people type it to do their jobs).
    Lessons: SIM-1, SIM-2, SIM-3, SIM-4, SIM-5, SIM-6, JOB-3.
 9. **How do agents here build, fix and check interface work?**
-   Check: which items of the build loop the project has, and which something enforces (the list
-   is in the note): checker failures fed back by name, a check apart from the builder, a retry
+   Check: from files, history and logs (static), which items of the build loop the project has, and
+   which something enforces (the list is in the note): checker failures fed back by name, a check apart from the builder, a retry
    limit, rules that send high-risk work to people, and the cost of a run; the pages agents make
    for a person's decisions (options and words per page, before and after a change; whether each
    is a single file, pictures inside, and, where the person opens pages on a phone, whether it
@@ -307,7 +308,7 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
     Check: for each count of questions 1 to 6, whether a test the project reruns on every change
     fails when it rises above a committed baseline, and who may raise that baseline; whether that
     test fails, or prints how many, when it reads fewer of the pages or views the jobs reach than
-    it should; the job walk of question 1 is kept as such a test.
+    it should; the job walk of question 1 is kept as such a test (static, from the tests).
     Evidence: [studio-go][]'s job walk is a test that fails when a job cannot finish or a count
     goes above its committed baseline, taken after the first round; through the redesign's build
     no line rose but one, where the job gained a step its mock planned. Later there a new frame
@@ -332,7 +333,7 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
     route, marked kept, moved (to where) or removed in the new design, a replacement that shows or
     does less counting as removed for what it drops; and the removed lines not yet put to the
     owner, counted before the old page is deleted, replaced or rebuilt in place (the same page
-    with its contents redrawn).
+    with its contents redrawn); static, from the old pages' code and the new design.
     Evidence: at [studio-go][] a table drawn from the code gave every old route a home, yet
     deleting the old pages removed functions that lived inside them (the deleting package listed
     them and a later one restored most), and a run's live squares, given a card that shows less,
@@ -390,7 +391,8 @@ web app) and [tallyterm][] (a native desktop app), never independent evidence.
    counted or read from the code)
    and what it costs the owner each week; with no cost seen, later or skip, naming the event that
    would make it a do
-   ([how](docs/applying-lessons.md#how-to-run-it), step 5). One change per proposal (or parts 3a, 3b).
+   ([how](docs/applying-lessons.md#how-to-run-it), step 5). A suspected failure of a named WCAG criterion is a do
+   with its doubt beside it. A job found unable to finish is a numbered proposal. One change per proposal (or parts 3a, 3b).
    Where the owner earlier said "not now" to the same change outside the record (a decisions
    log), name that choice and its date beside the recommendation; the recommendation still follows
    the cost seen, and the owner decides.

@@ -3,6 +3,46 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-12-21 — small fixes before January
+
+- **Why:** the small items left open by the December update, closed before the next sweep. No new case. The
+  behaviour checks of that update had passed, but their agents split on four points the wording left open.
+- **Procedure:** "How to run it" step 5 settles the four. A job found unable to finish while measuring is a numbered
+  proposal, never a line under "Outside this review" (the template named a broken route there; it no longer does). A job
+  that broke before, as the project's history shows, is a cost seen for a test that walks it. The default assumed for a
+  question to the owner keeps a do a do. A suspected failure of a named WCAG criterion is a do with its doubt beside it:
+  something being present does not meet a criterion (W3C's failure technique F25). A revisit proposes any WCAG failure
+  or unfinished job it finds, and step 2 never drops the fix of one for what it costs. A closed item stays closed under
+  every question's number, not only its own.
+- **Path line:** written once, as the first line of each report template; `llms.txt` step 5 points there. The lines
+  that asked for it again left "How to run it" step 5 and the Revisit list. Reports had carried it twice.
+- **Lesson pages:** an Era names one model family per maker (Gemini and Gemma apart) when its newest case names several,
+  since version numbers do not compare across makers (GPT-4.x had stood alone over Gemini 2.5 Pro); a maker is left out only where the case dates
+  its models earlier than another's. 33 lessons' Era lines change, no lesson's words or tags. A lesson whose evidence is
+  only its author's account is now at most medium; no lesson stood above that. SIM-1 and SIM-2 are newly marked "may be
+  outdated": the study behind them passed twelve months. The one newer case on simulated users, TUINaut, is already in
+  SIM-1's Against line and limits it; none tests SIM-2 again, so both keep their words.
+- **Corrections:** one entry, "a job that cannot finish left outside the proposals", for the template on main since
+  2026-11-15. One word in the repair of 2026-11-15 changes, because template failures read from the code are failures,
+  not candidates.
+- **Before release:** fresh agents ran the cost-seen check with and without a card only a mouse opens, the closed-items
+  check, the step 2 check, the corrections route and the reopen rule, sixty runs (`docs/format.md`, "Behaviour checks").
+  A report section for findings an agent judged probably not failing was tried and taken out before release: it kept
+  taking in real failures. On the final wording two runs failed on other points, a do with no cost seen and a row
+  called closed whose new measurement was taken all the same. A reader with no part in the writing found that a revisit
+  had no place for a new failure and that the template's example needed a correction entry; both are fixed.
+- **Format:** each Check says "static" or "running page" (checked), a range of lesson IDs in this log counts as every ID
+  in it, and an entry's Checklist line says whether what a question measures changed or only its wording. The
+  validator's tests run in four processes at once (every test still runs).
+
+### Checklist and lessons impact
+
+- **Checklist:** questions 3, 6, 7, 8, 9, 10 and 11 change in wording only: each Check now says whether it is static or
+  needs a running page, and question 3 no longer calls failures read from the code candidates. What they measure is
+  unchanged.
+- **New lessons:** none.
+- **Changed lessons:** none.
+
 ## 2026-11-28 — December update: six cases
 
 - **Why:** the December sweep: five independent sources found since the last update, chosen to cover what the

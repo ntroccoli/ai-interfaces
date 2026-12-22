@@ -77,8 +77,8 @@
 
 ## [Simulated users](simulated-users.md)
 
-- **SIM-1** [stated] A model that walks tasks in a person's place finishes more of them, in fewer steps and on straighter paths, so its run is no estimate of how much the tasks cost people. Model yes; people yes; medium. Cases: UW walkthrough. Against: none found; a limit from TUINaut, studio-go (own).
-- **SIM-2** [stated] Asked like people to say what confuses it, a simulated user voices far fewer doubts; an explicit confusion rating per screen during the walk recovers where people hesitate. Model yes; people yes; medium. Cases: UW walkthrough. Against: none found.
+- **SIM-1** [stated] A model that walks tasks in a person's place finishes more of them, in fewer steps and on straighter paths, so its run is no estimate of how much the tasks cost people. Model yes; people yes; medium; may be outdated. Cases: UW walkthrough. Against: none found; a limit from TUINaut, studio-go (own).
+- **SIM-2** [stated] Asked like people to say what confuses it, a simulated user voices far fewer doubts; an explicit confusion rating per screen during the walk recovers where people hesitate. Model yes; people yes; medium; may be outdated. Cases: UW walkthrough. Against: none found.
 - **SIM-3** [stated] Give a simulated user the history of its walk when it rates screens; the same screens rated one at a time gave weak ratings that changed from run to run. Model partly; people yes; medium. Cases: UW walkthrough. Against: none found.
 - **SIM-4** [ours] Run a simulated user several times and measure how far the runs agree before acting on one run's ratings. Model partly; people partly; medium. Cases: UW walkthrough. Against: none found.
 - **SIM-5** [stated] Compare a simulated user's success with people's task by task: similar totals hid weak per-task agreement, while its key and reasoning costs ranked tasks much as people's keys and time did. Model yes; people yes; medium. Cases: TUINaut. Against: none found.

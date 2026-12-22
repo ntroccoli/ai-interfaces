@@ -38,6 +38,8 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 - **JDG-10** ([Model judges](model-judges.md)) A model reviewing a sequence of screenshots repeats an issue on every screen where it recurs and misses about half the problems that span screens, even when told to weigh the flow.
 - **JDG-11** ([Model judges](model-judges.md)) A model's heuristic review adds issues experts did not list, with more on wording and visual design than the experts found; use it beside experts, not in place of them.
 - **JDG-12** ([Model judges](model-judges.md)) Across a review of several tasks a model reviewer kept its coverage from task to task while experts found less as they went, and repeat runs returned most of its first list.
+- **SIM-1** ([Simulated users](simulated-users.md)) A model that walks tasks in a person's place finishes more of them, in fewer steps and on straighter paths, so its run is no estimate of how much the tasks cost people.
+- **SIM-2** ([Simulated users](simulated-users.md)) Asked like people to say what confuses it, a simulated user voices far fewer doubts; an explicit confusion rating per screen during the walk recovers where people hesitate.
 
 ## By model
 

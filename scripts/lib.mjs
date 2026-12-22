@@ -154,7 +154,7 @@ export const SIZED_FILES = ['AGENTS.md', 'llms.txt', 'checklist.md', 'docs/apply
 export const LESSON_NOTE = 'Evidence base: every lesson here comes from the **cases** in [this collection](../index.md): products, benchmarks and studies of interfaces designed, built, changed or checked with AI. The maintainer\'s own projects are marked and never count toward a lesson\'s strength. The lessons measure; they never say which look is better.';
 // Every lesson page holds this legend as its own paragraph, after the evidence note; validate.mjs
 // matches it, and build.mjs repeats it in lessons/index.md and llms-full.txt.
-export const LESSON_LEGEND = "`[stated]`: a source says it or reports it as what worked or failed. `[ours]`: our inference from what a source reports. \"Depends on model ability\" (`yes`, `partly`, `no`): `yes` when the lesson states what models or agents can or cannot do, `partly` when it is a process whose need comes from such a behaviour, `no` when it holds whatever the model; the index marks a `yes` lesson whose newest case is over a year old as possibly outdated. \"Checked against people\" (`yes`, `partly`, `checker`, `model`, `none`): what told right from wrong in the lesson's evidence: people's results, users or experts measured (`yes`); people's results for part of the claim, the rest from checkers, models or the author's account (`partly`); only deterministic checks such as axe, contrast maths, tests or a scripted walk, learned models that are not language models included when public code runs them, such as an image-similarity model (`checker`); only model judges or simulated users (`model`); only the author's account (`none`); authors count as people when they code items to a stated protocol, never when they judge their own work, and the maintainer's own use of a project is the author's account; it says where the evidence came from, not where the lesson applies. \"Era\": the years the cited cases ran (their publication year when they give no period), then the newest model family: the family of the most recent cited case that names a model (its highest version when it names several), `unstated` when none names one; each case lists its models. \"Strength\", capped by the cases in \"Cases\" (the validator checks it): `strong` needs two or more cases, or one whose source shows its data, and at least one case whose author does not sell the tool; `medium` needs two or more cases, or one that shows its data; any other lesson is `weak`. The maintainer's own projects never count toward the cap, and a lesson that rests only on cases whose authors sell the tool is at most `medium`.";
+export const LESSON_LEGEND = "`[stated]`: a source says it or reports it as what worked or failed. `[ours]`: our inference from what a source reports. \"Depends on model ability\" (`yes`, `partly`, `no`): `yes` when the lesson states what models or agents can or cannot do, `partly` when it is a process whose need comes from such a behaviour, `no` when it holds whatever the model; the index marks a `yes` lesson whose newest case is over a year old as possibly outdated. \"Checked against people\" (`yes`, `partly`, `checker`, `model`, `none`): what told right from wrong in the lesson's evidence: people's results, users or experts measured (`yes`); people's results for part of the claim, the rest from checkers, models or the author's account (`partly`); only deterministic checks such as axe, contrast maths, tests or a scripted walk, learned models that are not language models included when public code runs them, such as an image-similarity model (`checker`); only model judges or simulated users (`model`); only the author's account (`none`); authors count as people when they code items to a stated protocol, never when they judge their own work, and the maintainer's own use of a project is the author's account; it says where the evidence came from, not where the lesson applies. \"Era\": the years the cited cases ran (their publication year when they give no period), then the newest model family: that of the most recent cited case that names a model (of several from one maker, the highest version; of several makers, one family each, Gemini and Gemma counted apart, since version numbers do not compare across makers, leaving out a maker whose models the case dates earlier than another's), `unstated` when none names one; each case lists its models. \"Strength\", capped by the cases in \"Cases\" (the validator checks it): `strong` needs two or more cases, or one whose source shows its data, and at least one case whose author does not sell the tool; `medium` needs two or more cases, or one that shows its data; any other lesson is `weak`. A lesson checked against people `none` is at most `medium`. The maintainer's own projects never count toward the cap, and a lesson that rests only on cases whose authors sell the tool is at most `medium`.";
 export const KARPATHY_IDEAS = 'https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/';
 // "Checked against people" (coordinator, 2026-11-15): people's results behind the evidence (yes), in part
 // (partly), only deterministic checks (checker), only model judges or simulated users (model), or only the
@@ -173,13 +173,14 @@ export const STRENGTHS = ['strong', 'medium', 'weak'];
 // needs two or more cases, or one whose source shows its data (`evidence` other than
 // `assertion-only`), and at least one case whose author does not sell the tool; `medium` needs the
 // same without the seller condition; anything else is `weak`. The maintainer's own cases
-// (`author_relation: maintainer-own`) do not count. `metas` are the cases' front matter.
-export function strengthCeiling(metas) {
+// (`author_relation: maintainer-own`) do not count. A lesson tagged people `none` (only the author's
+// account) is at most `medium`. `metas` are the cases' front matter, `people` the lesson's tag.
+export function strengthCeiling(metas, people) {
   metas = metas.filter(m => m.author_relation !== 'maintainer-own');
   if (!metas.length) return 'weak';
   const shown = metas.some(m => m.evidence && m.evidence !== 'assertion-only');
   if (metas.length < 2 && !shown) return 'weak';
-  return metas.every(m => m.author_relation === 'seller-of-tool') ? 'medium' : 'strong';
+  return people === 'none' || metas.every(m => m.author_relation === 'seller-of-tool') ? 'medium' : 'strong';
 }
 
 // GitHub's heading anchor: lower case, punctuation dropped, spaces to hyphens.
@@ -259,9 +260,14 @@ export const namedModels = m => [m.models].flat().filter(x => x && x !== 'unstat
 // The Era a lesson must carry, from the front matter of the cases in its "Cases" line: the years
 // from each case's `period` (its `date` when the period is unstated), as `YYYY` or `YYYY–YYYY`,
 // and the newest model family: the family (modelFamily) of the most recent case (caseRecency, then
-// date) that names a model; when it names several, the one with the highest version number, the
-// first listed on a tie; `unstated` when no case names a model. The full model lists stay in the
-// cases. Returns { years, newest }.
+// date) that names a model; when it names several of one maker, the one with the highest version
+// number, the first listed on a tie. Version numbers say nothing across makers, so a case that names
+// several gives one family per maker (Gemini and Gemma apart: an open name is its own), in the case's order, joined by ", " (2026-12-21), except that a
+// maker whose models all carry a snapshot date in their names ("GPT-4o (2024-08-06)") is left out when
+// another maker's carries a later one. `unstated` when no case names a model. The full model lists stay
+// in the cases. Returns { years, newest }.
+const makerOf = family => (/^(GPT|OpenAI)\b/.test(family) ? 'OpenAI' : family.split(' ')[0]);
+const snapshotOf = name => name.match(/\((\d{4}-\d{2}-\d{2})\)/)?.[1];
 export function expectedEra(metas) {
   const ys = metas.flatMap(m => String(m.period && m.period !== 'unstated' ? m.period : m.date).match(/\d{4}/g) || []).map(Number);
   const lo = Math.min(...ys), hi = Math.max(...ys);
@@ -270,7 +276,15 @@ export function expectedEra(metas) {
   let newest = 'unstated';
   if (named.length) {
     const version = f => Number(f.match(/(\d+)(?:\.x|o)?$/)?.[1] ?? -1);
-    newest = namedModels(named[0]).map(n => modelFamily(n) ?? n).reduce((best, f) => (version(f) > version(best) ? f : best));
+    const makers = new Map(); // maker -> { family, dates }
+    for (const n of namedModels(named[0])) {
+      const family = modelFamily(n) ?? n;
+      const cur = makers.get(makerOf(family));
+      if (!cur) makers.set(makerOf(family), { family, dates: [snapshotOf(n)] });
+      else { cur.dates.push(snapshotOf(n)); if (version(family) > version(cur.family)) cur.family = family; }
+    }
+    const last = [...makers.values()].flatMap(m => m.dates).filter(Boolean).sort().at(-1);
+    newest = [...makers.values()].filter(m => m.dates.some(d => !d || d === last)).map(m => m.family).join(', ');
   }
   return { years: lo === hi ? String(lo) : `${lo}–${hi}`, newest };
 }
@@ -322,7 +336,7 @@ export const isClaude = s => /\b(Claude|Opus|Sonnet|Haiku|Fable|Mythos)\b/i.test
 // Anthropic named as the organisation behind a case or in its subject: for the disclosure.
 export const isAnthropic = s => /\bAnthropic\b/i.test(String(s ?? ''));
 export const eraText = e => `${e.years}; newest: ${e.newest}`;
-// An Era value as { years, newest }; undefined when it is not "YYYY[–YYYY]; newest: <family>".
+// An Era value as { years, newest }; undefined when it is not "YYYY[–YYYY]; newest: <family>[, <family>]".
 export function parseEra(text) {
   const m = (text || '').match(/^(\d{4}(?:–\d{4})?); newest: (\S.*)$/);
   return m ? { years: m[1], newest: m[2] } : undefined;
@@ -381,6 +395,9 @@ export function questionPrints(text) {
   for (const [k, v] of out) out.set(k, print(v));
   return out;
 }
+// The lesson IDs a text names, a range written "BLD-15 to BLD-23" expanded to every ID in it.
+export const lessonIdsIn = s => [...new Set([...s.matchAll(/\b([A-Z]{3})-(\d+)\b(?:\s+to\s+\1-(\d+)\b)?/g)]
+  .flatMap(([, p, a, b]) => (b && +b > +a ? Array.from({ length: b - a + 1 }, (_, i) => `${p}-${+a + i}`) : b ? [`${p}-${a}`, `${p}-${b}`] : [`${p}-${a}`])))];
 // Compare two states (Map id -> fingerprint); `before` empty for the oldest entry.
 export function diffPrints(before, after) {
   const ids = m => [...m.keys()];

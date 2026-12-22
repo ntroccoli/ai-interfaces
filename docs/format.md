@@ -249,8 +249,11 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
 - "Era": the years from the `period` of each case in "Cases" (its `date` when the period is
   `unstated`), as `YYYY` or `YYYY–YYYY` (en dash), then "; newest: " and the newest model family: the
   family (`modelFamily`) of the most recent cited case that names a model (the later of its `date`
-  and the end of its `period`), its highest version when it names several (the first listed on a
-  tie), `unstated` when no cited case names one (`expectedEra` in `scripts/lib.mjs`; the validator
+  and the end of its `period`). When that case names several models of one maker, the highest
+  version (the first listed on a tie); when it names several makers, one family per maker (Gemini and
+  Gemma apart: their versions do not compare either) in the case's order, joined by commas, because version numbers do not compare across makers; a maker is left out only
+  when the case dates all its models earlier than another's (a snapshot date in the name, as in
+  `GPT-4o (2024-08-06)`). `unstated` when no cited case names one (`expectedEra` in `scripts/lib.mjs`; the validator
   prints the expected value). Era is derived, never written freely.
 - "May be outdated": `build.mjs` marks, in `lessons/index.md`, `lessons/evidence.md` and
   `llms.txt`, every lesson tagged `yes` whose most recent case in "Cases" is more than 12 months
@@ -260,7 +263,8 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
 - "Strength" is capped by the cases in "Cases" (`strengthCeiling` in `scripts/lib.mjs`): `strong`
   needs two or more cases, or one whose `evidence` is `shown-in-source` or `independent-data`, and at
   least one case whose `author_relation` is not `seller-of-tool`; `medium` needs two or more cases,
-  or one that shows its data; any other lesson is `weak`. A `maintainer-own` case never counts toward
+  or one that shows its data; any other lesson is `weak`. A lesson tagged "Checked against people:
+  none" is at most `medium`, whatever its cases show. A `maintainer-own` case never counts toward
   the cap (it is not independent evidence), so a lesson resting on it alone is `weak`. A notes-only
   case (the site's terms forbid storing its text) counts like any other. Below the cap,
   grade by how well the cases support the lesson; recount as cases arrive. The legend on every page
@@ -300,7 +304,8 @@ a project; an "Evidence:" line saying briefly, in our words, what the cases show
 by its reference link; "Ask:" (questions for the project); "Trade-offs:" (what it costs and when not
 to apply it); a "Provenance:" line per threshold or rule; and a "Lessons:" line citing the lesson
 IDs behind it (`Lessons: JDG-1, SIM-2`); detail lives in the lessons. Our own inferences are
-allowed and marked "(ours)". One measurement per Check; examples, report skeletons and the record
+allowed and marked "(ours)". Each Check says "static" or "running page", so an agent with nothing
+served knows what it can still measure (checked). One measurement per Check; examples, report skeletons and the record
 live in [applying-lessons.md](applying-lessons.md).
 
 Provenance (owner, 2026-11-15, after an unmeasured size limit spread from one project's test into
@@ -330,7 +335,10 @@ previous file's fingerprints); older ones are frozen and must exist. So open a n
 heading first) before changing lessons for an update, or the changes land in the previous entry.
 Every entry but the oldest has a `### Checklist and lessons impact` part with
 `- **New lessons:**` and `- **Changed lessons:**` lines (lesson IDs, or "none"; "every lesson"
-covers all changed ones) and a `- **Checklist:**` line naming changed questions by number. The
+covers all changed ones) and a `- **Checklist:**` line naming changed questions by number. A range,
+"BLD-15 to BLD-23", counts as every ID in it (both ends written in full). When a question's Check or measuring note changed,
+the Checklist line says whether what is measured changed (that can reopen an item a project
+skipped, when it changes what is asked of that item) or only the wording (the item stays closed); the validator does not check this, since only a reader can tell. The
 validator fails when the part misses an ID or question its changes file lists, and when its
 lesson lines name an ID the changes file does not list (as new or changed, or gone). A revisit reads the
 changes files newer than its record's entry, never the whole log; it names entries by date and
@@ -418,7 +426,7 @@ must not copy them as advice for another project.
 | Limit | Source and level | Prevents | Fails when applied blindly |
 | --- | --- | --- | --- |
 | no byte cap on any file (removed 2026-11-21; until then `AGENTS.md` 8 KB, `checklist.md` 20 KB kept near 17 KB, `llms.txt` 20 KB, `lessons/index.md` 12 KB, a lesson page 20 KB, all checked by the validator) | our choice, following the sibling collection karpathy-ideas, which removed the size limits it had published on 2026-11-15 after they led agents to cut lines that drive behaviour; the old caps here were our guesses, never measured | lines cut to meet a number rather than a need | a file can grow unread: the size line each build prints is the only signal, so a sweep reads it; a change that takes lines out of a file loaded at start names the behaviour each line drove and gets a behaviour check (`checklist.md` stood at 20,200 of its 20,480 bytes when the cap went) |
-| strength cap (`strengthCeiling`) | our guess at a rule, from the ai-migrations template; not tested against outcomes | one seller's or one anecdote's lesson called strong | it counts cases, not their quality: two thin cases outrank one careful study |
+| strength cap (`strengthCeiling`) | our guess at a rule, from the ai-migrations template; not tested against outcomes | one seller's or one anecdote's lesson called strong, or one that only its author vouches for | it counts cases, not their quality: two thin cases outrank one careful study |
 | "may be outdated" after 12 months (`OUTDATED_MONTHS`) | our guess: ai-migrations (2026-11-14) | model-ability lessons read as current long after models changed | a lesson that still holds gets doubted at 13 months; one about a retired model passes at 11 |
 | text lengths: `label` 32 characters, `summary` 160 characters, lesson and practice lines 200 characters, case summary 40 to 150 words | our guesses, from the ai-migrations template | lines too long for one-line lists and indexes | a claim's limit or unit dropped to fit the length |
 | one quote per file, 15 words or fewer; a quoted span over four words counts as a quote | our guess at a copyright caution, from ai-migrations; not legal advice | copying a source's words | none known beyond paraphrase that drifts from the source; the copy check guards that |
@@ -524,3 +532,18 @@ cost-seen rule now writes such a doubt beside the do as a question for the owner
 proposal whose parts carry different doubts, and three new runs passed. On the desktop app whose
 toolkit gives buttons no focus, every run of three proposed keys that perform the unreachable
 actions as fixes the project can make now, with only the accessibility tree waiting on the toolkit.
+
+A ninth round (2026-12-21, small fixes) ran seven checks in seven rounds, sixty runs. In every
+cost-seen run the search that ignores its query was a numbered do and the failures of the earlier
+corrections (an unlabelled field, a missing autocomplete, a card only a mouse opens) stayed dos; no
+default made a do wait. Two wordings leaked. A skipped item came back under another question's number
+in two closed-items runs of six; the rule now closes it under every question, and three new runs
+passed. A new report section, "Candidates for a person", for findings an agent judged probably not
+failing, took in real failures in each of the first six rounds; some of those runs had passed only
+because our rubric let through every book page titled "Item", which W3C's failure technique F25
+describes. Five rewordings did not stop it, so the section was taken out before release: a suspected failure of a named criterion is a
+do with its doubt beside it. On that final wording no run of six deferred one; five of the six passed,
+and one failed for a do on a check whose cost had not been seen here. The price is more dos (nine to
+nineteen a report on a site of seventeen pages), a few on things a technique already covers. The
+corrections route passed six runs of six with the new entry. The reopen rule passed two of three: one
+run measured what question 8 newly asks and proposed from it, but called the old row closed.
