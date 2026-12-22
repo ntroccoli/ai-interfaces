@@ -6,6 +6,10 @@ accept = ["200..=299", "429", "503"]
 exclude = [
   '^https://raw\.githubusercontent\.com/ntroccoli/ai-interfaces/',
   '^https://github\.com/ntroccoli/ai-interfaces(/|$)',
+  # ACM answers every automated request with 403, and its terms forbid automated download: these
+  # links are opened by a person.
+  '^https://dl\.acm\.org/',
+  '^https://doi\.org/10\.1145/',
 ]
 exclude_path = ["node_modules", ".test-tmp", "CODE_OF_CONDUCT.md"]
 cache = true
